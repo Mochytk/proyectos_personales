@@ -9,6 +9,7 @@ export * from './habits/week-summary';
 export * from './habits/weekly';
 export * from './ids';
 export * from './schemas/errors';
+export * from './schemas/gym';
 export * from './schemas/habits';
 export * from './schemas/sync-columns';
 export * from './settings/defaults';
