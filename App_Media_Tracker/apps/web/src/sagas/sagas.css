@@ -93,3 +93,22 @@
   display: flex;
   gap: 0.5rem;
 }
+
+.saga-edit summary {
+  display: list-item;
+  line-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.saga-edit .card {
+  margin-top: 0.25rem;
+}
+.saga-section a,
+.saga-row a {
+  color: var(--p-accent-text);
+  text-underline-offset: 0.2em;
+}
+.saga-order a {
+  color: var(--p-ink);
+  font-weight: 600;
+}

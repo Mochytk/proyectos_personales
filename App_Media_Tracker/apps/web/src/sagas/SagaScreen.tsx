@@ -275,17 +275,46 @@ function SagaBody({ saga, data }: { saga: Collection; data: Data }) {
 
   return (
     <>
-      <Details saga={saga} onFail={fail} />
-      {message && (
-        <p className="problem" role={message.kind}>
-          {message.text}
-        </p>
-      )}
+      <details className="saga-edit">
+        <summary>Cambiar nombre y total</summary>
+        <Details saga={saga} onFail={fail} />
+      </details>
+      <section className="saga-section" aria-labelledby="saga-order">
+        <h2 className="section-title" id="saga-order">
+          Orden de lectura
+        </h2>
+        {flat.length === 0 ? (
+          <p className="muted">Cuando añadas elementos, aquí verás el orden completo.</p>
+        ) : (
+          <ol className="saga-order">
+            {flat.map((id) => {
+              const title = titles.get(id);
+              return (
+                <li key={id}>
+                  <span className="saga-n">
+                    {String(positionOf(id, flat))} de {String(total)}
+                  </span>
+                  {title === undefined ? (
+                    <span className="muted">Ya no está en tu biblioteca</span>
+                  ) : (
+                    <Link to={`/biblioteca/${id}`}>{title}</Link>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </section>
 
       <section className="saga-section" aria-labelledby="saga-tree">
         <h2 className="section-title" id="saga-tree">
           Estructura
         </h2>
+        {message && (
+          <p className="problem" role={message.kind}>
+            {message.text}
+          </p>
+        )}
         <Branch
           parent={saga}
           data={data}
@@ -397,33 +426,6 @@ function SagaBody({ saga, data }: { saga: Collection; data: Data }) {
             </button>
           </form>
         </div>
-      </section>
-
-      <section className="saga-section" aria-labelledby="saga-order">
-        <h2 className="section-title" id="saga-order">
-          Orden de lectura
-        </h2>
-        {flat.length === 0 ? (
-          <p className="muted">Cuando añadas elementos, aquí verás el orden completo.</p>
-        ) : (
-          <ol className="saga-order">
-            {flat.map((id) => {
-              const title = titles.get(id);
-              return (
-                <li key={id}>
-                  <span className="saga-n">
-                    {String(positionOf(id, flat))} de {String(total)}
-                  </span>
-                  {title === undefined ? (
-                    <span className="muted">Ya no está en tu biblioteca</span>
-                  ) : (
-                    <Link to={`/biblioteca/${id}`}>{title}</Link>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        )}
       </section>
     </>
   );
