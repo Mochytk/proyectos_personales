@@ -252,7 +252,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 
   Commit `feat(web): enjoying screen`.
 - [x] **7.2** Biblioteca: buscar, filtrar por tipo y estado, y ordenar. Las Listas normales e inteligentes usan los filtros trasladados. Commit `feat(web): library and lists`.
-- [ ] **7.3** Detalle:
+- [x] **7.3** Detalle:
   - progreso con temporadas;
   - calificación, notas y etiquetas;
   - sus sagas, y las sagas a mano (crear, añadir, reordenar con botones accesibles);

@@ -7,7 +7,7 @@ import { AddMenu } from '../add/AddMenu';
 import { DatabaseProvider } from '../db/DatabaseProvider';
 import { EnjoyingScreen } from '../enjoying/EnjoyingScreen';
 import { LibraryScreen } from '../library/LibraryScreen';
-import { ItemPlaceholder } from '../screens/ItemPlaceholder';
+import { ItemDetailScreen } from '../detail/ItemDetailScreen';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
 import { Placeholder } from '../screens/Placeholder';
 import { SettingsScreen } from '../settings/SettingsScreen';
@@ -64,7 +64,11 @@ export function AppRoutes() {
         element={showEnjoying ? <EnjoyingScreen /> : <Navigate to="/biblioteca" replace />}
       />
       <Route path="biblioteca" element={<LibraryScreen />} />
-      <Route path="biblioteca/:id" element={<ItemPlaceholder />} />
+      <Route path="biblioteca/:id" element={<ItemDetailScreen />} />
+      <Route
+        path="sagas/:id"
+        element={<Placeholder title="Saga" text="El detalle de la saga llega pronto." />}
+      />
       <Route path="anadir/:type" element={<AddItemScreen />} />
       <Route
         path="planificador"
