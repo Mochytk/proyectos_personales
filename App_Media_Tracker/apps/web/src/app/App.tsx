@@ -2,6 +2,7 @@ import { resolveStyle } from '@media-tracker/shared';
 import { useEffect } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router';
 import type { MediaDb } from '../db/db';
+import { AddMenu } from '../add/AddMenu';
 import { DatabaseProvider } from '../db/DatabaseProvider';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
 import { Placeholder } from '../screens/Placeholder';
@@ -106,6 +107,7 @@ function Shell() {
         <span className="brand" translate="no">
           Al día
         </span>
+        <AddMenu />
         {showEnjoying && <Tab to="/" label="Disfrutando" icon={ICONS.enjoying} />}
         <Tab to="/biblioteca" label="Biblioteca" icon={ICONS.library} />
         {showPlanner && <Tab to="/planificador" label="Planificador" icon={ICONS.planner} />}
