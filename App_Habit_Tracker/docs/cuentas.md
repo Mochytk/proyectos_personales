@@ -37,7 +37,7 @@ En el repo `proyectos_personales`:
 Crea las tablas en las dos bases:
 
 1. En **Actions → Habit tracker migrations → Run workflow**, elige la rama `app/habit_tracker` y el entorno `preview`. Debe terminar en verde.
-2. Repite con la rama **`release/habit-tracker`** y el entorno `production`. GitHub te pide aprobarlo. El workflow se niega a migrar producción desde una rama de trabajo: solo acepta `release/habit-tracker` o `app/habit_tracker`.
+2. Repite con la misma rama, **`app/habit_tracker`**, y el entorno `production`. GitHub te pide aprobarlo. Va antes de la primera *release*, así que `release/habit-tracker` todavía no tiene el workflow. El workflow se niega a migrar producción desde una rama de trabajo: solo acepta `release/habit-tracker` o `app/habit_tracker`.
 
 Más adelante, cada vez que una PR traiga una migración nueva, se repite: `preview` al fusionarla y `production` justo antes de cada *release* (paso 8).
 
