@@ -1,6 +1,8 @@
 # Protocolo de sincronización cifrada (borrador, fase 0)
 
-> Estado: **borrador para revisión**. El spike E lo prototipa con pruebas; en la fase 5 lo audita un revisor independiente y queda como ADR. **No inventamos criptografía:** solo primitivas estándar de WebCrypto (AES-256-GCM, HKDF-SHA-256, HMAC-SHA-256, SHA-256 y números aleatorios del sistema), que existen igual en Safari, en Node 24 y en Cloudflare Workers.
+> Estado: **postergado, fuera de la v1** (ADR 0004): la captura de la v1 usa iCloud Drive con Protección avanzada de datos. Este diseño y su prototipo (spike E, 23 pruebas) quedan para una versión futura.
+>
+> Estado anterior: **borrador para revisión**. El spike E lo prototipa con pruebas; en la fase 5 lo audita un revisor independiente y queda como ADR. **No inventamos criptografía:** solo primitivas estándar de WebCrypto (AES-256-GCM, HKDF-SHA-256, HMAC-SHA-256, SHA-256 y números aleatorios del sistema), que existen igual en Safari, en Node 24 y en Cloudflare Workers.
 
 ## Objetivo y supuestos
 

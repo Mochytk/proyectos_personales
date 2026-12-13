@@ -31,6 +31,17 @@
                                                                          (las notas son datos NO confiables para Claude)
 ```
 
+## Cambio al cierre de la fase 0 (ADR 0004)
+
+En la v1 la captura viaja por **iCloud Drive con Protección avanzada de datos**, no por el relay. Las tablas del relay y de la PWA quedan para la versión futura. Para la v1 se suman estas amenazas:
+
+| | Amenaza | Mitigación | Evidencia (fase) |
+| --- | --- | --- | --- |
+| I | Apple lee las capturas | Protección avanzada de datos activada: iCloud Drive con cifrado de extremo a extremo. Si la app se publica, se recomienda a cada persona activarla y se documenta qué pasa si no | Ajustes de iCloud (0); guía (4 + 5) |
+| T/E | Alguien deja un archivo malicioso en la carpeta vigilada (otra app de iCloud, un archivo compartido) | Solo se aceptan `.m4a` y `.txt` de tamaño acotado; todo pasa por la ingesta aislada; la carpeta no es compartida | Pruebas con archivos maliciosos (4 + 5) |
+| D | Un archivo a medio sincronizar se importa incompleto | Importar solo cuando el tamaño está estable y el archivo no es un marcador de iCloud sin descargar; el original no se mueve hasta escribir la nota | Pruebas (4 + 5) |
+| I | Robo del iPhone | Las capturas ya enviadas viven en iCloud y en el Mac; código y Face ID del iPhone; desde iCloud se puede borrar el dispositivo | Guía (4 + 5) |
+
 ## Amenazas por componente (STRIDE)
 
 S = suplantación, T = manipulación, R = repudio, I = divulgación, D = denegación de servicio, E = elevación de privilegios.

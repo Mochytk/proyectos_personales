@@ -6,10 +6,9 @@ App personal local-first para capturar ideas (voz, texto, enlaces, documentos), 
 
 - `apps/mcp`: servidor MCP local por stdio (fase 1).
 - `apps/desktop`: Electron + React (fase 3).
-- `apps/capture-web`: PWA de captura para el iPhone (fase 5).
-- `apps/relay`: Worker de Cloudflare, buzón cifrado (fase 5).
+- Captura en el iPhone: Atajos de iOS que guardan en iCloud Drive (ADR 0004); el núcleo vigila esa carpeta.
+- *(futuro)* `apps/capture-web` y `apps/relay`: PWA y buzón cifrado, fuera de la v1.
 - `packages/core`: bóveda, formato de nota, índice SQLite y búsqueda híbrida.
-- `packages/crypto`: cifrado de extremo a extremo y emparejamiento.
 - `packages/shared`: esquemas Zod, tipos y utilidades puras.
 - `services/ingest`: servicio local en Python para MarkItDown y transcripción, si los spikes lo deciden.
 - `eval/`: preguntas de oro, notas sintéticas y scripts de evaluación.
