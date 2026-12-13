@@ -124,6 +124,10 @@ Producción solo cambia cuando tú lo decides (ADR 0010):
    2. corre el workflow de migraciones con `production` desde **`app/habit_tracker`**, antes de fusionar. Las migraciones solo agregan (tablas, columnas con valor por defecto), así que la versión que está en producción sigue funcionando con el esquema nuevo.
 3. Fusionar esa PR despliega producción. Workers Builds muestra el resultado en el panel del Worker.
 
+Migraciones pendientes de la próxima *release*:
+
+- `0002_gym_tables` (fase 3, PR #66): crea las 8 tablas de gimnasio y cuerpo. Tiene que correr en `production` antes de fusionar la *release* que traiga el gimnasio, o los *push* con esas tablas fallarían.
+
 ## 9. En tu Mac
 
 - Node 24 (LTS) y pnpm. Puedes usar `corepack enable`, que lee la versión fijada en `package.json`.
