@@ -25,15 +25,23 @@ describe('database schema', () => {
       expect.arrayContaining([
         'account',
         'anchors',
+        'body_metrics',
         'check_ins',
+        'exercises',
         'habits',
+        'metric_types',
         'rate_limit',
+        'routine_exercises',
+        'routines',
         'session',
+        'session_exercises',
         'user',
         'user_settings',
         'verification',
         'weekly_quota_overrides',
         'weekly_reviews',
+        'workout_sessions',
+        'workout_sets',
       ]),
     );
     const sequences = await client.query(
@@ -63,5 +71,42 @@ describe('database schema', () => {
       `SELECT indexdef FROM pg_indexes WHERE tablename = 'habits'`,
     );
     expect(indexes.rows.some((row) => row.indexdef.includes('(user_id, server_seq)'))).toBe(true);
+  });
+
+  it('keys and indexes the eight gym and body tables like the others', async () => {
+    const gymTables = [
+      'exercises',
+      'routines',
+      'routine_exercises',
+      'workout_sessions',
+      'session_exercises',
+      'workout_sets',
+      'metric_types',
+      'body_metrics',
+    ];
+    for (const table of gymTables) {
+      const indexes = await client.query<{ indexdef: string }>(
+        `SELECT indexdef FROM pg_indexes WHERE tablename = $1`,
+        [table],
+      );
+      const defs = indexes.rows.map((row) => row.indexdef);
+      expect(defs.some((def) => def.includes('PRIMARY KEY') || def.includes('(user_id, id)'))).toBe(
+        true,
+      );
+      expect(defs.some((def) => def.includes('(user_id, server_seq)'))).toBe(true);
+    }
+  });
+
+  it('stores weights as double precision and warm-ups as booleans', async () => {
+    const columns = await client.query<{ column_name: string; data_type: string }>(
+      `SELECT column_name, data_type FROM information_schema.columns
+        WHERE table_name = 'workout_sets' AND column_name IN ('weight_kg', 'rpe', 'is_warmup')
+        ORDER BY column_name`,
+    );
+    expect(columns.rows).toEqual([
+      { column_name: 'is_warmup', data_type: 'boolean' },
+      { column_name: 'rpe', data_type: 'double precision' },
+      { column_name: 'weight_kg', data_type: 'double precision' },
+    ]);
   });
 });

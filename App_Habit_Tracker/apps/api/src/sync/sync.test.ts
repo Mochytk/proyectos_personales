@@ -54,6 +54,42 @@ function anchor(id: string, overrides: Record<string, unknown> = {}) {
   };
 }
 
+function workoutSet(id: string, overrides: Record<string, unknown> = {}) {
+  return {
+    table: 'workoutSets',
+    row: {
+      id,
+      createdAt: T0,
+      updatedAt: T0,
+      deletedAt: null,
+      sessionExerciseId: uuid(9000),
+      position: 0,
+      reps: 8,
+      weightKg: 22.5,
+      rpe: 7.5,
+      isWarmup: false,
+      completedAt: T0,
+      ...overrides,
+    },
+  };
+}
+
+function bodyMetric(id: string, overrides: Record<string, unknown> = {}) {
+  return {
+    table: 'bodyMetrics',
+    row: {
+      id,
+      createdAt: T0,
+      updatedAt: T0,
+      deletedAt: null,
+      metricTypeId: uuid(9100),
+      localDate: '2026-01-05',
+      value: 81.35,
+      ...overrides,
+    },
+  };
+}
+
 function uuid(n: number): string {
   return `00000000-0000-4000-8000-${n.toString(16).padStart(12, '0')}`;
 }
@@ -170,6 +206,58 @@ describe('isolation between users', () => {
     const page = await pull(bob);
     expect(page.rows.map((row) => row.row.id)).toEqual([id]);
     expect(page.rows[0]?.row).toMatchObject({ name: 'De Bob' });
+  });
+});
+
+describe('gym and body tables', () => {
+  it('accepts a valid workout set and brings it back in a pull', async () => {
+    const dave = await account('dave@example.com');
+    const id = uuid(3000);
+    const result = await pushOk(dave, [workoutSet(id)]);
+    expect(result.accepted).toEqual([
+      { table: 'workoutSets', id, serverSeq: expect.any(Number) as number },
+    ]);
+
+    const page = await pull(dave);
+    expect(pullResponseSchema.safeParse(page).success).toBe(true);
+    expect(page.rows).toHaveLength(1);
+    expect(page.rows[0]).toMatchObject({
+      table: 'workoutSets',
+      row: { id, weightKg: 22.5, rpe: 7.5, isWarmup: false, completedAt: T0 },
+    });
+  });
+
+  it('answers 400 and stores nothing for a weight with three decimals', async () => {
+    const response = await push(alice, [workoutSet(uuid(3010), { weightKg: 22.555 })]);
+    expect(response.status).toBe(400);
+    const stored = await client.query(`SELECT 1 FROM workout_sets WHERE id = $1`, [uuid(3010)]);
+    expect(stored.rowCount).toBe(0);
+  });
+
+  it('never shows one user the sets or measurements of another, even with the same id', async () => {
+    const erin = await account('erin@example.com');
+    const frank = await account('frank@example.com');
+    const setId = uuid(3020);
+    const metricId = uuid(3021);
+    await pushOk(erin, [workoutSet(setId, { reps: 5 }), bodyMetric(metricId, { value: 70 })]);
+    await pushOk(frank, [workoutSet(setId, { reps: 12 }), bodyMetric(metricId, { value: 90 })]);
+
+    const erinPage = await pull(erin);
+    expect(erinPage.rows.map((row) => row.row)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: setId, reps: 5 }),
+        expect.objectContaining({ id: metricId, value: 70 }),
+      ]),
+    );
+    const frankPage = await pull(frank);
+    expect(frankPage.rows).toHaveLength(2);
+    expect(frankPage.rows.map((row) => row.row)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: setId, reps: 12 }),
+        expect.objectContaining({ id: metricId, value: 90 }),
+      ]),
+    );
+    expect((await pull(alice)).rows.some((row) => row.row.id === setId)).toBe(false);
   });
 });
 

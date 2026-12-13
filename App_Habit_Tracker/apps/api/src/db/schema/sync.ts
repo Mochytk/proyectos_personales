@@ -1,6 +1,7 @@
 import {
   type AnyPgColumn,
   bigint,
+  boolean,
   date,
   doublePrecision,
   index,
@@ -114,4 +115,102 @@ export const weeklyReviews = pgTable(
     completedAt: timestamp({ withTimezone: true }),
   }),
   keys('weekly_reviews'),
+);
+
+// Gym and body (phase 3, docs/catalogo-gym.md). Same pattern: no foreign keys.
+
+export const exercises = pgTable(
+  'exercises',
+  synced({
+    name: text().notNull(),
+    muscleGroup: text().notNull(),
+    equipment: text().notNull(),
+    notes: text(),
+    archivedAt: timestamp({ withTimezone: true }),
+  }),
+  keys('exercises'),
+);
+
+export const routines = pgTable(
+  'routines',
+  synced({
+    name: text().notNull(),
+    notes: text(),
+    sortOrder: integer().notNull(),
+    archivedAt: timestamp({ withTimezone: true }),
+  }),
+  keys('routines'),
+);
+
+export const routineExercises = pgTable(
+  'routine_exercises',
+  synced({
+    routineId: uuid().notNull(),
+    exerciseId: uuid().notNull(),
+    position: integer().notNull(),
+    targetSets: smallint().notNull(),
+    targetRepsMin: smallint().notNull(),
+    targetRepsMax: smallint().notNull(),
+    restSeconds: smallint().notNull(),
+  }),
+  keys('routine_exercises'),
+);
+
+export const workoutSessions = pgTable(
+  'workout_sessions',
+  synced({
+    routineId: uuid(),
+    localDate: date({ mode: 'string' }).notNull(),
+    startedAt: timestamp({ withTimezone: true }).notNull(),
+    endedAt: timestamp({ withTimezone: true }),
+    notes: text(),
+  }),
+  keys('workout_sessions'),
+);
+
+export const sessionExercises = pgTable(
+  'session_exercises',
+  synced({
+    sessionId: uuid().notNull(),
+    exerciseId: uuid().notNull(),
+    position: integer().notNull(),
+    notes: text(),
+  }),
+  keys('session_exercises'),
+);
+
+export const workoutSets = pgTable(
+  'workout_sets',
+  synced({
+    sessionExerciseId: uuid().notNull(),
+    position: integer().notNull(),
+    reps: smallint().notNull(),
+    weightKg: doublePrecision().notNull(),
+    rpe: doublePrecision(),
+    isWarmup: boolean().notNull(),
+    completedAt: timestamp({ withTimezone: true }),
+  }),
+  keys('workout_sets'),
+);
+
+export const metricTypes = pgTable(
+  'metric_types',
+  synced({
+    key: text().notNull(),
+    name: text().notNull(),
+    unit: text().notNull(),
+    sortOrder: integer().notNull(),
+    archivedAt: timestamp({ withTimezone: true }),
+  }),
+  keys('metric_types'),
+);
+
+export const bodyMetrics = pgTable(
+  'body_metrics',
+  synced({
+    metricTypeId: uuid().notNull(),
+    localDate: date({ mode: 'string' }).notNull(),
+    value: doublePrecision().notNull(),
+  }),
+  keys('body_metrics'),
 );
