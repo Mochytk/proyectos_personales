@@ -224,7 +224,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 ## PR 1.5 · `feat/media-add-by-type`
 
 - [x] **5.1** Botón + con una hoja (iPhone) o un menú (Mac) de los 12 tipos: Película, Serie, Libro y Videojuego arriba, y los demás debajo. Se puede usar con teclado. Commit `feat(web): add-by-type menu`.
-- [ ] **5.2** Formulario a mano por tipo:
+- [x] **5.2** Formulario a mano por tipo:
   - campos según el tipo (temporadas en las series, páginas en los libros);
   - validación con los esquemas de `shared`;
   - en esta fase, un aviso «La búsqueda llega pronto»;

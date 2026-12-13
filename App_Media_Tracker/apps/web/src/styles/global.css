@@ -462,3 +462,69 @@ label {
     border-radius: var(--p-r);
   }
 }
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--p-accent);
+  background: var(--p-surface);
+  color: var(--p-muted);
+}
+
+.add-form {
+  gap: 1rem;
+}
+.form-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.form-field label {
+  font-weight: 700;
+}
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--p-line);
+  border-radius: var(--p-r-sm);
+  background: var(--p-bg);
+  color: var(--p-ink);
+}
+.form-field [aria-invalid='true'] {
+  border-color: var(--p-ink);
+  border-width: 2.5px;
+}
+.field-error {
+  color: var(--p-accent-text);
+  font-weight: 600;
+}
+.season-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.375rem 0.5rem;
+}
+.season-row label,
+.season-row .field-error {
+  grid-column: 1 / -1;
+}
+.season-row label {
+  font-weight: 700;
+}
+.season-row input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--p-line);
+  border-radius: var(--p-r-sm);
+  background: var(--p-bg);
+  color: var(--p-ink);
+}
+.season-row [aria-invalid='true'] {
+  border-color: var(--p-ink);
+  border-width: 2.5px;
+}
+.add-form .btn-primary {
+  align-self: flex-start;
+}

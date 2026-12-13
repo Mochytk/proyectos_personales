@@ -1,4 +1,4 @@
-import type { MediaType } from '@media-tracker/shared';
+import type { MediaType, Status } from '@media-tracker/shared';
 
 export const TYPE_LABELS: Record<MediaType, string> = {
   movie: 'Película',
@@ -26,3 +26,10 @@ export const OTHER_TYPES: MediaType[] = [
   'task',
   'note',
 ];
+
+export const STATUS_LABELS: Record<Status, string> = {
+  unstarted: 'Sin empezar',
+  in_progress: 'En curso',
+  completed: 'Terminado',
+  abandoned: 'Abandonado',
+};

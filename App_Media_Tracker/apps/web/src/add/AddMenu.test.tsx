@@ -26,12 +26,11 @@ describe('Add menu', () => {
     expect(document.activeElement).toBe(button);
   });
 
-  it('links each type to its form and closes when one is chosen', async () => {
+  it('opens the form of the chosen type and closes', async () => {
     const { user } = await renderApp('/biblioteca');
     await user.click(await screen.findByRole('button', { name: 'Añadir' }));
-    const link = screen.getByRole('link', { name: 'Libro' });
-    expect(link.getAttribute('href')).toBe('/anadir/book');
-    await user.click(link);
+    await user.click(screen.getByRole('link', { name: 'Libro' }));
+    expect(await screen.findByRole('heading', { name: 'Añadir: libro' })).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 });
