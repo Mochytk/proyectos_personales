@@ -3,3 +3,4 @@ export * from './atomic';
 export * from './checksum';
 export * from './frontmatter';
 export * from './time';
+export * from './vault';
