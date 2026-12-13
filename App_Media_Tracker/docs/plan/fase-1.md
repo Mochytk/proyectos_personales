@@ -187,7 +187,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 ### Tarea 3.3: aplicar el plan de importación
 
 - `applyImportPlan(plan)` se ejecuta en una sola transacción: o entra todo o no entra nada.
-- [ ] Commit `feat(web): apply import plans atomically`.
+- [x] Commit `feat(web): apply import plans atomically`.
 
 ## PR 1.4 · `feat/media-ui-shell`
 
