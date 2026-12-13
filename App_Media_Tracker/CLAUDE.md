@@ -4,9 +4,9 @@ Reescritura de Media Tracker (seguimiento de películas, series, juegos y libros
 
 ## Estructura
 
-Hoy solo existe `packages/shared`; el resto llega por fases.
+Hoy existen `packages/shared` y `apps/web` (solo la capa de datos); el resto llega por fases.
 
-- `apps/web`: React + Vite + Dexie, PWA.
+- `apps/web`: React + Vite + Dexie, PWA. `src/db/db.ts` (tablas) y `src/db/repo.ts` (única vía de escritura: valida con Zod, marca `updatedAt` y encola en la *outbox*).
 - `apps/api`: Worker con Hono, Better Auth y Drizzle.
 - `apps/desktop`: Electron.
 - `packages/shared`: esquemas Zod, tipos y lógica pura. Sin dependencias de navegador ni de Cloudflare.
