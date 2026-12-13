@@ -42,22 +42,26 @@ type Fields<T extends SyncedTable> = Omit<
 const live = <R extends { deletedAt?: number | undefined }>(rows: R[]): R[] =>
   rows.filter((row) => row.deletedAt === undefined);
 
-// Every local write goes through here: it validates, stamps updatedAt and marks the row as
-// pending in the outbox, in one transaction (ADR 0006). Inside a caller's transaction it joins it.
-async function put<T extends SyncedTable>(
+// Validates and stores a row exactly as given (its updatedAt is kept) and marks it as pending in
+// the outbox, in one transaction (ADR 0006). Inside a caller's transaction it joins it.
+export async function putRow<T extends SyncedTable>(
   db: MediaDb,
   table: T,
   row: Row<T>,
-  now = Date.now(),
+  queuedAt = Date.now(),
 ): Promise<Row<T>> {
   const derive = DERIVE[table];
-  const saved = SCHEMAS[table].parse({ ...(derive ? derive(row) : row), updatedAt: now });
+  const saved = SCHEMAS[table].parse(derive ? derive(row) : row);
   await db.transaction('rw', db.table(table), db.outbox, async () => {
     await db.table<Row<T>, string>(table).put(saved);
-    await db.outbox.put({ table, id: saved.id, queuedAt: now });
+    await db.outbox.put({ table, id: saved.id, queuedAt });
   });
   return saved;
 }
+
+// Every local edit goes through here: it stamps updatedAt, then putRow.
+const put = <T extends SyncedTable>(db: MediaDb, table: T, row: Row<T>, now = Date.now()) =>
+  putRow(db, table, { ...row, updatedAt: now }, now);
 
 function tableRepo<T extends SyncedTable>(db: MediaDb, table: T) {
   const rows = () => db.table<Row<T>, string>(table);

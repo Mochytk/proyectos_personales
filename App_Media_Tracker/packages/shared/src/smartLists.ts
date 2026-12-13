@@ -1,7 +1,7 @@
 import { MEDIA_TYPES, STATUSES } from './schema';
 import type { Item, MediaType, SmartFilters, Status } from './schema';
 
-const mediaTypeLabelsES: Record<MediaType, string> = {
+export const mediaTypeLabelsES: Record<MediaType, string> = {
   software: 'Software',
   task: 'Tareas',
   movie: 'Películas',

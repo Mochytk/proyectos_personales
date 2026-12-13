@@ -187,7 +187,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 ### Tarea 3.3: aplicar el plan de importación
 
 - `applyImportPlan(plan)` se ejecuta en una sola transacción: o entra todo o no entra nada.
-- [ ] Commit `feat(web): apply import plans atomically`.
+- [x] Commit `feat(web): apply import plans atomically`.
 
 ## PR 1.4 · `feat/media-ui-shell`
 
@@ -232,7 +232,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 
 ## PR 1.6 · `feat/media-duplicates`
 
-- [ ] **6.1** `findDuplicates(candidate, items, dismissals)` en `shared`. Detecta por clave externa compartida, o por título normalizado, tipo y año. La probabilidad sale `strong` o `probable`. Pruebas con los 40 pares de la sección 7 del documento maestro. Commit `feat(shared): duplicate detection`.
+- [x] **6.1** `findDuplicates(candidate, items, dismissals)` en `shared`. Detecta por clave externa compartida, o por título normalizado, tipo y año. La probabilidad sale `strong` o `probable`. Pruebas con los 40 pares de la sección 7 del documento maestro. Commit `feat(shared): duplicate detection`.
 - [ ] **6.2** Aviso al añadir con «Abrir el existente» (acción principal) y «Añadir igual». Commit `feat(web): duplicate warning on add`.
 - [ ] **6.3** Lista «Posibles duplicados» en Biblioteca, con «No son duplicados» (crea un `duplicate_dismissal`) y «Fusionar». Commit `feat(web): possible duplicates list`.
 - [ ] **6.4** Fusión asistida:
@@ -266,7 +266,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 
 Paridad con la app actual, para que no pierdas nada al cambiarte. Los recordatorios con notificación llegan con la PWA (fase 4) y Electron (fase 5). Los próximos episodios llegan con TMDB (fase 2).
 
-- [ ] **8.1** Trasladar `planner.ts` y `stats.ts` con sus pruebas. Commit `feat(shared): port planner and stats`.
+- [x] **8.1** Trasladar `planner.ts` y `stats.ts` con sus pruebas. Commit `feat(shared): port planner and stats`.
 - [ ] **8.2** Planificador: los mismos grupos de hoy (Vencidos, Hoy, Mañana, Esta semana, Más adelante y Sin fecha), con fecha y hora por elemento. Commit `feat(web): planner`.
 - [ ] **8.3** Bitácora, Estadísticas y Tu año, con los mismos cálculos de hoy. Commit `feat(web): logbook, stats and year in review`.
 
