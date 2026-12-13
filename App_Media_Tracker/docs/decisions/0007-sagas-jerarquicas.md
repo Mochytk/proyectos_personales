@@ -1,6 +1,6 @@
 # 0007 · Sagas jerárquicas para todos los tipos
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (26-11-2026, PR #52)
 - **Fecha:** 25-11-2026
 
 ## Contexto

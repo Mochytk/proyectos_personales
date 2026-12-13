@@ -1,6 +1,6 @@
 # 0003 · Servidor, base de datos y cuenta
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (26-11-2026, PR #52)
 - **Fecha:** 25-11-2026
 
 ## Contexto

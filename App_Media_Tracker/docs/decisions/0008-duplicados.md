@@ -1,6 +1,6 @@
 # 0008 · Duplicados: aviso, lista y fusión asistida
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (26-11-2026, PR #52)
 - **Fecha:** 25-11-2026
 
 ## Contexto
