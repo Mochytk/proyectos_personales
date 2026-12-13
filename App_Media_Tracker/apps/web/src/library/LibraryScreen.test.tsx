@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { repos } from '../db/repo';
 import { renderApp } from '../test/render';
-import { addItem } from '../test/seed';
+import { addItem, seedItem } from '../test/seed';
 
 const titles = () =>
   within(screen.getByRole('list', { name: 'Elementos' }))
@@ -92,5 +92,37 @@ describe('Listas', () => {
     expect(within(region).getByText(/Libros · ★★★★ o más/)).toBeTruthy();
     expect(titles()).toEqual(['Libro bueno']);
     expect(screen.queryByRole('button', { name: /Quitar/ })).toBeNull();
+  });
+});
+
+describe('Possible duplicates', () => {
+  it('counts each pair once, skips deleted rows, and dismisses a pair', async () => {
+    const { db, user } = await renderApp('/biblioteca');
+    await seedItem(db, 'Dune', { year: 2021 });
+    await seedItem(db, 'Dune', { year: 2021 });
+    await seedItem(db, 'Dune', { year: 1984 });
+    const gone = await seedItem(db, 'Dune', { year: 2021 });
+    await repos(db).items.remove(gone.id);
+    await seedItem(db, 'Otra cosa');
+
+    const summary = await screen.findByText('Posibles duplicados');
+    expect(screen.getByLabelText('1 pares').textContent).toBe('1');
+    await user.click(summary);
+    expect(screen.getByText('Mismo tipo y título.')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /No son duplicados/ }));
+
+    await waitFor(() => {
+      expect(screen.queryByText('Posibles duplicados')).toBeNull();
+    });
+    const [dismissal] = await repos(db).dismissals.all();
+    expect(dismissal?.entityKind).toBe('item');
+  });
+
+  it('shows nothing when there are no pairs', async () => {
+    const { db } = await renderApp('/biblioteca');
+    await seedItem(db, 'Dune');
+    await seedItem(db, 'Arrival');
+    await screen.findByText('Dune');
+    expect(screen.queryByText('Posibles duplicados')).toBeNull();
   });
 });

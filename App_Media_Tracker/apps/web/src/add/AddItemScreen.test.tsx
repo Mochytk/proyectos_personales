@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { repos } from '../db/repo';
 import { renderApp } from '../test/render';
+import { seedItem } from '../test/seed';
 
 describe.each(['estante', 'fotograma', 'portada'] as const)('Add form in %s', (style) => {
   it('saves a series with its seasons and shows it', async () => {
@@ -97,5 +98,55 @@ describe('Add form', () => {
     await waitFor(() => {
       expect(heading.querySelector('b')).toBeNull();
     });
+  });
+});
+
+describe.each(['estante', 'fotograma', 'portada'] as const)('Duplicate warning in %s', (style) => {
+  async function fillDune(user: Awaited<ReturnType<typeof renderApp>>['user']) {
+    await user.type(await screen.findByLabelText('Título'), 'Dune');
+    await user.type(screen.getByLabelText('Año (opcional)'), '2021');
+    await user.click(screen.getByRole('button', { name: 'Guardar' }));
+  }
+
+  it('warns before saving and opens the existing item', async () => {
+    const { db, user } = await renderApp('/anadir/movie', { style });
+    const existing = await seedItem(db, 'Dune', { year: 2021, status: 'in_progress' });
+    await fillDune(user);
+
+    expect(await screen.findByText(/Ya tienes algo parecido/)).toBeTruthy();
+    expect(screen.getByText(/película, 2021, en curso/)).toBeTruthy();
+    const open = screen.getByRole('link', { name: 'Abrir el existente' });
+    expect(document.activeElement).toBe(open);
+    expect(await repos(db).items.all()).toHaveLength(1);
+
+    await user.click(open);
+    expect(await screen.findByRole('heading', { name: 'Dune' })).toBeTruthy();
+    expect(await repos(db).items.all()).toHaveLength(1);
+    expect(existing.id).toBeTruthy();
+  });
+
+  it('adds anyway and remembers the pair as not duplicates', async () => {
+    const { db, user } = await renderApp('/anadir/movie', { style });
+    const existing = await seedItem(db, 'Dune', { year: 2021 });
+    await fillDune(user);
+    await user.click(await screen.findByRole('button', { name: 'Añadir igual' }));
+
+    await screen.findByRole('heading', { name: 'Dune' });
+    const items = await repos(db).items.all();
+    expect(items).toHaveLength(2);
+    const dismissals = await repos(db).dismissals.all();
+    expect(dismissals).toHaveLength(1);
+    expect(new Set([dismissals[0]?.aId, dismissals[0]?.bId])).toEqual(
+      new Set(items.map((i) => i.id)),
+    );
+    expect(items.map((i) => i.id)).toContain(existing.id);
+  });
+
+  it('does not warn about a remake from another year', async () => {
+    const { db, user } = await renderApp('/anadir/movie', { style });
+    await seedItem(db, 'Dune', { year: 1984 });
+    await fillDune(user);
+    await screen.findByRole('heading', { name: 'Dune' });
+    expect(screen.queryByText(/Ya tienes algo parecido/)).toBeNull();
   });
 });

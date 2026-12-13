@@ -5,6 +5,7 @@ import type { MediaDb } from '../db/db';
 import { AddItemScreen } from '../add/AddItemScreen';
 import { AddMenu } from '../add/AddMenu';
 import { DatabaseProvider } from '../db/DatabaseProvider';
+import { MergeScreen } from '../duplicates/MergeScreen';
 import { EnjoyingScreen } from '../enjoying/EnjoyingScreen';
 import { LibraryScreen } from '../library/LibraryScreen';
 import { ItemDetailScreen } from '../detail/ItemDetailScreen';
@@ -67,6 +68,7 @@ export function AppRoutes() {
       />
       <Route path="biblioteca" element={<LibraryScreen />} />
       <Route path="biblioteca/:id" element={<ItemDetailScreen />} />
+      <Route path="fusionar/:a/:b" element={<MergeScreen />} />
       <Route path="sagas/:id" element={<SagaScreen />} />
       <Route path="anadir/:type" element={<AddItemScreen />} />
       <Route path="planificador" element={<PlannerScreen />} />

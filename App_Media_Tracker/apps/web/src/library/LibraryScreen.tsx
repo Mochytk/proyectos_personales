@@ -14,6 +14,7 @@ import { Link, useSearchParams } from 'react-router';
 import { STATUS_LABELS, TYPE_LABELS } from '../add/mediaTypes';
 import { useDb } from '../db/DatabaseProvider';
 import { repos } from '../db/repo';
+import { DuplicatesSection } from '../duplicates/DuplicatesSection';
 import { ConfirmDelete } from '../ui/ConfirmDelete';
 import { ItemProgress } from '../ui/Progress';
 import { queryItems, SORT_LABELS, type SortKey } from './filters';
@@ -78,16 +79,17 @@ export function LibraryScreen() {
 
   const data = useLiveQuery(async () => {
     const r = repos(db);
-    const [items, lists, entries] = await Promise.all([
+    const [items, lists, entries, dismissals] = await Promise.all([
       r.items.all(),
       r.lists.all(),
       r.listEntries.all(),
+      r.dismissals.all(),
     ]);
-    return { items, lists, entries };
+    return { items, lists, entries, dismissals };
   }, [db]);
   if (!data) return null;
 
-  const { items, lists, entries } = data;
+  const { items, lists, entries, dismissals } = data;
   const list = lists.find((l) => l.id === params.get('lista'));
   const select = (id?: string) => {
     setRenaming(false);
@@ -111,6 +113,8 @@ export function LibraryScreen() {
   return (
     <>
       <h1 className="page-title">Biblioteca</h1>
+
+      <DuplicatesSection items={items} dismissals={dismissals} />
 
       <section className="lists" aria-label="Listas">
         <div className="chips">
