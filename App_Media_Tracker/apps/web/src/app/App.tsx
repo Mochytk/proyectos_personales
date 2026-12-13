@@ -10,8 +10,8 @@ import { LibraryScreen } from '../library/LibraryScreen';
 import { ItemDetailScreen } from '../detail/ItemDetailScreen';
 import { LogbookRoutes } from '../logbook/LogbookRoutes';
 import { PlannerScreen } from '../planner/PlannerScreen';
+import { SagaScreen } from '../sagas/SagaScreen';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
-import { Placeholder } from '../screens/Placeholder';
 import { SettingsScreen } from '../settings/SettingsScreen';
 import { useSettings } from '../settings/useSettings';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
@@ -67,10 +67,7 @@ export function AppRoutes() {
       />
       <Route path="biblioteca" element={<LibraryScreen />} />
       <Route path="biblioteca/:id" element={<ItemDetailScreen />} />
-      <Route
-        path="sagas/:id"
-        element={<Placeholder title="Saga" text="El detalle de la saga llega pronto." />}
-      />
+      <Route path="sagas/:id" element={<SagaScreen />} />
       <Route path="anadir/:type" element={<AddItemScreen />} />
       <Route path="planificador" element={<PlannerScreen />} />
       <Route path="bitacora/*" element={<LogbookRoutes />} />

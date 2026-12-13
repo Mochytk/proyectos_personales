@@ -4,7 +4,8 @@ export const MAX_DEPTH = 4;
 
 const live = (entries: CollectionEntry[]) => entries.filter((e) => e.deletedAt === undefined);
 
-const childrenOf = (entries: CollectionEntry[]) => {
+/** Live entries by parent collection, each list in reading order. */
+export const childrenOf = (entries: CollectionEntry[]) => {
   const byParent = new Map<string, CollectionEntry[]>();
   for (const e of live(entries))
     byParent.set(e.collectionId, [...(byParent.get(e.collectionId) ?? []), e]);

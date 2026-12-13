@@ -1,0 +1,90 @@
+/* Import and export in Ajustes. Colours and shapes come from the --p-* tokens of the style. */
+.backup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.backup .field-title {
+  font-family: var(--p-display);
+  font-variation-settings: 'wdth' var(--p-wdth);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.backup .card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.backup input[type='file'] {
+  padding: 0.5rem 0.75rem;
+}
+.backup input[type='file']::file-selector-button {
+  min-height: 44px;
+  margin-right: 0.75rem;
+  padding: 0 1rem;
+  border: 1.5px solid var(--p-ink);
+  border-radius: var(--p-r-sm);
+  background: transparent;
+  color: var(--p-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.backup h3 {
+  font-size: 1.25rem;
+}
+.backup h4 {
+  margin: 0;
+  font-family: var(--p-display);
+  font-variation-settings: 'wdth' var(--p-wdth);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.backup-error {
+  padding: 0.75rem;
+  border: 1.5px solid var(--p-accent-text);
+  border-radius: var(--p-r-sm);
+  overflow-wrap: anywhere;
+}
+.backup-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--p-ink);
+}
+.backup table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.backup th,
+.backup td {
+  padding: 0.5rem 0.25rem;
+  text-align: right;
+  border-bottom: 1px solid var(--p-line);
+}
+.backup th:first-child {
+  text-align: left;
+}
+.backup thead th {
+  font-size: 0.875rem;
+  color: var(--p-muted);
+}
+.backup ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+.backup .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.backup .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
