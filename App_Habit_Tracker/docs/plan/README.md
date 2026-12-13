@@ -81,7 +81,7 @@ Detalle en [`fase-3-gimnasio-y-metricas.md`](fase-3-gimnasio-y-metricas.md).
 | --- | --- |
 | `feat/shared-gym-rules` | Esquemas Zod de gym; 1RM (Epley), volumen y récords, con TDD (PR #65) |
 | `feat/gym-sync-tables` | Las 8 tablas nuevas en el protocolo de sincronización, la migración y la versión 2 de Dexie, con tests de aislamiento (agregada al escribir el plan detallado) (PR #66) |
-| `feat/exercise-catalog` | Catálogo inicial (`docs/catalogo-gym.md`), editable |
+| `feat/exercise-catalog` | Catálogo inicial (`docs/catalogo-gym.md`), editable (PR #72) |
 | `feat/routines` | Rutinas y las dos plantillas A/B |
 | `feat/workout-session` | Sesión en curso: series, "la última vez", temporizador de descanso, guardado continuo |
 | `feat/body-metrics` | Peso y medidas de ambos lados |
