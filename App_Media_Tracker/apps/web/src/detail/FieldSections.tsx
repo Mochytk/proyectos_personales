@@ -8,8 +8,10 @@ import type { Save } from './ProgressSection';
 export function RatingSection({ item, save }: { item: Item; save: Save }) {
   const db = useDb();
   return (
-    <fieldset className="card field">
-      <legend>Calificación</legend>
+    <section className="card" role="group" aria-labelledby="rating-title">
+      <h2 className="section-title" id="rating-title">
+        Calificación
+      </h2>
       <div className="stars">
         {[1, 2, 3, 4, 5].map((n) => (
           <button
@@ -23,11 +25,11 @@ export function RatingSection({ item, save }: { item: Item; save: Save }) {
               save(() => updateItem(db, item.id, { rating: item.rating === n ? undefined : n }));
             }}
           >
-            <span aria-hidden="true">★</span>
+            <span aria-hidden="true">{n <= (item.rating ?? 0) ? '★' : '☆'}</span>
           </button>
         ))}
       </div>
-    </fieldset>
+    </section>
   );
 }
 
@@ -150,8 +152,10 @@ export function ListsSection(props: {
   const normal = lists.filter((l) => !l.isSmartList);
   if (normal.length === 0) return null;
   return (
-    <fieldset className="card field">
-      <legend>Listas</legend>
+    <section className="card" role="group" aria-labelledby="lists-title">
+      <h2 className="section-title" id="lists-title">
+        Listas
+      </h2>
       {normal.map((list) => {
         const entry = entries.find((e) => e.listId === list.id);
         return (
@@ -170,6 +174,6 @@ export function ListsSection(props: {
           </label>
         );
       })}
-    </fieldset>
+    </section>
   );
 }

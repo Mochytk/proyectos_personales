@@ -98,7 +98,7 @@
   height: 48px;
   border: 0;
   background: transparent;
-  color: var(--p-line);
+  color: var(--p-muted);
   font-size: 1.75rem;
   line-height: 1;
   cursor: pointer;
@@ -168,4 +168,26 @@
 }
 .page-sub {
   margin-top: -0.5rem;
+}
+
+/* In a list the bar is a thin line, whatever the style draws for the detail. */
+.item-list .bar {
+  height: 10px;
+  aspect-ratio: auto;
+  box-shadow: none;
+}
+.item-list .units {
+  height: 44px;
+}
+
+.back-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--p-ink);
+}
+/* Seven spines side by side do not fit a phone card in every style: let them wrap. */
+.saga-card .units {
+  flex-wrap: wrap;
+  row-gap: 1rem;
 }

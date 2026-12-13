@@ -54,7 +54,9 @@ export function ItemDetailScreen() {
   return (
     <>
       <p>
-        <Link to="/biblioteca">Biblioteca</Link>
+        <Link to="/biblioteca" className="back-link">
+          Biblioteca
+        </Link>
       </p>
       <h1 className="page-title">{item.title}</h1>
       <p className="page-sub">
