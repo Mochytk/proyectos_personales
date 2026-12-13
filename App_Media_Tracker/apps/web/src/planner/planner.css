@@ -1,0 +1,82 @@
+/* Planner. Colours and shapes come from the --p-* tokens of the active style. */
+.plan-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.plan-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.25rem;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--p-r);
+}
+.plan-check {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.plan-check::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  border: 2px solid var(--p-ink);
+  border-radius: 50%;
+}
+.plan-check:hover::before {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+}
+.plan-mark {
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  border: 2px dashed var(--p-muted);
+  border-radius: 50%;
+}
+.plan-edit,
+.date-form {
+  grid-column: 2;
+}
+.plan-edit {
+  justify-self: start;
+}
+.date-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+.date-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+.date-form .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Room for the button beside the text once the row is wide. */
+@media (min-width: 600px) {
+  .plan-row {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+  }
+  .plan-edit {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .date-form {
+    grid-column: 2 / -1;
+  }
+}

@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router';
 import type { MediaDb } from '../db/db';
 import { DatabaseProvider } from '../db/DatabaseProvider';
+import { PlannerScreen } from '../planner/PlannerScreen';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
 import { Placeholder } from '../screens/Placeholder';
 import { SettingsScreen } from '../settings/SettingsScreen';
@@ -22,7 +23,7 @@ const ICONS = {
 function Tab(props: { to: string; label: string; icon: string; className?: string }) {
   const { to, label, icon, className = 'tab' } = props;
   return (
-    <NavLink to={to} end className={className}>
+    <NavLink to={to} end={to === '/'} className={className}>
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
@@ -73,15 +74,7 @@ export function AppRoutes() {
           />
         }
       />
-      <Route
-        path="planificador"
-        element={
-          <Placeholder
-            title="Planificador"
-            text="Aquí verás lo que tienes para hoy y los próximos días."
-          />
-        }
-      />
+      <Route path="planificador" element={<PlannerScreen />} />
       <Route
         path="bitacora"
         element={
