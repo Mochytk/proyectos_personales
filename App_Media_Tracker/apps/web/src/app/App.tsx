@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router';
 import type { MediaDb } from '../db/db';
 import { DatabaseProvider } from '../db/DatabaseProvider';
+import { LogbookRoutes } from '../logbook/LogbookRoutes';
 import { PlannerScreen } from '../planner/PlannerScreen';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
 import { Placeholder } from '../screens/Placeholder';
@@ -75,12 +76,7 @@ export function AppRoutes() {
         }
       />
       <Route path="planificador" element={<PlannerScreen />} />
-      <Route
-        path="bitacora"
-        element={
-          <Placeholder title="Bitácora" text="Aquí quedará el registro de lo que has terminado." />
-        }
-      />
+      <Route path="bitacora/*" element={<LogbookRoutes />} />
       <Route path="ajustes" element={<SettingsScreen />} />
       <Route path="*" element={<NotFoundScreen />} />
     </Routes>
