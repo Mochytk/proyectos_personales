@@ -1,8 +1,25 @@
 # Arquitectura (borrador, fase 0)
 
-> Estado: **borrador**. Las partes marcadas como *hipótesis* se deciden con los spikes de la fase 0 (`docs/spikes/`) y quedan como ADR en `docs/decisions/`. Formato de nota: `formato-de-nota.md`. Sincronización: `protocolo-sincronizacion.md`. Amenazas: `amenazas.md`.
+> Estado: **borrador actualizado al cierre de la fase 0**. Cambio principal: en la v1 la captura del iPhone usa un Atajo e iCloud Drive con Protección avanzada de datos (ADR 0004); la PWA y el relay quedan para una versión futura.
+>
+> Estado anterior: **borrador**. Las partes marcadas como *hipótesis* se deciden con los spikes de la fase 0 (`docs/spikes/`) y quedan como ADR en `docs/decisions/`. Formato de nota: `formato-de-nota.md`. Sincronización: `protocolo-sincronizacion.md`. Amenazas: `amenazas.md`.
 
 ## Vista general
+
+**v1 (ADR 0004):**
+
+```
+ iPhone (captura)                   iCloud Drive                          Mac (cerebro)
+┌──────────────────────┐  .m4a  ┌──────────────────────────┐  .m4a  ┌────────────────────────────────┐
+│ Atajo en el botón de │ ──────►│ Atajos/SegundoCerebro/   │ ──────►│ vigila la carpeta → inbox/     │
+│ acción; compartir →  │  .txt  │ cifrado de extremo a     │        │ ingest: transcribe, MarkItDown │
+│ "Nota SC" para texto │        │ extremo (Protección      │        │ core: bóveda + índice + búsq.  │
+└──────────────────────┘        │ avanzada de datos)       │        │ app Electron (UI)              │
+                                └──────────────────────────┘        │ servidor MCP (stdio) ◄─ Claude │
+                                                                    └────────────────────────────────┘
+```
+
+**Diseño original (versión futura, PWA + relay):**
 
 ```
  iPhone (captura)                 Cloudflare (buzón)                 Mac (cerebro)
@@ -29,9 +46,9 @@
 | CLI | `apps/mcp` o `packages/core` | `capture`, `reindex`, `verify`, `export`, `proposals approve` | 1 |
 | Ingesta | `services/ingest` | MarkItDown (Python) y transcripción, como procesos hijos aislados con límites | 2, 4 |
 | App de escritorio | `apps/desktop` | Bandeja, notas, búsqueda, propuestas, dispositivos y ajustes | 3 |
-| Captura iPhone | `apps/capture-web` | Grabar, escribir, cifrar y encolar sin red | 5 |
-| Relay | `apps/relay` | Buzón de blobs cifrados: subir, listar, bajar, confirmar y caducar | 5 |
-| Cripto | `packages/crypto` | Emparejamiento, derivación de claves y sobres AES-GCM con WebCrypto (igual en Node, navegador y Workers) | 5 |
+| Captura iPhone | Atajos de iOS (sin código en el repo; guía en `docs/`) | Grabar con el botón de acción, compartir texto o enlaces, guardar en iCloud Drive | 4 + 5 |
+| Importador de iCloud | `packages/core` | Vigilar la carpeta del Atajo, importar a `inbox/` sin duplicar y mover el original a `attachments/` | 4 + 5 |
+| *(futuro)* Captura web, relay y cripto | `apps/capture-web`, `apps/relay`, `packages/crypto` | PWA, buzón cifrado y protocolo propio (spikes C y E) | Después de la v1 |
 | Evaluación | `eval/` | Preguntas de oro, notas sintéticas, recall@5, MRR y latencia | 1–2 |
 
 ## Procesos en el Mac
@@ -56,7 +73,9 @@ Por qué un servicio separado de Electron: la guía de seguridad de Electron rec
 
 **Captura de texto (fase 1).** `sb capture "texto"` → nota en `inbox/` (escritura atómica) → índice FTS → embeddings en segundo plano.
 
-**Nota de voz desde el iPhone (fase 5).**
+**Nota de voz desde el iPhone (v1, ADR 0004).** Presionas el botón de acción, hablas y tocas para detener. El Atajo guarda el `.m4a` en iCloud Drive, que lo sube cifrado cuando hay señal. En el Mac, el núcleo ve el archivo nuevo, lo copia a `inbox/` (el hash del archivo es su `capture_id`, así que no se duplica), lo transcribe, escribe la nota y solo entonces mueve el original a `attachments/`.
+
+**Nota de voz desde el iPhone (diseño original con relay, versión futura).**
 
 1. El iPhone graba, cifra con la clave del emparejamiento y guarda en su cola local.
 2. Cuando hay red, sube el blob al relay con su `capture_id`.
@@ -116,6 +135,6 @@ Si el Mac está apagado, el blob espera en el relay hasta su caducidad.
 | --- | --- | --- |
 | `whisper.cpp` o `faster-whisper`, y qué modelo | A | Errores por palabra en español de Chile, velocidad real en tu M1, RAM máxima, empaquetado |
 | Modelo de embeddings, runtime y SQLite (`node:sqlite`, vectores en JS o `sqlite-vec`) | B | recall@5, MRR, latencia, RAM y tamaño |
-| Captura en el iPhone: PWA o Atajo de iOS | C | Toques, formato de audio, permisos, almacenamiento y trabajo sin red |
+| Captura en el iPhone: **Atajo + iCloud Drive** (ADR 0004) | C | Pendiente: prueba de 10 min del Atajo |
 | SDK de MCP (v1 o v2), registro en Claude Code y Desktop, y opción remota | D | Que funcione de punta a punta y qué exigiría la opción remota |
-| Almacenamiento del relay (KV, D1, Durable Objects o R2) y protocolo | E | Límites gratuitos, tamaño de blob, caducidad y si piden tarjeta |
+| Relay: **KV** si algún día vuelve la PWA (fuera de la v1) | E | Hecho |
