@@ -1,0 +1,304 @@
+{
+  "format": "media-tracker-backup",
+  "schemaVersion": 6,
+  "exportedAt": "2026-10-13T14:00:00.000Z",
+  "data": {
+    "items": [
+      {
+        "id": "0d500797-7ab2-5afa-b39d-1460e7c1846b",
+        "createdAt": 1791817200000,
+        "updatedAt": 1791817201000,
+        "title": "Matrix",
+        "subtitle": "1999",
+        "normalizedTitle": "matrix",
+        "type": "movie",
+        "status": "completed",
+        "progress": 1,
+        "rating": 5,
+        "tags": [
+          "ciencia ficción",
+          "clásico"
+        ],
+        "notes": "Revisar la trilogía",
+        "completedAt": 1791817201000,
+        "externalKeys": [
+          "tmdb:movie:603"
+        ],
+        "posterUrl": "https://image.tmdb.org/t/p/w342/p.jpg",
+        "overview": "Un hacker descubre la verdad.",
+        "releaseDate": "1999-03-30",
+        "year": 1999
+      },
+      {
+        "id": "e52b96b3-d26b-5951-8821-9dc19720d485",
+        "createdAt": 1791817200000,
+        "updatedAt": 1791817202000,
+        "title": "The Expanse",
+        "subtitle": "2015",
+        "normalizedTitle": "expanse",
+        "type": "tv_show",
+        "status": "in_progress",
+        "progress": 0,
+        "checkpointType": "episodes",
+        "currentCheckpoint": 25,
+        "totalCheckpoints": 62,
+        "seasons": [
+          10,
+          13,
+          13,
+          10,
+          10,
+          6
+        ],
+        "nextEpisode": {
+          "date": "2026-11-01",
+          "season": 6,
+          "episode": 7
+        },
+        "tags": [],
+        "externalKeys": [
+          "tmdb:tv:63639"
+        ]
+      },
+      {
+        "id": "2fffe56d-9d66-58dc-827c-0ff2f690333c",
+        "createdAt": 1791817200000,
+        "updatedAt": 1791817203000,
+        "title": "Project Hail Mary",
+        "subtitle": "Andy Weir",
+        "normalizedTitle": "project hail mary",
+        "type": "book",
+        "status": "in_progress",
+        "progress": 0,
+        "checkpointType": "pages",
+        "currentCheckpoint": 212,
+        "totalCheckpoints": 476,
+        "tags": [],
+        "externalKeys": [
+          "openlibrary:OL21745884W"
+        ],
+        "posterUrl": "https://covers.openlibrary.org/b/id/10389354-M.jpg"
+      },
+      {
+        "id": "3c1cd230-9105-5496-9b5d-0a8f6436e368",
+        "createdAt": 1791817200000,
+        "updatedAt": 1791817204000,
+        "title": "Elden Ring",
+        "subtitle": "2022",
+        "normalizedTitle": "elden ring",
+        "type": "video_game",
+        "status": "unstarted",
+        "progress": 0,
+        "tags": [],
+        "externalKeys": [
+          "rawg:326243"
+        ]
+      },
+      {
+        "id": "d387fd36-db88-5663-9d35-a4b6039746e7",
+        "createdAt": 1791817200000,
+        "updatedAt": 1791817205000,
+        "title": "Renovar suscripción",
+        "normalizedTitle": "renovar suscripcion",
+        "type": "task",
+        "status": "unstarted",
+        "progress": 0,
+        "tags": [],
+        "dueDate": 1793718000000,
+        "dueHasTime": true,
+        "remind": true,
+        "notifiedAt": 1791817205000,
+        "externalKeys": []
+      },
+      {
+        "id": "bc72c614-c1c0-5875-8799-e57159b4d60c",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281206000,
+        "title": "El imperio final",
+        "subtitle": "Brandon Sanderson",
+        "normalizedTitle": "imperio final",
+        "type": "book",
+        "status": "completed",
+        "progress": 0,
+        "checkpointType": "pages",
+        "currentCheckpoint": 541,
+        "totalCheckpoints": 541,
+        "tags": [],
+        "completedAt": 1760281206000,
+        "externalKeys": []
+      },
+      {
+        "id": "22dc8055-2752-577d-8af1-70be37f95b35",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281207000,
+        "title": "El pozo de la ascensión",
+        "subtitle": "Brandon Sanderson",
+        "normalizedTitle": "pozo de la ascension",
+        "type": "book",
+        "status": "in_progress",
+        "progress": 0,
+        "checkpointType": "pages",
+        "currentCheckpoint": 120,
+        "totalCheckpoints": 704,
+        "tags": [],
+        "externalKeys": []
+      },
+      {
+        "id": "4b0d0eb4-6339-5973-bdbb-3a9561e1ed3d",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281208000,
+        "title": "Aliento de los dioses",
+        "normalizedTitle": "aliento de los dioses",
+        "type": "book",
+        "status": "unstarted",
+        "progress": 0,
+        "tags": [],
+        "externalKeys": []
+      },
+      {
+        "id": "9c5fc529-a935-5a1e-a3a2-1f45c148cdd4",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281209000,
+        "title": "Dune",
+        "subtitle": "Frank Herbert",
+        "normalizedTitle": "dune",
+        "type": "book",
+        "status": "completed",
+        "progress": 0,
+        "checkpointType": "pages",
+        "currentCheckpoint": 688,
+        "totalCheckpoints": 688,
+        "rating": 5,
+        "tags": [
+          "clásico"
+        ],
+        "completedAt": 1759000000000,
+        "externalKeys": []
+      }
+    ],
+    "lists": [
+      {
+        "id": "c8f86359-17d7-5313-9d17-188ab4ab34ee",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281200000,
+        "name": "Ciencia ficción",
+        "isPinned": true,
+        "type": "collection",
+        "layoutStyle": "medium_grid",
+        "itemShape": "tall",
+        "sortOrder": "a_z"
+      },
+      {
+        "id": "f4fc0bbc-27c2-5be5-b0e1-aace54a6ca19",
+        "createdAt": 1760281201000,
+        "updatedAt": 1760281201000,
+        "name": "Para ver",
+        "isPinned": false,
+        "type": "todo",
+        "isSmartList": true,
+        "smartFilters": {
+          "types": [
+            "movie",
+            "tv_show"
+          ],
+          "statuses": [
+            "in_progress",
+            "unstarted"
+          ],
+          "minRating": 4,
+          "tags": [
+            "clásico"
+          ],
+          "staleDays": 30
+        }
+      }
+    ],
+    "listEntries": [
+      {
+        "id": "4fda430a-0d0d-5180-a725-859b5ed856cd",
+        "createdAt": 1791817200000,
+        "updatedAt": 1791817202000,
+        "listId": "c8f86359-17d7-5313-9d17-188ab4ab34ee",
+        "itemId": "e52b96b3-d26b-5951-8821-9dc19720d485"
+      }
+    ],
+    "collections": [
+      {
+        "id": "e5e02c59-5c2a-558a-b54b-a43f447041ff",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281208000,
+        "name": "Nacidos de la bruma",
+        "normalizedName": "nacidos de la bruma",
+        "kind": "book",
+        "externalKeys": []
+      },
+      {
+        "id": "eab1c2ed-1b14-5560-a2e7-dd05e386a1a5",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281209000,
+        "name": "Dune",
+        "normalizedName": "dune",
+        "kind": "book",
+        "externalKeys": []
+      }
+    ],
+    "collectionEntries": [
+      {
+        "id": "0279bddf-7ff4-57d4-a48b-c2d4a04bdf62",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281206000,
+        "collectionId": "e5e02c59-5c2a-558a-b54b-a43f447041ff",
+        "childKind": "item",
+        "childId": "bc72c614-c1c0-5875-8799-e57159b4d60c",
+        "position": 1
+      },
+      {
+        "id": "2be91866-a9f8-5fa4-b89d-2935733a0e22",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281207000,
+        "collectionId": "e5e02c59-5c2a-558a-b54b-a43f447041ff",
+        "childKind": "item",
+        "childId": "22dc8055-2752-577d-8af1-70be37f95b35",
+        "position": 2
+      },
+      {
+        "id": "a9d14eb4-dcf6-5c2f-9bb6-7f2ed81a79cc",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281208000,
+        "collectionId": "e5e02c59-5c2a-558a-b54b-a43f447041ff",
+        "childKind": "item",
+        "childId": "4b0d0eb4-6339-5973-bdbb-3a9561e1ed3d"
+      },
+      {
+        "id": "623082b4-dc63-567c-b25b-f308448d3eb1",
+        "createdAt": 1760281200000,
+        "updatedAt": 1760281209000,
+        "collectionId": "eab1c2ed-1b14-5560-a2e7-dd05e386a1a5",
+        "childKind": "item",
+        "childId": "9c5fc529-a935-5a1e-a3a2-1f45c148cdd4",
+        "position": 1
+      }
+    ],
+    "duplicateDismissals": [
+      {
+        "id": "dc23e7f9-46c2-5f8d-b6a5-5fc91954f3dd",
+        "entityKind": "item",
+        "aId": "0d500797-7ab2-5afa-b39d-1460e7c1846b",
+        "bId": "e52b96b3-d26b-5951-8821-9dc19720d485",
+        "createdAt": 1791900000000,
+        "updatedAt": 1791900000000
+      }
+    ],
+    "settings": {
+      "id": "01dc0b79-4d32-5e24-a143-2306da983c70",
+      "createdAt": 1791900000000,
+      "updatedAt": 1791900000000,
+      "style": "rotate",
+      "showEnjoying": true,
+      "showPlanner": false,
+      "showLogbook": true,
+      "pileLayoutStyle": "large_grid",
+      "pileItemShape": "tall"
+    }
+  }
+}

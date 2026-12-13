@@ -221,20 +221,13 @@ export function sanitizeLegacyData(raw: unknown): LegacyData {
 }
 
 /**
- * Parses a legacy backup file (v1 to v5), upgrading old formats.
+ * Reads an already parsed legacy backup (v1 to v5), upgrading old formats.
  * Throws an Error with a user-facing (Spanish) message.
  */
-export function parseLegacyBackup(
-  text: string,
+export function legacyBackupFromJson(
+  parsed: unknown,
   currentVersion: number = LEGACY_BACKUP_VERSION,
 ): LegacyData {
-  assertFileSize(text);
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(text);
-  } catch {
-    throw new Error('El archivo no es un JSON válido.');
-  }
   if (!isObject(parsed) || parsed.format !== BACKUP_FORMAT || !isObject(parsed.data)) {
     throw new Error('Este archivo no es un respaldo de Media Tracker.');
   }
@@ -251,4 +244,19 @@ export function parseLegacyBackup(
   }
   assertRowCount(parsed.data);
   return sanitizeLegacyData(migrateBackupData(parsed.data, fileVersion, currentVersion));
+}
+
+/** Text of a legacy backup file to legacy data. */
+export function parseLegacyBackup(
+  text: string,
+  currentVersion: number = LEGACY_BACKUP_VERSION,
+): LegacyData {
+  assertFileSize(text);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new Error('El archivo no es un JSON válido.');
+  }
+  return legacyBackupFromJson(parsed, currentVersion);
 }
