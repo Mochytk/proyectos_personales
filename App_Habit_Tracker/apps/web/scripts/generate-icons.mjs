@@ -20,7 +20,10 @@ try {
     const page = await browser.newPage({ viewport: { width: size, height: size } });
     const html = `<style>html,body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`;
     await page.setContent(html);
-    await writeFile(new URL(`public/${file}`, root), await page.screenshot({ omitBackground: false }));
+    await writeFile(
+      new URL(`public/${file}`, root),
+      await page.screenshot({ omitBackground: false }),
+    );
     await page.close();
     console.log(`public/${file}`);
   }
