@@ -8,3 +8,4 @@ export {
 export { buildImportPlan, type ImportPlan, type PossibleDuplicate } from './plan';
 export { MAX_FILE_BYTES, MAX_ROWS } from './limits';
 export { emptyDataset, type Dataset, type ImportIssue, type ImportResult } from './types';
+export { SYNC_FORMAT } from './legacySync';

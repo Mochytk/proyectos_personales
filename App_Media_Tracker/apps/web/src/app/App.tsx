@@ -7,6 +7,7 @@ import { AddMenu } from '../add/AddMenu';
 import { DatabaseProvider } from '../db/DatabaseProvider';
 import { LogbookRoutes } from '../logbook/LogbookRoutes';
 import { PlannerScreen } from '../planner/PlannerScreen';
+import { SagaScreen } from '../sagas/SagaScreen';
 import { ItemPlaceholder } from '../screens/ItemPlaceholder';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
 import { Placeholder } from '../screens/Placeholder';
@@ -79,6 +80,7 @@ export function AppRoutes() {
         }
       />
       <Route path="biblioteca/:id" element={<ItemPlaceholder />} />
+      <Route path="sagas/:id" element={<SagaScreen />} />
       <Route path="anadir/:type" element={<AddItemScreen />} />
       <Route path="planificador" element={<PlannerScreen />} />
       <Route path="bitacora/*" element={<LogbookRoutes />} />
