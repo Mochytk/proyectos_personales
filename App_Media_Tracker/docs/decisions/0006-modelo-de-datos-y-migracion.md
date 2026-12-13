@@ -1,6 +1,6 @@
 # 0006 · Modelo de datos e importación de la app actual
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (26-11-2026, PR #52)
 - **Fecha:** 25-11-2026
 
 ## Contexto

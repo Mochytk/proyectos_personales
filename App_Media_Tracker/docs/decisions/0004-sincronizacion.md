@@ -1,6 +1,6 @@
 # 0004 · Sincronización offline-first
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (26-11-2026, PR #52)
 - **Fecha:** 25-11-2026
 
 ## Contexto

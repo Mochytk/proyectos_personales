@@ -1,6 +1,6 @@
 # 0001 · Reescritura, estructura del repositorio y herramientas base
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (26-11-2026, PR #52)
 - **Fecha:** 25-11-2026
 
 ## Contexto
