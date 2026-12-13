@@ -26,8 +26,8 @@ Todo el proyecto queda en producción antes del 31-12-2026. Eso incluye todas la
 1. `docs/cuentas.md`, pasos 1, 2, 4 y 5: Neon, GitHub, Brevo y Cloudflare.
 2. Fusionar #61 (dependencias) y #58 (el workflow de migraciones en `main`).
 3. `docs/cuentas.md`, paso 3: migrar `preview` y `production`, las dos desde `app/habit_tracker`.
-4. Fusionar #57 y después #63 (PWA). No fusionar todavía #65, #66 ni #72 (gimnasio): #66 trae una migración que esta *release* no necesita.
-5. Fusionar la PR de *release* #50, que ya trae #57 y #63. Eso despliega producción.
+4. Fusionar #57, #63 y #80, en ese orden (PWA y aviso de versión nueva). No fusionar todavía #65, #66 ni #72 (gimnasio): #66 trae una migración que esta *release* no necesita.
+5. Fusionar la PR de *release* #50, que ya trae #57, #63 y #80. Eso despliega producción.
 6. `docs/cuentas.md`, paso 6: crear tu cuenta y cerrar el registro. Paso 7: mandarme los `cpuTime` del login.
 7. Instalarla en el iPhone con `docs/instalar-en-iphone.md`.
 
