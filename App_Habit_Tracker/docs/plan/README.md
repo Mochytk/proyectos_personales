@@ -64,9 +64,12 @@ Cierre: revisión de seguridad independiente (un subagente que no vio el código
 
 ## Fase 4 (básica) · PWA instalable
 
+**Estado:** en curso (13-12-2026). Es una fase chica, así que no tiene plan detallado: cada fila es una PR. El service worker se separó de `feat/pwa-install` porque depende de una decisión tuya.
+
 | Rama | Contenido |
 | --- | --- |
-| `feat/pwa-install` | Manifest, íconos, `apple-touch-icon`, meta tags de iOS, service worker con caché de la app, `navigator.storage.persist()` |
+| `feat/pwa-install` | Manifest, íconos, `apple-touch-icon`, meta tags de iOS, `navigator.storage.persist()` (PR #57) |
+| `feat/pwa-offline` | Service worker con caché de la app, para abrirla sin conexión. Espera tu decisión: `vite-plugin-pwa` o un service worker propio |
 | `docs/pwa-ios-guide` | Guía paso a paso para instalarla en tu iPhone y limitaciones de iOS verificadas en tu versión |
 
 El resto de la fase 4 (actualización de versiones con aviso, pruebas sin conexión más finas) va después de la fase 3.
