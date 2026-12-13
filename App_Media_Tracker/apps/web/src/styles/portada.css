@@ -1,0 +1,119 @@
+/* Portada: covers fanned like cards in a hand (ADR 0010). Tokens from docs/diseno/direcciones.html. */
+:root[data-style='portada'] {
+  --p-display: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --p-body: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --p-wdth: 100;
+  --p-tw: 850;
+  --p-title-size: 2.25rem;
+  --p-r: 16px;
+  --p-r-sm: 8px;
+  --p-bg: #efedf4;
+  --p-surface: #ffffff;
+  --p-ink: #1c1830;
+  --p-muted: #565070;
+  --p-line: #d9d4e5;
+  --p-accent: #5a33d4;
+  --p-on-accent: #ffffff;
+  --p-accent-text: #5a33d4;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style='portada'] {
+    --p-bg: #14121c;
+    --p-surface: #1e1b29;
+    --p-ink: #eeebf6;
+    --p-muted: #ada7c1;
+    --p-line: #332e44;
+    --p-accent: #b8a3ff;
+    --p-on-accent: #1a0f3a;
+    --p-accent-text: #b8a3ff;
+  }
+}
+
+[data-style='portada'] .page-title {
+  letter-spacing: -0.035em;
+}
+[data-style='portada'] .card {
+  border-color: transparent;
+  box-shadow: 0 1px 0 var(--p-line);
+}
+
+/* Progress: finished covers in full colour, the current one raised and filling, the rest dotted. */
+[data-style='portada'] .units {
+  --ring: var(--p-surface);
+  align-items: flex-end;
+  padding: 12px 4px 2px 2px;
+}
+[data-style='portada'] .u {
+  flex: none;
+  width: 42px;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  margin-right: -12px;
+  background: var(--c);
+  box-shadow:
+    0 0 0 2.5px var(--ring),
+    0 6px 14px -8px rgba(20, 10, 40, 0.55);
+}
+[data-style='portada'] .u:last-child {
+  margin-right: 0;
+}
+[data-style='portada'] .u.now {
+  z-index: 2;
+  transform: translateY(-10px) rotate(-3deg);
+  background: linear-gradient(
+    to top,
+    var(--c) calc(var(--f) * 100%),
+    color-mix(in srgb, var(--c) 28%, var(--p-surface)) 0
+  );
+  box-shadow:
+    0 0 0 2.5px var(--ring),
+    0 0 0 5px var(--p-accent),
+    0 10px 18px -8px rgba(20, 10, 40, 0.6);
+  margin-right: -4px;
+  margin-left: 8px;
+}
+[data-style='portada'] .u.todo {
+  background: var(--ring);
+  border: 2px dashed var(--p-muted);
+  box-shadow: none;
+  margin-right: 6px;
+  color: var(--p-muted);
+}
+[data-style='portada'] .u:not(.todo) b {
+  display: none;
+}
+/* Many units become thumbnails, like the episodes of a season. */
+[data-style='portada'] .units.eps {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0;
+}
+[data-style='portada'] .units.eps .u {
+  width: 46px;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  transform: none;
+  border-radius: 4px;
+  box-shadow: none;
+}
+[data-style='portada'] .units.eps .u.now {
+  box-shadow:
+    0 0 0 2px var(--ring),
+    0 0 0 4px var(--p-accent);
+}
+[data-style='portada'] .bar {
+  height: 62px;
+  aspect-ratio: auto;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--c) 28%, var(--p-surface));
+  box-shadow: 0 0 0 2.5px var(--p-surface);
+}
+[data-style='portada'] .bar i {
+  background: var(--c);
+}
+[data-style='portada'] .tab[aria-current='page'] {
+  color: var(--p-accent-text);
+}
+[data-style='portada'] .tab[aria-current='page'] svg {
+  stroke-width: 2.4;
+}

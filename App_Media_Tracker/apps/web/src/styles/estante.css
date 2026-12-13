@@ -1,0 +1,84 @@
+/* Estante: a shelf of book spines (ADR 0010). Tokens from docs/diseno/direcciones.html. */
+:root[data-style='estante'] {
+  --p-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --p-body: 'Literata Variable', Georgia, serif;
+  --p-wdth: 75;
+  --p-tw: 800;
+  --p-title-size: 2.5rem;
+  --p-r: 6px;
+  --p-r-sm: 3px;
+  --p-bg: #e6e9ee;
+  --p-surface: #f8f9fb;
+  --p-ink: #1b2230;
+  --p-muted: #4c5667;
+  --p-line: #c7cdd6;
+  --p-accent: #a11d4e;
+  --p-on-accent: #ffffff;
+  --p-accent-text: #a11d4e;
+  --p-done: #1b2230;
+  --p-todo: #f8f9fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style='estante'] {
+    --p-bg: #14181f;
+    --p-surface: #1e242e;
+    --p-ink: #eaedf2;
+    --p-muted: #a9b2c0;
+    --p-line: #353d4a;
+    --p-accent: #f48bb0;
+    --p-on-accent: #2a0614;
+    --p-accent-text: #f48bb0;
+    --p-done: #c3cad6;
+    --p-todo: #1e242e;
+  }
+}
+
+/* Progress: spines on a shelf; the current one fills from the bottom. */
+[data-style='estante'] .units {
+  align-items: flex-end;
+  height: 76px;
+  padding: 0 6px;
+  border-bottom: 3px solid var(--p-ink);
+}
+[data-style='estante'] .u {
+  flex: 1 1 17px;
+  min-width: 0;
+  max-width: 17px;
+  height: calc(var(--h) * 100%);
+  border: 1.5px solid var(--p-ink);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background: var(--p-todo);
+}
+[data-style='estante'] .u.done {
+  background: var(--p-done);
+}
+[data-style='estante'] .u.now {
+  background: linear-gradient(to top, var(--p-accent) calc(var(--f) * 100%), var(--p-todo) 0);
+  border-color: var(--p-accent);
+}
+[data-style='estante'] .u b {
+  /* The spine is too thin for its number; screen readers still get the label of the group. */
+  display: none;
+}
+[data-style='estante'] .units.eps .u {
+  --h: 0.78;
+}
+[data-style='estante'] .bar {
+  height: 28px;
+  border: 1.5px solid var(--p-ink);
+  border-bottom-width: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--p-todo);
+}
+[data-style='estante'] .bar i {
+  background: var(--p-accent);
+}
+[data-style='estante'] .tab[aria-current='page'] {
+  color: var(--p-accent-text);
+}
+@media (max-width: 899px) {
+  [data-style='estante'] .tab:not(.tab-settings)[aria-current='page'] {
+    box-shadow: inset 0 3px 0 var(--p-accent);
+  }
+}
