@@ -44,8 +44,12 @@ const live = <R extends { deletedAt?: number | undefined }>(rows: R[]): R[] =>
 
 // Every local write goes through here: it validates, stamps updatedAt and marks the row as
 // pending in the outbox, in one transaction (ADR 0006). Inside a caller's transaction it joins it.
-async function put<T extends SyncedTable>(db: MediaDb, table: T, row: Row<T>): Promise<Row<T>> {
-  const now = Date.now();
+async function put<T extends SyncedTable>(
+  db: MediaDb,
+  table: T,
+  row: Row<T>,
+  now = Date.now(),
+): Promise<Row<T>> {
   const derive = DERIVE[table];
   const saved = SCHEMAS[table].parse({ ...(derive ? derive(row) : row), updatedAt: now });
   await db.transaction('rw', db.table(table), db.outbox, async () => {
@@ -72,7 +76,8 @@ function tableRepo<T extends SyncedTable>(db: MediaDb, table: T) {
     },
     async create(input: Fields<T> & { id?: string }): Promise<Row<T>> {
       const now = Date.now();
-      return put(db, table, { id: crypto.randomUUID(), ...input, createdAt: now } as Row<T>);
+      // One timestamp, so a new row has createdAt === updatedAt.
+      return put(db, table, { id: crypto.randomUUID(), ...input, createdAt: now } as Row<T>, now);
     },
     update(id: string, patch: Partial<Fields<T>>): Promise<Row<T>> {
       return db.transaction('rw', db.table(table), db.outbox, async () =>
