@@ -1,6 +1,6 @@
 # 0010 · Identidad visual: nombre «Al día» y tres estilos
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (26-11-2026, PR #52)
 - **Fecha:** 26-11-2026
 
 ## Contexto

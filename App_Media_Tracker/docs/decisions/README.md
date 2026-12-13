@@ -8,13 +8,13 @@ Esta reescritura usa el stack y el método de Constancia (`App_Habit_Tracker/doc
 
 | N.º | Título | Estado |
 | --- | --- | --- |
-| [0001](0001-reescritura-y-estructura.md) | Reescritura, estructura del repositorio y herramientas base | Propuesto |
-| [0002](0002-cliente-y-estado-local.md) | Cliente web y estado local | Propuesto |
-| [0003](0003-servidor-base-de-datos-y-cuenta.md) | Servidor, base de datos y cuenta | Propuesto |
-| [0004](0004-sincronizacion.md) | Sincronización offline-first | Propuesto |
-| [0005](0005-metadatos-a-traves-del-servidor.md) | Metadatos a través del servidor | Propuesto |
-| [0006](0006-modelo-de-datos-y-migracion.md) | Modelo de datos e importación de la app actual | Propuesto |
-| [0007](0007-sagas-jerarquicas.md) | Sagas jerárquicas para todos los tipos | Propuesto |
-| [0008](0008-duplicados.md) | Duplicados: aviso, lista y fusión asistida | Propuesto |
-| [0009](0009-app-de-escritorio.md) | App de escritorio para Mac | Propuesto |
-| [0010](0010-identidad-visual.md) | Identidad visual: nombre «Al día» y tres estilos | Propuesto |
+| [0001](0001-reescritura-y-estructura.md) | Reescritura, estructura del repositorio y herramientas base | Aceptado |
+| [0002](0002-cliente-y-estado-local.md) | Cliente web y estado local | Aceptado |
+| [0003](0003-servidor-base-de-datos-y-cuenta.md) | Servidor, base de datos y cuenta | Aceptado |
+| [0004](0004-sincronizacion.md) | Sincronización offline-first | Aceptado |
+| [0005](0005-metadatos-a-traves-del-servidor.md) | Metadatos a través del servidor | Aceptado |
+| [0006](0006-modelo-de-datos-y-migracion.md) | Modelo de datos e importación de la app actual | Aceptado |
+| [0007](0007-sagas-jerarquicas.md) | Sagas jerárquicas para todos los tipos | Aceptado |
+| [0008](0008-duplicados.md) | Duplicados: aviso, lista y fusión asistida | Aceptado |
+| [0009](0009-app-de-escritorio.md) | App de escritorio para Mac | Aceptado |
+| [0010](0010-identidad-visual.md) | Identidad visual: nombre «Al día» y tres estilos | Aceptado |
