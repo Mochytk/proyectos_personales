@@ -6,3 +6,4 @@ export * from './dates';
 export * from './progress';
 export * from './seasons';
 export * from './smartLists';
+export * from './collections';
