@@ -1,11 +1,11 @@
+import { duplicateFinder, type DuplicateMatch } from '../duplicates';
 import type { Item } from '../schema';
 import { emptyDataset, type Dataset } from './types';
 
 export interface PossibleDuplicate {
   incomingId: string;
   existingId: string;
-  /** `sure`: they share an external key. `probable`: same type, title and (compatible) year. */
-  level: 'sure' | 'probable';
+  level: DuplicateMatch['level'];
 }
 
 /** What an import would do, shown to the person before anything is written (ADR 0006). */
@@ -45,41 +45,17 @@ function classify(existing: Row | undefined, incoming: Row): ['add' | 'update' |
   return [incoming.updatedAt > existing.updatedAt ? 'update' : 'skip', incoming];
 }
 
-const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
-
-function findDuplicates(current: Dataset, added: Item[]): PossibleDuplicate[] {
-  const live = current.items.filter((i) => i.deletedAt === undefined);
-  const byKey = new Map<string, Item[]>();
-  const index = (key: string, item: Item) => byKey.set(key, [...(byKey.get(key) ?? []), item]);
-  for (const item of live) {
-    for (const k of item.externalKeys) index(`key:${k}`, item);
-    index(`title:${item.type}|${item.normalizedTitle}`, item);
-  }
-  const dismissed = new Set(
-    current.duplicateDismissals
-      .filter((d) => d.deletedAt === undefined)
-      .map((d) => pairKey(d.aId, d.bId)),
-  );
-  const found: PossibleDuplicate[] = [];
-  for (const item of added) {
-    if (item.deletedAt !== undefined) continue;
-    const levels = new Map<string, 'sure' | 'probable'>();
-    const probable = byKey.get(`title:${item.type}|${item.normalizedTitle}`) ?? [];
-    for (const other of probable) {
-      const sameYear =
-        item.year === undefined || other.year === undefined || item.year === other.year;
-      if (sameYear) levels.set(other.id, 'probable');
-    }
-    for (const k of item.externalKeys) {
-      for (const other of byKey.get(`key:${k}`) ?? []) levels.set(other.id, 'sure');
-    }
-    for (const [existingId, level] of levels) {
-      if (!dismissed.has(pairKey(item.id, existingId))) {
-        found.push({ incomingId: item.id, existingId, level });
-      }
-    }
-  }
-  return found;
+function findPossibleDuplicates(current: Dataset, added: Item[]): PossibleDuplicate[] {
+  const find = duplicateFinder(current.items, current.duplicateDismissals);
+  return added
+    .filter((item) => item.deletedAt === undefined)
+    .flatMap((item) =>
+      find(item).map(({ item: existing, level }) => ({
+        incomingId: item.id,
+        existingId: existing.id,
+        level,
+      })),
+    );
 }
 
 /** Plans an import of `incoming` into `current`. Pure; nothing the file does not mention changes. */
@@ -100,6 +76,6 @@ export function buildImportPlan(current: Dataset, incoming: Dataset): ImportPlan
   }
   // Settings are a preference, not data: a backup must not flip the current ones (legacy mergeData).
   if (incoming.settings && !current.settings) plan.add.settings = incoming.settings;
-  plan.possibleDuplicates = findDuplicates(current, plan.add.items);
+  plan.possibleDuplicates = findPossibleDuplicates(current, plan.add.items);
   return plan;
 }
