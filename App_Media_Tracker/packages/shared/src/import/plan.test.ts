@@ -128,13 +128,13 @@ describe('possibleDuplicates', () => {
       data({ items: incoming }),
     ).possibleDuplicates;
 
-  it('is sure when they share an external key', () => {
+  it('is strong when they share an external key', () => {
     expect(
       pairs(
         [item(A, { externalKeys: ['tmdb:movie:1'], title: 'x' })],
         [item(B, { externalKeys: ['tmdb:movie:1'], title: 'y' })],
       ),
-    ).toEqual([{ incomingId: B, existingId: A, level: 'sure' }]);
+    ).toEqual([{ incomingId: B, existingId: A, level: 'strong' }]);
   });
 
   it('is probable with the same type and title, and the same year or a missing one', () => {
