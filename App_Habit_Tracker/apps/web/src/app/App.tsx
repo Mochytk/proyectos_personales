@@ -11,6 +11,9 @@ import { TodayScreen } from '../today/TodayScreen';
 import { useSettings } from '../settings/useSettings';
 import { SyncStatus } from '../sync/SyncStatus';
 import { useSync } from '../sync/useSync';
+import { ExerciseEditScreen } from '../gym/ExerciseEditScreen';
+import { ExercisesScreen } from '../gym/ExercisesScreen';
+import { GymScreen } from '../gym/GymScreen';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { useStyle } from './useStyle';
 import { useToday } from './useToday';
@@ -18,6 +21,11 @@ import { useToday } from './useToday';
 const TABS = [
   { to: '/', label: 'Hoy', icon: 'M4 5h16v15H4zM4 9h16M9 3v4M15 3v4' },
   { to: '/habitos', label: 'Hábitos', icon: 'M5 6h14M5 12h14M5 18h9' },
+  {
+    to: '/gimnasio',
+    label: 'Gimnasio',
+    icon: 'M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12',
+  },
   { to: '/revision', label: 'Revisión', icon: 'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3' },
   {
     to: '/ajustes',
@@ -46,6 +54,10 @@ export function AppRoutes() {
       <Route path="habitos/nuevo" element={<HabitEditScreen />} />
       <Route path="habitos/:id" element={<HabitDetailScreen />} />
       <Route path="habitos/:id/editar" element={<HabitEditScreen />} />
+      <Route path="gimnasio" element={<GymScreen />} />
+      <Route path="gimnasio/ejercicios" element={<ExercisesScreen />} />
+      <Route path="gimnasio/ejercicios/nuevo" element={<ExerciseEditScreen />} />
+      <Route path="gimnasio/ejercicios/:id/editar" element={<ExerciseEditScreen />} />
       <Route path="revision" element={<ReviewScreen />} />
       <Route path="ajustes" element={<SettingsScreen />} />
       <Route path="cuenta" element={<AccountScreen />} />
