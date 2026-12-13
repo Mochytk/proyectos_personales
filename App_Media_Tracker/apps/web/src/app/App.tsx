@@ -2,9 +2,12 @@ import { resolveStyle } from '@media-tracker/shared';
 import { useEffect } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router';
 import type { MediaDb } from '../db/db';
+import { AddItemScreen } from '../add/AddItemScreen';
+import { AddMenu } from '../add/AddMenu';
 import { DatabaseProvider } from '../db/DatabaseProvider';
 import { LogbookRoutes } from '../logbook/LogbookRoutes';
 import { PlannerScreen } from '../planner/PlannerScreen';
+import { ItemPlaceholder } from '../screens/ItemPlaceholder';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
 import { Placeholder } from '../screens/Placeholder';
 import { SettingsScreen } from '../settings/SettingsScreen';
@@ -75,6 +78,8 @@ export function AppRoutes() {
           />
         }
       />
+      <Route path="biblioteca/:id" element={<ItemPlaceholder />} />
+      <Route path="anadir/:type" element={<AddItemScreen />} />
       <Route path="planificador" element={<PlannerScreen />} />
       <Route path="bitacora/*" element={<LogbookRoutes />} />
       <Route path="ajustes" element={<SettingsScreen />} />
@@ -95,6 +100,8 @@ function Shell() {
         <span className="brand" translate="no">
           Al día
         </span>
+        {/* On the form itself the button would only cover the fields. */}
+        {!pathname.startsWith('/anadir') && <AddMenu />}
         {showEnjoying && <Tab to="/" label="Disfrutando" icon={ICONS.enjoying} />}
         <Tab to="/biblioteca" label="Biblioteca" icon={ICONS.library} />
         {showPlanner && <Tab to="/planificador" label="Planificador" icon={ICONS.planner} />}
