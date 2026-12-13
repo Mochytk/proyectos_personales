@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { MEDIA_KINDS } from './index';
+import { MEDIA_TYPES } from './index';
 
-describe('MEDIA_KINDS', () => {
-  it('lists each kind once', () => {
-    expect(new Set(MEDIA_KINDS).size).toBe(MEDIA_KINDS.length);
+describe('MEDIA_TYPES', () => {
+  it('lists each type once', () => {
+    expect(new Set(MEDIA_TYPES).size).toBe(MEDIA_TYPES.length);
   });
 });
