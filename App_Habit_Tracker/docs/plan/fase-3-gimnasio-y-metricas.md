@@ -70,7 +70,7 @@ Las cinco situaciones que la especificación no prueba y que más probablemente 
 
 ---
 
-### Tarea 1: `feat/shared-gym-rules`. Esquemas y cálculos
+### Tarea 1: `feat/shared-gym-rules`. Esquemas y cálculos (PR #65)
 
 **Archivos:**
 - Crear: `packages/shared/src/schemas/gym.ts` y `gym.test.ts`
@@ -97,7 +97,7 @@ Las cinco situaciones que la especificación no prueba y que más probablemente 
   - `suggestNextRoutine(routines: Pick<Routine, 'id' | 'sortOrder' | 'archivedAt' | 'deletedAt'>[], sessions: Pick<WorkoutSession, 'routineId' | 'endedAt'>[]): string | null`
   - `latestByType(metrics: Pick<BodyMetric, 'metricTypeId' | 'localDate' | 'value' | 'deletedAt'>[]): Map<string, { localDate: LocalDate; value: number }>`
 
-- [ ] **Paso 1: pruebas de los esquemas** (`gym.test.ts`):
+- [x] **Paso 1: pruebas de los esquemas** (`gym.test.ts`):
   - `muscleGroupSchema` acepta los 10 grupos de `modelo-de-datos.md` y rechaza `piernas`;
   - `workoutSetSchema` acepta `weightKg: 22.5` y rechaza `22.555`, `-1` y `1000.01`;
   - acepta `rpe: 7.5` y `null`, y rechaza `7.3` y `10.5`;
@@ -107,15 +107,15 @@ Las cinco situaciones que la especificación no prueba y que más probablemente 
   - `workoutSessionSchema` rechaza un `endedAt` anterior a `startedAt`;
   - `metricTypeSchema` acepta `unit` `kg` o `cm` y `key` con el formato `^[a-z0-9_]{1,40}$`;
   - `bodyMetricSchema` rechaza `value: 0`.
-- [ ] **Paso 2: correr y ver que fallan:** `pnpm --filter @habit-tracker/shared test`.
-- [ ] **Paso 3: implementar `schemas/gym.ts`** con `syncColumns`. Largos:
+- [x] **Paso 2: correr y ver que fallan:** `pnpm --filter @habit-tracker/shared test`.
+- [x] **Paso 3: implementar `schemas/gym.ts`** con `syncColumns`. Largos:
   - nombres de ejercicio: 1 a 60;
   - nombres de rutina y de tipo de medida: 1 a 40;
   - notas: hasta 280, nullable;
   - `position` y `sortOrder`: `z.int32()`.
 
   Para "como mucho 2 decimales", compara `Math.round(v * 100)` con `v * 100`, con una tolerancia de 1e-9. Para el RPE, usa `v * 2` entero.
-- [ ] **Paso 4: pruebas de los cálculos:**
+- [x] **Paso 4: pruebas de los cálculos:**
   - `estimateOneRepMax(100, 5)` ≈ 116,67, `(100, 1)` = 100, `(100, 0)` = `null` y `(60, 13)` = `null`;
   - `parseDecimalInput`:
     - `'22,5'` → 22.5, `' 22.5 '` → 22.5 y `'40'` → 40;
@@ -139,10 +139,15 @@ Las cinco situaciones que la especificación no prueba y que más probablemente 
     - ignora las rutinas archivadas o borradas, y las sesiones sin `endedAt`;
   - `latestByType` se queda con la fecha más reciente e ignora las borradas;
   - `bodyMetricId(a, '2026-12-15')` es estable y distinto para otra fecha.
-- [ ] **Paso 5: correr, implementar cada archivo y volver a correr** hasta que todo pase, también con `pnpm test:tz`.
-- [ ] **Paso 6: commits.**
+- [x] **Paso 5: correr, implementar cada archivo y volver a correr** hasta que todo pase, también con `pnpm test:tz`.
+- [x] **Paso 6: commits.**
   - Uno por archivo de lógica.
   - Otro con el plan: este archivo, la fila en `README.md` y una línea en `docs/decisiones.md` sobre `maxReps` y sobre aceptar coma o punto.
+
+**Al implementarla (PR #65):**
+- `LoggedSet` vive en `gym/strength.ts`, no en `records.ts`, porque también la usa `volume.ts`.
+- Se agregaron dos funciones de apoyo: `isWorkingSet` (una serie completada que no es de calentamiento) y `roundTo2`.
+- `estimateOneRepMax` devuelve el valor sin redondear. La pantalla lo redondea al mostrarlo.
 
 ### Tarea 2: `feat/gym-sync-tables`. Las tablas nuevas en el protocolo (PR #66)
 
@@ -364,10 +369,11 @@ Los ejercicios archivados se pueden elegir, marcados "(archivado)".
 - revisión de seguridad independiente (un subagente que no vio el código), sobre todo el aislamiento de las 8 tablas nuevas y la validación de los números;
 - después, la etiqueta `phase-3-ok`.
 
-## Preguntas abiertas para ti
+## Decisiones tomadas (13-12-2026)
 
-1. **¿Terminar una sesión marca un hábito?** El catálogo conecta el gimnasio con un hábito "Entrenar" de cuota semanal.
-   - Recomendado: en Ajustes eliges un hábito. Al terminar una sesión, se marca como hecho ese día.
-   - Necesita una columna nueva en `user_settings` y entraría en la tarea 5.
-   - Si no lo quieres, lo marcas a mano como hasta ahora.
-2. **Gráficos** (tarea 7): SVG propio (recomendado) o Recharts 3.
+1. **Terminar una sesión marca un hábito: sí.**
+   - En Ajustes eliges el hábito, por ejemplo "Entrenar". Al terminar una sesión queda hecho ese día.
+   - Va en la tarea 5 y necesita la columna `training_habit_id` en `user_settings`.
+2. **Gráficos en SVG propio, sin librerías**, con dos condiciones:
+   - mantener la dirección visual de los tres estilos;
+   - que las pruebas lo cubran (tarea 7).
