@@ -5,12 +5,13 @@ import type { MediaDb } from '../db/db';
 import { AddItemScreen } from '../add/AddItemScreen';
 import { AddMenu } from '../add/AddMenu';
 import { DatabaseProvider } from '../db/DatabaseProvider';
+import { EnjoyingScreen } from '../enjoying/EnjoyingScreen';
+import { LibraryScreen } from '../library/LibraryScreen';
+import { ItemDetailScreen } from '../detail/ItemDetailScreen';
 import { LogbookRoutes } from '../logbook/LogbookRoutes';
 import { PlannerScreen } from '../planner/PlannerScreen';
 import { SagaScreen } from '../sagas/SagaScreen';
-import { ItemPlaceholder } from '../screens/ItemPlaceholder';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
-import { Placeholder } from '../screens/Placeholder';
 import { SettingsScreen } from '../settings/SettingsScreen';
 import { useSettings } from '../settings/useSettings';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
@@ -62,24 +63,10 @@ export function AppRoutes() {
     <Routes>
       <Route
         index
-        element={
-          showEnjoying ? (
-            <Placeholder title="Disfrutando" text="Aquí verás lo que tienes en curso." />
-          ) : (
-            <Navigate to="/biblioteca" replace />
-          )
-        }
+        element={showEnjoying ? <EnjoyingScreen /> : <Navigate to="/biblioteca" replace />}
       />
-      <Route
-        path="biblioteca"
-        element={
-          <Placeholder
-            title="Biblioteca"
-            text="Aquí vivirán tus películas, series, libros y juegos."
-          />
-        }
-      />
-      <Route path="biblioteca/:id" element={<ItemPlaceholder />} />
+      <Route path="biblioteca" element={<LibraryScreen />} />
+      <Route path="biblioteca/:id" element={<ItemDetailScreen />} />
       <Route path="sagas/:id" element={<SagaScreen />} />
       <Route path="anadir/:type" element={<AddItemScreen />} />
       <Route path="planificador" element={<PlannerScreen />} />
