@@ -4,3 +4,8 @@ packages:
 
 # Supply chain: only install versions published at least one day ago.
 minimumReleaseAge: 1440
+
+# Security floors for transitive dev dependencies (pnpm audit, 13-12-2026):
+# eslint 10.17 still allows cross-spawn 7.0.x, which has a critical advisory.
+overrides:
+  cross-spawn: '^7.1.1'
