@@ -11,7 +11,7 @@ Todo el proyecto queda en producción antes del 31-12-2026. Eso incluye todas la
 | Fechas | Qué | Lo que depende de ti |
 | --- | --- | --- |
 | 13 al 15-12 | **Hábitos en producción.** Fase 2 y fase 4 básica: PWA instalable (#57) y que funcione sin conexión (#63) | Los pasos de "Hábitos en producción" (abajo) |
-| 15 al 17-12 | Ajustes por el uso real de los hábitos, en PRs chicas con su *release*. Antes que nada, el aviso de versión nueva (de la fase 4), para que te lleguen los arreglos sin cerrar la app a mano | Contarme qué te molesta; fusionar |
+| 15 al 17-12 | Ajustes por el uso real de los hábitos, en PRs chicas con su *release*. Antes que nada, el aviso de versión nueva (de la fase 4, PR #80), para que te lleguen los arreglos sin cerrar la app a mano | Contarme qué te molesta; fusionar |
 | 16 al 22-12 | Fase 3: gimnasio y métricas corporales. Primero se fusionan #65, #66 y #72; después, las tareas 4 a 8 y la revisión de seguridad. Su *release* trae la migración `0002` | Fusionar; correr la migración antes de esa *release* |
 | 21 y 22-12 | Resto de la fase 4: pruebas sin conexión que falten | Fusionar |
 | 21 al 24-12 | Fase 5: Electron en el Mac. El `.app` se compila en GitHub Actions (macOS) | Abrirla en tu Mac la primera vez |
@@ -95,8 +95,9 @@ Cierre: revisión de seguridad independiente (un subagente que no vio el código
 | --- | --- |
 | `feat/pwa-install` | Manifest, íconos, `apple-touch-icon`, meta tags de iOS, `navigator.storage.persist()` (PR #57) |
 | `feat/pwa-offline` | Service worker con caché de la app, para abrirla sin conexión, con `vite-plugin-pwa` 2.0.0 (aprobado el 13-12-2026) (PR #63). Incluye la guía para instalarla en el iPhone ([`instalar-en-iphone.md`](../instalar-en-iphone.md)) |
+| `feat/pwa-update-prompt` | Aviso de versión nueva ("Actualizar" o "Después"), con revisión al volver al frente y cada hora (PR #80). Se adelantó a la semana de los hábitos |
 
-El resto de la fase 4 (actualización de versiones con aviso, pruebas sin conexión más finas) va después de la fase 3.
+El resto de la fase 4 (pruebas sin conexión más finas) va después de la fase 3.
 
 ## Fase 3 · Gimnasio y métricas corporales
 

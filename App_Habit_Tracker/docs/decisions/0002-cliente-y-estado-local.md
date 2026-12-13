@@ -40,6 +40,14 @@ La app tiene que funcionar sin conexión para todo el uso diario (RNF-2). Marcar
 - **El manifest es un archivo propio** (`public/manifest.webmanifest`, con `manifest: false` en el plugin). Los íconos se generan desde un SVG con un script.
 - Guía para instalarla: [`../instalar-en-iphone.md`](../instalar-en-iphone.md).
 
+## Actualización 13-12-2026 (aviso de versión nueva, PR #80)
+
+Cambia dos puntos de la actualización anterior:
+
+- **La versión nueva se ofrece con un aviso.** Sigue esperando (`registerType: 'prompt'`), pero la app muestra "Hay una versión nueva de Constancia." con **Actualizar**, que la activa y recarga, y **Después**, que la deja esperando hasta que se cierre la app. Nunca recarga sola.
+- **El registro es propio** (`src/app/service-worker.ts`, con `injectRegister: false`), y no el `<script defer>` ni el módulo virtual del plugin. El componente de React del plugin necesita `workbox-window` como dependencia directa, y para esto bastan unas 40 líneas sobre la API del navegador. El `sw.js` generado ya escucha el mensaje `SKIP_WAITING`.
+- **La app busca versiones nuevas al volver al frente y cada una hora.** Una app instalada en el iPhone casi nunca navega, y la navegación es cuando el navegador lo revisa por su cuenta.
+
 ## Fuentes (consultadas el 23-10-2026)
 
 - Política de almacenamiento de WebKit: https://webkit.org/blog/14403/updates-to-storage-policy/
