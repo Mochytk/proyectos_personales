@@ -245,14 +245,14 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 
 ## PR 1.7 · `feat/media-core-screens`
 
-- [ ] **7.1** Disfrutando:
+- [x] **7.1** Disfrutando:
   - lo que está en curso;
   - la tarjeta de saga raíz con «libro N de M» y el siguiente;
   - «+1» o «+10 páginas» según el tipo.
 
   Commit `feat(web): enjoying screen`.
-- [ ] **7.2** Biblioteca: buscar, filtrar por tipo y estado, y ordenar. Las Listas normales e inteligentes usan los filtros trasladados. Commit `feat(web): library and lists`.
-- [ ] **7.3** Detalle:
+- [x] **7.2** Biblioteca: buscar, filtrar por tipo y estado, y ordenar. Las Listas normales e inteligentes usan los filtros trasladados. Commit `feat(web): library and lists`.
+- [x] **7.3** Detalle:
   - progreso con temporadas;
   - calificación, notas y etiquetas;
   - sus sagas, y las sagas a mano (crear, añadir, reordenar con botones accesibles);

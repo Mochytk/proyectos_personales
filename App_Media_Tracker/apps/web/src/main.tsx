@@ -6,6 +6,7 @@ import './styles/global.css';
 import './styles/estante.css';
 import './styles/fotograma.css';
 import './styles/portada.css';
+import './styles/core.css';
 
 import { resolveStyle } from '@media-tracker/shared';
 import { StrictMode } from 'react';
