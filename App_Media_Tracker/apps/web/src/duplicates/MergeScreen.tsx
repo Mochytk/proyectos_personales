@@ -115,7 +115,8 @@ function MergeForm({ a, b }: { a: Item; b: Item }) {
             </div>
           </dl>
           <p className="notice">
-            «{gone.title}» sale de tu biblioteca, y sus listas y sagas pasan a «{kept.title}».
+            El elemento {gone === a ? 'A' : 'B'} («{gone.title}») sale de tu biblioteca, y sus
+            listas y sagas pasan al elemento {gone === a ? 'B' : 'A'}.
           </p>
           {failed && (
             <p className="field-error" role="alert">

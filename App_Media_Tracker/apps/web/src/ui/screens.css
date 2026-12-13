@@ -112,3 +112,19 @@
 .dup-side a {
   font-weight: 700;
 }
+/* The link is focused on open; keep it clear of the bottom tab bar when the page scrolls to it. */
+.dup-warning .btn {
+  scroll-margin-bottom: 7rem;
+}
+.dup-section summary::after {
+  content: '';
+  margin-left: auto;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.dup-section[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
