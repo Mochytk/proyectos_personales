@@ -1,0 +1,113 @@
+/* Fotograma: 35 mm film strip (ADR 0010). Tokens from docs/diseno/direcciones.html. */
+:root[data-style='fotograma'] {
+  --p-display: 'Archivo Variable', 'Arial', sans-serif;
+  --p-body: 'Archivo Variable', 'Arial', sans-serif;
+  --p-wdth: 125;
+  --p-tw: 800;
+  --p-title-size: 1.875rem;
+  --p-r: 12px;
+  --p-r-sm: 4px;
+  --p-strip: #1c1714;
+  --p-strip-ink: #f3ede6;
+  --p-strip-muted: #c9bfb3;
+  --p-strip-accent: #6fd9a8;
+  --p-frame-done: #2e5c48;
+  --p-bg: #edf1ec;
+  --p-surface: #ffffff;
+  --p-ink: #0f221b;
+  --p-muted: #475a52;
+  --p-line: #cbd6cf;
+  --p-accent: #17704d;
+  --p-on-accent: #ffffff;
+  --p-accent-text: #17704d;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style='fotograma'] {
+    --p-bg: #101915;
+    --p-surface: #18241f;
+    --p-ink: #e5efe9;
+    --p-muted: #9cb2a7;
+    --p-line: #2a3b33;
+    --p-accent: #62d3a0;
+    --p-on-accent: #06231a;
+    --p-accent-text: #62d3a0;
+  }
+}
+
+/* Progress: one numbered frame per unit, between sprocket holes. */
+[data-style='fotograma'] .units,
+[data-style='fotograma'] .bar {
+  position: relative;
+  overflow: hidden;
+  background: var(--p-strip);
+  border-radius: var(--p-r-sm);
+}
+[data-style='fotograma'] .units {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 20px 10px;
+}
+[data-style='fotograma'] .bar {
+  height: 64px;
+}
+[data-style='fotograma'] .units::before,
+[data-style='fotograma'] .units::after,
+[data-style='fotograma'] .bar::before,
+[data-style='fotograma'] .bar::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 6px;
+  background: radial-gradient(closest-side, var(--p-strip-muted) 0 82%, transparent 90%) 0 0 / 12px
+    6px repeat-x;
+  opacity: 0.75;
+}
+[data-style='fotograma'] .units::before,
+[data-style='fotograma'] .bar::before {
+  top: 7px;
+}
+[data-style='fotograma'] .units::after,
+[data-style='fotograma'] .bar::after {
+  bottom: 7px;
+}
+[data-style='fotograma'] .u {
+  flex: none;
+  width: 38px;
+  height: 30px;
+  border: 2px solid var(--p-strip-muted);
+  border-radius: 3px;
+  color: var(--p-strip-ink);
+}
+[data-style='fotograma'] .u.done {
+  background: var(--p-frame-done);
+  border-color: var(--p-frame-done);
+}
+[data-style='fotograma'] .u.now {
+  border-color: var(--p-strip-accent);
+  border-width: 2.5px;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--p-strip-accent) 40%, transparent) calc(var(--f) * 100%),
+    transparent 0
+  );
+}
+[data-style='fotograma'] .u.todo {
+  border-color: color-mix(in srgb, var(--p-strip-muted) 45%, transparent);
+  color: var(--p-strip-muted);
+}
+[data-style='fotograma'] .bar i {
+  position: absolute;
+  inset: 20px auto 20px 10px;
+  height: auto;
+  width: calc((100% - 20px) * var(--f));
+  border-radius: 3px;
+  background: var(--p-frame-done);
+  border: 2px solid var(--p-strip-accent);
+}
+[data-style='fotograma'] .tab[aria-current='page'] {
+  color: var(--p-accent-text);
+}
+[data-style='fotograma'] .tab[aria-current='page'] svg {
+  stroke-width: 2.4;
+}

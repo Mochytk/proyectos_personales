@@ -1,0 +1,343 @@
+/* Layout and components shared by the three styles. Each style file sets the --p-* tokens. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light dark;
+  -webkit-text-size-adjust: 100%;
+  /* A focused control must not hide under the fixed tab bar. */
+  scroll-padding-bottom: calc(env(safe-area-inset-bottom) + 5rem);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--p-body);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--p-display);
+  font-variation-settings: 'wdth' var(--p-wdth);
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a,
+button,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--p-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  border-radius: var(--p-r-sm);
+  background: var(--p-accent);
+  color: var(--p-on-accent);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Shell: tab bar on the phone, sidebar from 900 px ---------- */
+
+.main {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 1.25rem) 1.25rem 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.main:focus {
+  outline: none;
+}
+
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 3;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding: 0.5rem 0.5rem calc(env(safe-area-inset-bottom) + 0.5rem);
+  background: var(--p-surface);
+  border-top: 1px solid var(--p-line);
+}
+.brand {
+  display: none;
+}
+.tab {
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--p-muted);
+  text-decoration: none;
+}
+.tab svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.tab[aria-current='page'] {
+  color: var(--p-ink);
+  font-weight: 700;
+}
+/* On the phone, Ajustes is a gear at the top corner instead of a fifth tab. */
+.tab-settings {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 0.5rem);
+  right: 0.5rem;
+  width: 44px;
+  min-height: 44px;
+}
+.tab-settings span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 900px) {
+  .nav {
+    inset: 0 auto 0 0;
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 1.25rem 0.75rem;
+    border-top: 0;
+    border-right: 1px solid var(--p-line);
+  }
+  .brand {
+    display: block;
+    padding: 4px 10px 14px;
+    font-family: var(--p-display);
+    font-variation-settings: 'wdth' var(--p-wdth);
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 0 10px;
+    min-height: 44px;
+    border-radius: var(--p-r-sm);
+    font-size: 0.9375rem;
+  }
+  .tab[aria-current='page'] {
+    background: var(--p-bg);
+  }
+  .tab-settings {
+    position: static;
+    width: auto;
+    margin-top: auto;
+  }
+  .tab-settings span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .main {
+    width: auto;
+    margin-left: 220px;
+    max-width: none;
+    padding: 2rem 2rem 3rem;
+  }
+  .main > * {
+    max-width: 44rem;
+  }
+}
+
+/* ---------- Page pieces ---------- */
+
+.page-title {
+  font-size: var(--p-title-size);
+  font-weight: var(--p-tw);
+  letter-spacing: -0.01em;
+  /* Leaves room for the gear on the phone. */
+  padding-right: 3rem;
+}
+@media (min-width: 900px) {
+  .page-title {
+    padding-right: 0;
+  }
+}
+.page-sub {
+  color: var(--p-muted);
+}
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--p-r);
+}
+.card-title {
+  font-size: 1.375rem;
+  font-weight: 750;
+}
+.muted {
+  color: var(--p-muted);
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--p-ink);
+  border-radius: var(--p-r-sm);
+  background: transparent;
+  color: var(--p-ink);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+  color: var(--p-on-accent);
+}
+
+.problem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: var(--p-surface);
+  border: 1.5px solid var(--p-ink);
+  border-radius: var(--p-r);
+}
+.problem .detail {
+  color: var(--p-muted);
+}
+
+/* ---------- Settings form ---------- */
+
+.field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.field legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-family: var(--p-display);
+  font-variation-settings: 'wdth' var(--p-wdth);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.choice {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.875rem;
+  background: var(--p-surface);
+  border: 1.5px solid var(--p-line);
+  border-radius: var(--p-r-sm);
+  cursor: pointer;
+}
+.choice:has(input:checked) {
+  border-color: var(--p-ink);
+}
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  margin: 0;
+  accent-color: var(--p-accent);
+}
+
+/* ---------- Progress (shape per style, in the style files) ---------- */
+
+.units {
+  display: flex;
+  gap: 4px;
+  max-width: 100%;
+}
+.u {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.u b {
+  font: 700 0.6875rem/1 var(--p-body);
+  font-variant-numeric: tabular-nums;
+}
+.bar {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--f) * 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .u.now,
+  .bar i {
+    transition:
+      background 0.3s,
+      width 0.3s;
+  }
+}
