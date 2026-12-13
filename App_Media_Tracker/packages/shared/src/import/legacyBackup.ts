@@ -3,6 +3,7 @@ import { sagaKey } from '../ids';
 import { MEDIA_TYPES, STATUSES, type Item } from '../schema';
 import { sanitizeNextEpisode, sanitizeSeasons } from '../seasons';
 import { sanitizeSmartFilters } from '../smartLists';
+import { assertFileSize, assertRowCount } from './limits';
 
 // Ported from MediaTracker/store/backup.ts (the app being replaced). The legacy shapes live here
 // only to be read and converted (legacy.ts); nothing else in the new app uses them.
@@ -189,14 +190,20 @@ export function sanitizeLegacyList(raw: unknown): LegacyList | undefined {
   };
 }
 
-/** Settings that must never leave the device they were typed on (they are Worker secrets now). */
-const SECRET_SETTINGS = ['tmdbApiKey', 'rawgApiKey'];
+const KNOWN_SETTINGS = [
+  'showEnjoying',
+  'showPlanner',
+  'showLogbook',
+  'pileLayoutStyle',
+  'pileItemShape',
+];
 
+/** Only the settings the new app keeps; anything else (API keys included) is dropped. */
 export function sanitizeLegacySettings(raw: unknown): LegacySettings {
   const settings: LegacySettings = { ...DEFAULT_LEGACY_SETTINGS };
   if (isObject(raw)) {
-    for (const [key, value] of Object.entries(raw)) {
-      if (key !== '__proto__' && !SECRET_SETTINGS.includes(key)) settings[key] = value;
+    for (const key of KNOWN_SETTINGS) {
+      if (Object.hasOwn(raw, key)) settings[key] = raw[key];
     }
   }
   return settings;
@@ -221,6 +228,7 @@ export function parseLegacyBackup(
   text: string,
   currentVersion: number = LEGACY_BACKUP_VERSION,
 ): LegacyData {
+  assertFileSize(text);
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
@@ -241,5 +249,6 @@ export function parseLegacyBackup(
       'El respaldo es de una versión más nueva de la app. Actualiza Media Tracker e inténtalo de nuevo.',
     );
   }
+  assertRowCount(parsed.data);
   return sanitizeLegacyData(migrateBackupData(parsed.data, fileVersion, currentVersion));
 }

@@ -5,6 +5,7 @@ import {
   type LegacyItem,
   type LegacyList,
 } from './legacyBackup';
+import { assertFileSize, assertRowCount } from './limits';
 
 // Ported from MediaTracker/store/sync.ts and tombstones.ts: the file another device wrote into the
 // shared folder. It is not a backup: its own version numbering, no settings, and it carries the
@@ -41,6 +42,7 @@ function sanitizeTombstones(raw: unknown): Map<string, number> {
 
 /** Reads a sync file written by the legacy app. Throws an Error with a user-facing message. */
 export function parseLegacySync(text: string): LegacySyncFile {
+  assertFileSize(text);
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
@@ -59,6 +61,7 @@ export function parseLegacySync(text: string): LegacySyncFile {
     throw new Error('El archivo de sincronización no indica de qué dispositivo es.');
   }
   const { data } = parsed;
+  assertRowCount(data);
   const keep = <T>(list: unknown, sanitize: (r: unknown) => T | undefined): T[] =>
     (Array.isArray(list) ? list : []).map(sanitize).filter((r): r is T => r !== undefined);
   const deleted = isObject(data.deleted) ? data.deleted : {};

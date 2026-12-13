@@ -1,0 +1,33 @@
+{
+  "format": "media-tracker-backup",
+  "schemaVersion": 5,
+  "__proto__": { "polluted": true },
+  "constructor": { "prototype": { "polluted": true } },
+  "data": {
+    "__proto__": { "polluted": true },
+    "items": [
+      {
+        "id": "hostile-1",
+        "title": "Elemento con prototipo",
+        "type": "movie",
+        "status": "unstarted",
+        "progress": 0,
+        "tags": ["__proto__", "constructor"],
+        "__proto__": { "polluted": true },
+        "constructor": { "prototype": { "polluted": true } },
+        "unknownField": "se descarta",
+        "createdAt": 1,
+        "updatedAt": 2
+      }
+    ],
+    "lists": [
+      { "id": "hostile-list", "name": "Lista", "__proto__": { "polluted": true }, "smartFilters": { "__proto__": { "polluted": true }, "types": ["movie"] } }
+    ],
+    "settings": {
+      "__proto__": { "polluted": true },
+      "constructor": { "prototype": { "polluted": true } },
+      "showPlanner": false,
+      "tmdbApiKey": "SECRET-TEST"
+    }
+  }
+}
