@@ -47,7 +47,12 @@ const appId = (name: string) => uuidV5(name, MEDIA_TRACKER_NAMESPACE);
 
 /** Identity of a saga: "El Imperio Final", " el imperio  final " and "El imperio final" match. */
 export const sagaKey = (name: string): string =>
-  name.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
+  name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
 
 // The names below are part of the sync contract: every device must build them the same way.
 export const legacyItemId = async (oldId: string) =>

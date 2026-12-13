@@ -6,6 +6,8 @@ describe('normalizeTitle', () => {
     expect(normalizeTitle('El Señor de los Anillos')).toBe(normalizeTitle('señor de los anillos'));
     expect(normalizeTitle('The Matrix')).toBe('matrix');
     expect(normalizeTitle('Los Miserables')).toBe('miserables');
+    expect(normalizeTitle('Una Casa de Locos')).toBe('casa de locos');
+    expect(normalizeTitle('Un Lugar Tranquilo')).toBe('lugar tranquilo');
   });
 
   it('strips punctuation and collapses spaces', () => {

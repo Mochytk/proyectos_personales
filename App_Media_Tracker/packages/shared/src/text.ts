@@ -1,12 +1,13 @@
 import type { MediaType } from './schema';
 
-const LEADING_ARTICLE = /^(el|la|los|las|the|a|an) (?=\S)/;
+const LEADING_ARTICLE = /^(el|la|los|las|un|una|the|a|an) (?=\S)/;
 
-/** Comparison key for duplicates (ADR 0008): no case, accents, punctuation or leading article. */
+/** Comparison key for duplicates (ADR 0008): no case, accents, punctuation or leading article
+ * (el, la, los, las, un, una, the, a, an). */
 export function normalizeTitle(title: string): string {
   const clean = title
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
