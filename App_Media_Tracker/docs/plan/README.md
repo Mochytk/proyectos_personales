@@ -13,6 +13,8 @@ No se empieza la fase siguiente sin tu "ok". `develop` recibe `app/Media_Tracker
 
 ## Fase 0 · Descubrimiento
 
+**Estado:** fusionada el 26-11-2026 (#51, #53 y #52), con la CI en verde. Aprobada el 13-12-2026; la etiqueta `media-tracker/phase-0-ok` la creas tú desde GitHub.
+
 | Entrega | Rama | PR |
 | --- | --- | --- |
 | Documento maestro, ADRs 0001 a 0009, amenazas, arquitectura, modelo de datos, plan y convenciones | `docs/media-phase-0-adrs` | #52 |
@@ -22,6 +24,8 @@ No se empieza la fase siguiente sin tu "ok". `develop` recibe `app/Media_Tracker
 | ADR 0010 de identidad visual («Al día»; Estante, Fotograma y Portada) y página de referencia `docs/diseno/direcciones.html` | `docs/media-phase-0-adrs` | #52 |
 
 ## Fase 1 · Núcleo local
+
+Plan detallado: [`fase-1.md`](fase-1.md).
 
 Al terminarla, la app funciona en el navegador sin servidor y con tus datos importados.
 
@@ -34,11 +38,12 @@ Al terminarla, la app funciona en el navegador sin servidor y con tus datos impo
 | Añadir por tipo (menú y formulario a mano por tipo) | `feat/media-add-by-type` |
 | Duplicados: aviso al añadir y al importar, lista de posibles duplicados y fusión | `feat/media-duplicates` |
 | Disfrutando, Biblioteca, Listas (normales e inteligentes) y detalle con progreso y temporadas | `feat/media-core-screens` |
+| Planificador, Bitácora, Estadísticas y Tu año (paridad) | `feat/media-planner-stats` |
 | E2E de Playwright en Chromium y WebKit, con tamaño iPhone y Mac | `test/media-e2e-core` |
 
 **Pendientes de la revisión de la fase 0 que se resuelven aquí:** reemplazar el `MEDIA_KINDS` provisional de `packages/shared` por los 12 tipos reales.
 
-**Dependencias que se piden al empezar** (se revisa el origen, la licencia, los scripts y los permisos): react, react-dom, react-router, vite, @vitejs/plugin-react, vite-plugin-pwa, dexie, dexie-react-hooks, zod, uuid (v5), @fontsource-variable/{bricolage-grotesque,literata,archivo,schibsted-grotesk} (ADR 0010), @playwright/test, @axe-core/playwright y un escáner de secretos para la CI.
+**Dependencias que se piden al empezar:** la tabla de [`fase-1.md`](fase-1.md#dependencias-nuevas-se-aprueban-antes-de-añadirlas), con las versiones de Constancia. Se revisa el origen, la licencia, los scripts y los permisos de cada una. `uuid` ya no hace falta, `vite-plugin-pwa` pasa a la fase 4 y el escáner de secretos en la CI se decide aparte.
 
 ## Fase 2 · Servidor y metadatos
 
@@ -95,9 +100,32 @@ Hasta la fase 4 (cuenta), el proxy se protege en `preview` con Cloudflare Access
 - Rama de *release* y despliegue a producción, solo con tu confirmación.
 - Importación final de tus datos y retiro de la app actual (`MediaTracker/`), en una PR aparte que tú apruebas.
 
-## Preguntas abiertas para fases futuras
+## Calendario hacia el 31-12-2026 (alcance completo)
 
-1. **Fase 2:** ¿generamos claves nuevas de TMDB y RAWG para el Worker, en vez de reutilizar las que estuvieron en el dispositivo? (Recomendado: sí.)
-2. **Fase 2:** ¿se puede usar tu correo como contacto en el User-Agent de Open Library, guardado como secreto del Worker? Sin él, el límite es de 1 petición por segundo, que alcanza. (Recomendado: no, salvo que se note lento.)
-3. **Fase 2:** ¿proteger el `preview` con Cloudflare Access o con un token de desarrollo? (Recomendado: token, porque Access exige configurar una cuenta Zero Trust, aunque sea gratis.)
-4. **Fase 3:** si Wikidata responde 403 por falta de contacto en el User-Agent, ¿qué URL de contacto usamos? Nunca tu correo sin permiso.
+El 13-12-2026 pediste el proyecto **completo** antes del 31-12, con todas las fases, la fase 6 incluida, la seguridad y los requisitos no funcionales. No es un MVP. Para que quepa en 18 días, las fases se solapan:
+- trabajo independiente en paralelo, con varios subagentes;
+- cada fase se cierra igual que siempre: revisión de Opus, resumen con evidencia y tu «ok».
+
+| Fechas | Fase | Lo que necesito de ti |
+| --- | --- | --- |
+| 13 al 17-12 | 1 · Núcleo local (9 PR) | Nada más: ya aprobaste las dependencias |
+| 15 al 19-12 | 2 · Servidor y metadatos | **15-12:** crear el Worker, el KV, las claves nuevas de TMDB y RAWG y el token del *preview*, con la guía `docs/cloudflare-setup.md` (unos 30 minutos) |
+| 18 al 20-12 | 3 · Sagas conjuntas | Nada |
+| 17 al 22-12 | 4 · Cuenta, sincronización e iPhone | **17-12:** crear el proyecto de Neon y sus secretos (unos 20 minutos). **22-12:** instalar la PWA en el iPhone y probar |
+| 21 al 23-12 | 5 · Escritorio | **23-12:** instalar la app en el Mac y probar el menú y la barra |
+| 20 al 27-12 | 6 · Todas las ideas pendientes | **26-12:** probar en tu dispositivo con tus exportaciones de Letterboxd o Goodreads (no van al repo) |
+| 27 al 30-12 | 7 · Endurecimiento y release | **30-12:** confirmar el despliegue a producción e importar tus datos |
+| 31-12 | Margen | Tu prueba final |
+
+**Riesgos:**
+- Estas fechas dependen de dos cosas: que puedas hacer los pasos de cuenta en esos días y que las aprobaciones de cierre de fase lleguen dentro de las 24 horas.
+- Lo más incierto es la PWA en iOS (almacenamiento y notificaciones) y la prueba de carga del plan gratis.
+- Si el 20-12 el calendario se ve en riesgo, te aviso con opciones concretas. Nada se recorta sin que lo decidas.
+
+## Decisiones del 13-12-2026 (antes, preguntas abiertas)
+
+1. Claves nuevas de TMDB y RAWG, solo como secretos del Worker.
+2. Sin tu correo en el User-Agent de Open Library.
+3. `preview` protegido con un token de desarrollo.
+4. Contacto para Wikidata solo si responde 403.
+5. Claude Apps queda como nota en el ADR 0009, para probarlo en la fase 5.
