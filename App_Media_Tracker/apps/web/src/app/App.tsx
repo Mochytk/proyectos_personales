@@ -8,6 +8,8 @@ import { DatabaseProvider } from '../db/DatabaseProvider';
 import { EnjoyingScreen } from '../enjoying/EnjoyingScreen';
 import { LibraryScreen } from '../library/LibraryScreen';
 import { ItemDetailScreen } from '../detail/ItemDetailScreen';
+import { LogbookRoutes } from '../logbook/LogbookRoutes';
+import { PlannerScreen } from '../planner/PlannerScreen';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
 import { Placeholder } from '../screens/Placeholder';
 import { SettingsScreen } from '../settings/SettingsScreen';
@@ -27,7 +29,7 @@ const ICONS = {
 function Tab(props: { to: string; label: string; icon: string; className?: string }) {
   const { to, label, icon, className = 'tab' } = props;
   return (
-    <NavLink to={to} end className={className}>
+    <NavLink to={to} end={to === '/'} className={className}>
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
@@ -70,21 +72,8 @@ export function AppRoutes() {
         element={<Placeholder title="Saga" text="El detalle de la saga llega pronto." />}
       />
       <Route path="anadir/:type" element={<AddItemScreen />} />
-      <Route
-        path="planificador"
-        element={
-          <Placeholder
-            title="Planificador"
-            text="Aquí verás lo que tienes para hoy y los próximos días."
-          />
-        }
-      />
-      <Route
-        path="bitacora"
-        element={
-          <Placeholder title="Bitácora" text="Aquí quedará el registro de lo que has terminado." />
-        }
-      />
+      <Route path="planificador" element={<PlannerScreen />} />
+      <Route path="bitacora/*" element={<LogbookRoutes />} />
       <Route path="ajustes" element={<SettingsScreen />} />
       <Route path="*" element={<NotFoundScreen />} />
     </Routes>

@@ -1,0 +1,46 @@
+/* Pieces shared by the planner and the logbook screens. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  background: var(--p-bg);
+  border: 1.5px solid var(--p-line);
+  border-radius: var(--p-r-sm);
+}
+.empty {
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem;
+}
+
+.plan-group .section-title {
+  font-size: 1.25rem;
+}
+.plan-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.plan-title {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.plan-when {
+  color: var(--p-muted);
+  font-variant-numeric: tabular-nums;
+}
+.plan-when.late {
+  color: var(--p-accent-text);
+  font-weight: 700;
+}
