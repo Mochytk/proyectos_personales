@@ -6,6 +6,7 @@ import { AddItemScreen } from '../add/AddItemScreen';
 import { AddMenu } from '../add/AddMenu';
 import { DatabaseProvider } from '../db/DatabaseProvider';
 import { EnjoyingScreen } from '../enjoying/EnjoyingScreen';
+import { LibraryScreen } from '../library/LibraryScreen';
 import { ItemPlaceholder } from '../screens/ItemPlaceholder';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
 import { Placeholder } from '../screens/Placeholder';
@@ -62,15 +63,7 @@ export function AppRoutes() {
         index
         element={showEnjoying ? <EnjoyingScreen /> : <Navigate to="/biblioteca" replace />}
       />
-      <Route
-        path="biblioteca"
-        element={
-          <Placeholder
-            title="Biblioteca"
-            text="Aquí vivirán tus películas, series, libros y juegos."
-          />
-        }
-      />
+      <Route path="biblioteca" element={<LibraryScreen />} />
       <Route path="biblioteca/:id" element={<ItemPlaceholder />} />
       <Route path="anadir/:type" element={<AddItemScreen />} />
       <Route

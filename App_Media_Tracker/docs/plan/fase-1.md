@@ -251,7 +251,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
   - «+1» o «+10 páginas» según el tipo.
 
   Commit `feat(web): enjoying screen`.
-- [ ] **7.2** Biblioteca: buscar, filtrar por tipo y estado, y ordenar. Las Listas normales e inteligentes usan los filtros trasladados. Commit `feat(web): library and lists`.
+- [x] **7.2** Biblioteca: buscar, filtrar por tipo y estado, y ordenar. Las Listas normales e inteligentes usan los filtros trasladados. Commit `feat(web): library and lists`.
 - [ ] **7.3** Detalle:
   - progreso con temporadas;
   - calificación, notas y etiquetas;
