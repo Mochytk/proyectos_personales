@@ -43,10 +43,12 @@ export class MediaDb extends Dexie {
   constructor(name: string) {
     super(name);
     this.version(1).stores({
-      items: 'id, type, status, updatedAt, normalizedTitle, *externalKeys',
+      // Indexes from ADR 0002: Disfrutando, duplicates (ADR 0008) and the planner.
+      items:
+        'id, type, status, updatedAt, [status+updatedAt], dueDate, normalizedTitle, *externalKeys',
       lists: 'id',
       list_entries: 'id, listId, itemId',
-      collections: 'id',
+      collections: 'id, normalizedName, *externalKeys',
       collection_entries: 'id, collectionId, childId',
       duplicate_dismissals: 'id',
       settings: 'id',
