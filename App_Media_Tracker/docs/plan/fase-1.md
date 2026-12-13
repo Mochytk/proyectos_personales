@@ -260,7 +260,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 
   Commit `feat(web): item detail`.
 - [x] **7.4** Detalle de saga: árbol, orden completo y `plannedCount` editable. Commit `feat(web): saga detail`.
-- [ ] **7.5** Importar con vista previa del plan (añade, actualiza, omite y posibles duplicados), y exportar v6. Commit `feat(web): import preview and export`.
+- [x] **7.5** Importar con vista previa del plan (añade, actualiza, omite y posibles duplicados), y exportar v6. Commit `feat(web): import preview and export`.
 
 ## PR 1.8 · `feat/media-planner-stats`
 

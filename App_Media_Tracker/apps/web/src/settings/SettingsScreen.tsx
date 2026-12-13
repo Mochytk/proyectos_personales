@@ -4,6 +4,7 @@ import { useToday } from '../app/useToday';
 import { useDb } from '../db/DatabaseProvider';
 import { repos } from '../db/repo';
 import { Progress, ProgressBar, type ProgressUnit } from '../ui/Progress';
+import { BackupSection } from './BackupSection';
 import { useSettings } from './useSettings';
 
 const STYLE_LABELS: Record<(typeof STYLES)[number], string> = {
@@ -100,6 +101,8 @@ export function SettingsScreen() {
           </label>
         ))}
       </fieldset>
+
+      <BackupSection />
     </>
   );
 }
