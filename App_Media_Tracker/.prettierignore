@@ -8,3 +8,5 @@ coverage/
 release/
 # Docs keep hand-written tables; Prettier would pad every column.
 *.md
+# Frozen fixtures are never reformatted.
+packages/shared/test/fixtures/

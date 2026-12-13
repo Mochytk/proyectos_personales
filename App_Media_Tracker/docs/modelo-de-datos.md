@@ -59,3 +59,13 @@ Todas las tablas sincronizadas tienen las columnas comunes `id` (UUID), `created
 | Listas sin `createdAt` | `createdAt` = `updatedAt`, o la hora de importación si tampoco hay |
 | `settings.tmdbApiKey`, `rawgApiKey` | Se descartan al importar (ahora son secretos del Worker). |
 | Respaldo v1 a v5 | Lo lee el importador; el formato nuevo es v6 (ADR 0006). |
+
+## Importador y formato v6 (PR 1.2)
+
+- **Respaldo v6** (`media-tracker-backup`, `schemaVersion: 6`): `data` trae `items`, `lists`, `listEntries`, `collections`, `collectionEntries`, `duplicateDismissals` y `settings`. Cada fila lleva sus columnas comunes (con `deletedAt` si está borrada). No hay claves: el esquema de `settings` no las tiene.
+- **v1 a v5** pasan por `BACKUP_MIGRATIONS` (trasladadas tal cual) y luego por `convertLegacy`. El paso 5 a 6 es esa conversión, no una entrada de `BACKUP_MIGRATIONS`.
+- **Fechas que faltan:** `updatedAt` = `createdAt` = la hora de importación, salvo que el archivo traiga una. Importar el mismo archivo con la misma hora da las mismas filas.
+- **Papeleras:** una fila de un archivo de sincronización con borrado posterior a su `updatedAt` queda con `deletedAt` (y `updatedAt` igual a ese borrado). Un borrado sin fila en el archivo no se convierte en nada.
+- **Sagas:** el nombre de la colección es el primero que aparece; `kind` es el tipo de sus elementos, o `mixed`; `createdAt` y `updatedAt` salen del elemento más antiguo y del más nuevo.
+- **Campos que se corrigen en vez de rechazar la fila:** `seasons` (solo enteros positivos), `rating` (entero de 1 a 5), `releaseDate`, y los valores de lista y ajustes que no son válidos. La portada solo se conserva si empieza con `https://`.
+- **Plan de importación:** gana el `updatedAt` más nuevo; una fila del archivo revive a la borrada localmente; los ajustes solo se agregan si no hay locales. Importar nunca borra.
