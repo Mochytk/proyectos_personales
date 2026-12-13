@@ -1,0 +1,180 @@
+/* Bitácora: finished list, stats and year in review. */
+.subnav {
+  display: flex;
+  gap: 0.5rem;
+}
+.subnav a,
+.pill {
+  min-height: 44px;
+  padding: 0 1rem;
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--p-line);
+  border-radius: 999px;
+  background: var(--p-surface);
+  color: var(--p-ink);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.subnav a[aria-current='page'],
+.pill[aria-pressed='true'] {
+  background: var(--p-ink);
+  border-color: var(--p-ink);
+  color: var(--p-bg);
+}
+.pills {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+.pill {
+  flex: none;
+}
+
+.log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--p-r);
+}
+.log-stars {
+  flex: none;
+  color: var(--p-accent-text);
+  letter-spacing: 0.1em;
+}
+
+.tiles {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+.tile {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 1rem;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--p-r);
+}
+.tile dd {
+  margin: 0;
+  font: var(--p-tw) 2.25rem/1.1 var(--p-display);
+  font-variation-settings: 'wdth' var(--p-wdth);
+  font-variant-numeric: tabular-nums;
+  color: var(--p-accent-text);
+}
+.tile dt {
+  color: var(--p-muted);
+}
+
+/* Charts: plain lists with a bar drawn from --v (0 to 1) and the numbers as text. */
+.cols {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 10rem;
+}
+.cols li {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: var(--p-muted);
+}
+.cols .col {
+  width: 100%;
+  height: calc(var(--v) * 100% - 2.5rem);
+  min-height: 2px;
+  max-height: 100%;
+  background: var(--p-accent);
+  border-radius: var(--p-r-sm) var(--p-r-sm) 0 0;
+}
+.cols .n {
+  font-variant-numeric: tabular-nums;
+  color: var(--p-ink);
+  font-weight: 700;
+}
+.hrows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.hrows li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hrows .label {
+  overflow-wrap: anywhere;
+}
+.hrows .track {
+  height: 12px;
+  background: var(--p-line);
+  border-radius: var(--p-r-sm);
+  overflow: hidden;
+}
+.hrows .track i {
+  display: block;
+  height: 100%;
+  width: calc(var(--v) * 100%);
+  background: var(--p-accent);
+}
+.hrows .n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* Tu año */
+.hl {
+  padding: 1.25rem;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--p-r);
+}
+.hl-value {
+  font: var(--p-tw) clamp(2.75rem, 16vw, 4.5rem) / 1 var(--p-display);
+  font-variation-settings: 'wdth' var(--p-wdth);
+  color: var(--p-accent-text);
+  overflow-wrap: anywhere;
+}
+.hl-caption {
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.hl-detail {
+  margin-top: 0.5rem;
+  color: var(--p-muted);
+}
+.hl.hero {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+  color: var(--p-on-accent);
+}
+.hl.hero .hl-value {
+  color: inherit;
+  font-size: clamp(4rem, 26vw, 7rem);
+}
+.hl.hero .hl-detail {
+  color: inherit;
+}
