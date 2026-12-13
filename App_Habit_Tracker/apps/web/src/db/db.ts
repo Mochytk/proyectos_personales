@@ -1,10 +1,18 @@
 import type {
   Anchor,
+  BodyMetric,
   CheckIn,
+  Exercise,
   Habit,
+  MetricType,
+  Routine,
+  RoutineExercise,
+  SessionExercise,
   UserSettings,
   WeeklyQuotaOverride,
   WeeklyReview,
+  WorkoutSession,
+  WorkoutSet,
 } from '@habit-tracker/shared';
 import { Dexie, type EntityTable, type Table } from 'dexie';
 
@@ -18,6 +26,14 @@ export interface SyncedRows {
   weeklyQuotaOverrides: WeeklyQuotaOverride;
   weeklyReviews: WeeklyReview;
   userSettings: UserSettings;
+  exercises: Exercise;
+  routines: Routine;
+  routineExercises: RoutineExercise;
+  workoutSessions: WorkoutSession;
+  sessionExercises: SessionExercise;
+  workoutSets: WorkoutSet;
+  metricTypes: MetricType;
+  bodyMetrics: BodyMetric;
 }
 export type SyncedTable = keyof SyncedRows;
 
@@ -44,6 +60,14 @@ export class HabitDb extends Dexie {
   weeklyQuotaOverrides!: EntityTable<WeeklyQuotaOverride, 'id'>;
   weeklyReviews!: EntityTable<WeeklyReview, 'id'>;
   userSettings!: EntityTable<UserSettings, 'id'>;
+  exercises!: EntityTable<Exercise, 'id'>;
+  routines!: EntityTable<Routine, 'id'>;
+  routineExercises!: EntityTable<RoutineExercise, 'id'>;
+  workoutSessions!: EntityTable<WorkoutSession, 'id'>;
+  sessionExercises!: EntityTable<SessionExercise, 'id'>;
+  workoutSets!: EntityTable<WorkoutSet, 'id'>;
+  metricTypes!: EntityTable<MetricType, 'id'>;
+  bodyMetrics!: EntityTable<BodyMetric, 'id'>;
   outbox!: Table<OutboxEntry, [SyncedTable, string]>;
   syncState!: EntityTable<SyncStateRow, 'id'>;
 
@@ -58,6 +82,17 @@ export class HabitDb extends Dexie {
       userSettings: 'id',
       outbox: '[table+id], queuedAt',
       syncState: 'id',
+    });
+    // Phase 3: gym and body. Only adds tables, so existing data needs no upgrade function.
+    this.version(2).stores({
+      exercises: 'id, muscleGroup',
+      routines: 'id, sortOrder',
+      routineExercises: 'id, routineId',
+      workoutSessions: 'id, localDate, endedAt',
+      sessionExercises: 'id, sessionId, exerciseId',
+      workoutSets: 'id, sessionExerciseId',
+      metricTypes: 'id, sortOrder',
+      bodyMetrics: 'id, metricTypeId, localDate',
     });
   }
 }
