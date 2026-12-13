@@ -233,7 +233,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 ## PR 1.6 · `feat/media-duplicates`
 
 - [x] **6.1** `findDuplicates(candidate, items, dismissals)` en `shared`. Detecta por clave externa compartida, o por título normalizado, tipo y año. La probabilidad sale `strong` o `probable`. Pruebas con los 40 pares de la sección 7 del documento maestro. Commit `feat(shared): duplicate detection`.
-- [ ] **6.2** Aviso al añadir con «Abrir el existente» (acción principal) y «Añadir igual». Commit `feat(web): duplicate warning on add`.
+- [x] **6.2** Aviso al añadir con «Abrir el existente» (acción principal) y «Añadir igual». Commit `feat(web): duplicate warning on add`.
 - [ ] **6.3** Lista «Posibles duplicados» en Biblioteca, con «No son duplicados» (crea un `duplicate_dismissal`) y «Fusionar». Commit `feat(web): possible duplicates list`.
 - [ ] **6.4** Fusión asistida:
   - eliges qué conservar campo por campo;

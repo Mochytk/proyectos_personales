@@ -1,19 +1,28 @@
-import { Item, MediaType, STATUSES, type Status } from '@media-tracker/shared';
+import {
+  findDuplicates,
+  Item,
+  MediaType,
+  STATUSES,
+  type DuplicateMatch,
+  type Status,
+} from '@media-tracker/shared';
 import { useEffect, useRef, useState, type SubmitEvent, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useDb } from '../db/DatabaseProvider';
 import { repos } from '../db/repo';
+import { DuplicateWarning } from '../duplicates/DuplicateWarning';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
 import { STATUS_LABELS, TYPE_LABELS } from './mediaTypes';
 
 // What the form fills in; the rest of the row (id, dates, normalizedTitle) is the repo's job.
-const NewItem = Item.omit({
+const NewItemSchema = Item.omit({
   id: true,
   createdAt: true,
   updatedAt: true,
   deletedAt: true,
   normalizedTitle: true,
 });
+type NewItem = ReturnType<typeof NewItemSchema.parse>;
 
 // The one counter a type has besides series seasons: which unit and how to ask for it.
 const COUNTERS = {
@@ -75,6 +84,8 @@ function AddForm({ type }: { type: MediaType }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
+  // What the library already has that looks like this item, and the row to save if you add it anyway.
+  const [alike, setAlike] = useState<{ matches: DuplicateMatch[]; row: NewItem } | null>(null);
 
   // After a failed submit, the first field with an error gets the focus.
   useEffect(() => {
@@ -97,7 +108,7 @@ function AddForm({ type }: { type: MediaType }) {
       type === 'tv_show' && seasons.length > 0 ? 'episodes' : counter?.checkpointType;
     const yearValue = num(year, /^\d{4}$/);
     const done = status === 'completed';
-    const parsed = NewItem.safeParse({
+    const parsed = NewItemSchema.safeParse({
       title: title.trim(),
       ...(subtitle.trim() && { subtitle: subtitle.trim() }),
       type,
@@ -124,9 +135,31 @@ function AddForm({ type }: { type: MediaType }) {
       return;
     }
     setErrors({});
+    setAlike(null);
+    const r = repos(db);
+    try {
+      const [items, dismissals] = await Promise.all([r.items.all(), r.dismissals.all()]);
+      const matches = findDuplicates(parsed.data, items, dismissals);
+      if (matches.length > 0) {
+        setAlike({ matches, row: parsed.data });
+        return;
+      }
+    } catch {
+      // Not being able to check must not stop you from adding.
+    }
+    await save(parsed.data, []);
+  }
+
+  // "Añadir igual" also dismisses the pair, so it is not offered again (ADR 0008).
+  async function save(row: NewItem, matches: DuplicateMatch[]) {
+    setFailed(false);
     setSaving(true);
     try {
-      const item = await repos(db).items.create(parsed.data);
+      // Two writes, not one transaction: dismissing needs a hash (async outside Dexie). If the
+      // second fails the item is saved anyway, and the warning just shows again next time.
+      const item = await repos(db).items.create(row);
+      for (const { item: other } of matches)
+        await repos(db).dismissals.dismiss('item', item.id, other.id);
       void navigate(`/biblioteca/${item.id}`);
     } catch {
       setFailed(true);
@@ -257,6 +290,13 @@ function AddForm({ type }: { type: MediaType }) {
           </fieldset>
         )}
 
+        {alike && (
+          <DuplicateWarning
+            matches={alike.matches}
+            saving={saving}
+            onAddAnyway={() => void save(alike.row, alike.matches)}
+          />
+        )}
         {failed && (
           <p className="problem" role="alert">
             No pudimos guardar. Intenta de nuevo.
