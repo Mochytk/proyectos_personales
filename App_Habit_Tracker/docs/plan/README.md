@@ -2,11 +2,23 @@
 
 Plan general por fases, ramas y PRs. Cada fase tiene su plan detallado con tareas TDD (prueba que falla, código mínimo, prueba que pasa, commit): [`fase-1-nucleo-de-habitos.md`](fase-1-nucleo-de-habitos.md) y [`fase-2-backend-y-sincronizacion.md`](fase-2-backend-y-sincronizacion.md). Los demás se escriben al comenzar cada fase, cuando la anterior ya está fusionada y su contexto está claro.
 
-## Orden acordado (respuesta 16 de la fase 0)
+## Calendario (cambiado el 13-12-2026)
 
-1. **Antes de diciembre:** fases 0, 1, 2 y lo básico de la 4. La meta es usar los hábitos en el iPhone, sincronizados.
-2. **Después:** fase 3 (gimnasio) y fase 6 (endurecimiento y publicación).
-3. **Al final:** el resto de la fase 4, la fase 5 (Electron) y la fase 7 (pulido).
+Todo el proyecto queda en producción antes del 31-12-2026. Eso incluye todas las fases (también la 5, la 7 y el widget), la seguridad y los requisitos no funcionales. Reemplaza el orden de la respuesta 16 de la fase 0, que dejaba la fase 3 y las siguientes para después de diciembre.
+
+| Fechas | Qué | Lo que depende de ti |
+| --- | --- | --- |
+| 13 al 15-12 | Fase 2 en producción. Fase 4 básica: PWA instalable (PR #57) y service worker con `vite-plugin-pwa` | Cuentas, migración, fusionar #58, #50 y #57; instalarla en el iPhone |
+| 15 al 21-12 | Fase 3: gimnasio y métricas corporales (7 PRs y revisión de seguridad) | Fusionar cada día; elegir la librería de gráficos |
+| 21 y 22-12 | Resto de la fase 4: aviso de versión nueva y pruebas sin conexión | Fusionar |
+| 21 al 24-12 | Fase 5: Electron en el Mac. El `.app` se compila en GitHub Actions (macOS) | Abrirla en tu Mac la primera vez |
+| 23 al 27-12 | Fase 6: endurecimiento, sección 7 del documento maestro punto por punto, exportar e importar, alertas y revisión final | Activar las alertas de Cloudflare; aprobar la herramienta de pruebas de seguridad |
+| 26 al 29-12 | Widget del iPhone y del Apple Watch (SwiftUI y WidgetKit). Se compila en GitHub Actions; lo instalas con Xcode | Xcode instalado; decidir Apple ID gratis o Apple Developer Program |
+| 27 al 30-12 | Fase 7: pulido, rendimiento, opcionales que elijas y README con capturas | Elegir los opcionales |
+| 30-12 | PR de *release* final a producción | Fusionarla |
+| 31-12 | Holgura: verificación en producción y etiquetas que falten | Probarla en el iPhone, el Mac y el reloj |
+
+Se mantiene todo lo que asegura la calidad: TDD, el CI en verde, una PR por rama, la revisión independiente al cierre de cada fase y producción solo con tu confirmación. Lo que más puede atrasar el calendario son las PRs sin fusionar y lo que solo se puede hacer en tu Mac (Xcode, la primera apertura de la app). Las fusiones diarias son las que lo hacen posible.
 
 Cada PR sale de `app/habit_tracker` y vuelve a ella. Cada fase termina con PRs fusionadas por ti, el CI en verde y la etiqueta `phase-N-ok`.
 
@@ -64,13 +76,12 @@ Cierre: revisión de seguridad independiente (un subagente que no vio el código
 
 ## Fase 4 (básica) · PWA instalable
 
-**Estado:** en curso (13-12-2026). Es una fase chica, así que no tiene plan detallado: cada fila es una PR. El service worker se separó de `feat/pwa-install` porque depende de una decisión tuya.
+**Estado:** en curso (13-12-2026). Es una fase chica, así que no tiene plan detallado: cada fila es una PR. El service worker se separó de `feat/pwa-install` porque dependía de una decisión tuya. La guía de instalación en el iPhone va dentro de `feat/pwa-offline`, porque las PRs solo de documentación ya no se hacen.
 
 | Rama | Contenido |
 | --- | --- |
 | `feat/pwa-install` | Manifest, íconos, `apple-touch-icon`, meta tags de iOS, `navigator.storage.persist()` (PR #57) |
-| `feat/pwa-offline` | Service worker con caché de la app, para abrirla sin conexión. Espera tu decisión: `vite-plugin-pwa` o un service worker propio |
-| `docs/pwa-ios-guide` | Guía paso a paso para instalarla en tu iPhone y limitaciones de iOS verificadas en tu versión |
+| `feat/pwa-offline` | Service worker con caché de la app, para abrirla sin conexión, con `vite-plugin-pwa` 2.0.0 (aprobado el 13-12-2026). Incluye la guía para instalarla en el iPhone |
 
 El resto de la fase 4 (actualización de versiones con aviso, pruebas sin conexión más finas) va después de la fase 3.
 
@@ -133,6 +144,7 @@ Antes de agregar cada una reviso su mantenimiento, sus scripts de instalación y
 | 1 | `@axe-core/playwright` (desarrollo) | Revisar contraste y accesibilidad en los E2E de las 6 combinaciones de estilo | Aprobado el 27-10-2026 |
 | 1 | `eslint-plugin-react-hooks` (desarrollo) | Reglas de los hooks de React en el lint | Aprobado el 27-10-2026 |
 | 2 | `pg` y `@types/pg` | Postgres local por TCP en desarrollo, pruebas y CI (ADR 0010) | Aprobado el 29-10-2026 |
+| 4 | `vite-plugin-pwa` 2.0.0 (desarrollo) | Service worker con Workbox | Aprobado el 13-12-2026. Sin scripts de instalación; 4 vulnerabilidades moderadas (`glob` y `minimatch`, por `workbox-build`) que solo corren al compilar |
 | 5 | `@better-auth/electron` | Login de escritorio | — |
 
 Las dependencias del documento maestro (React, Vite, `vite-plugin-pwa`, Dexie, Zod, Drizzle, Hono, Better Auth, Electron, Playwright) no necesitan aprobación, pero igual se revisan al agregarlas.
