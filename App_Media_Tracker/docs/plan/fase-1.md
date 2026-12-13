@@ -291,7 +291,7 @@ Versiones exactas, las mismas de Constancia cuando ya las usa:
 | --- | --- | --- | --- |
 | `zod` | 4.6.7 | shared | Esquemas |
 | `react`, `react-dom` | 19.3.1 | web | Interfaz |
-| `react-router` | 8.5.0 | web | Navegación |
+| `react-router` | 8.5.1 | web | Navegación |
 | `dexie` | 4.4.6 | web | IndexedDB |
 | `dexie-react-hooks` | 4.4.0 | web | `useLiveQuery` |
 | `@fontsource-variable/bricolage-grotesque`, `literata`, `archivo`, `schibsted-grotesk` | 5.3.0 | web | Fuentes (ADR 0010) |
