@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Source for every app icon (scripts/generate-icons.mjs). Full bleed: iOS and the
+       maskable icon cut their own corners. Content stays inside the maskable safe zone,
+       a centred circle of radius 205. -->
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#3554b8" stroke-width="2" />
+    </pattern>
+  </defs>
+  <rect width="512" height="512" fill="#1d3fa8" />
+  <rect width="512" height="512" fill="url(#grid)" />
+  <rect x="118" width="6" height="512" fill="#d63c3c" />
+  <rect x="156" y="156" width="200" height="200" rx="28" fill="#ffffff" />
+  <path d="M200 258l40 40 76-86" fill="none" stroke="#1d3fa8" stroke-width="30"
+        stroke-linecap="round" stroke-linejoin="round" />
+</svg>
