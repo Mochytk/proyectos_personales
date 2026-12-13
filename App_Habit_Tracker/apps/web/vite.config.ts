@@ -10,12 +10,12 @@ export default defineConfig({
     VitePWA({
       // public/manifest.webmanifest is the manifest; the plugin must not write its own.
       manifest: false,
-      // A new version waits until every window of the app is closed, so an update never
-      // reloads the page in the middle of a workout. A visible notice comes later (phase 4).
+      // A new version waits, and src/app/UpdatePrompt.tsx offers it: an update never
+      // reloads the page in the middle of a workout without asking.
       registerType: 'prompt',
-      // A <script defer src="/registerSW.js"> in the head: allowed by the CSP (script-src
-      // falls back to 'self'), and it needs no extra package for the virtual module.
-      injectRegister: 'script-defer',
+      // src/app/service-worker.ts registers it, bundled with the app; the plugin's virtual
+      // module would need workbox-window as a direct dependency.
+      injectRegister: false,
       workbox: {
         // All three styles' fonts too, so changing style works offline (ADR 0009).
         globPatterns: ['**/*.{js,css,html,woff2,png,svg,webmanifest}'],

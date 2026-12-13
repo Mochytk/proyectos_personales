@@ -16,6 +16,7 @@ import { BrowserRouter } from 'react-router';
 import { App } from './app/App';
 import { requestPersistentStorage } from './app/persist-storage';
 import { syncThemeColor } from './app/theme-color';
+import { UpdatePrompt } from './app/UpdatePrompt';
 
 syncThemeColor();
 void requestPersistentStorage(navigator.storage);
@@ -28,5 +29,6 @@ createRoot(container).render(
     <BrowserRouter>
       <App />
     </BrowserRouter>
+    <UpdatePrompt />
   </StrictMode>,
 );
