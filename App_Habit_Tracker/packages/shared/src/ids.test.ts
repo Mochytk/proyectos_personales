@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseLocalDate as d } from './dates/local-date';
 import {
   APP_ID_NAMESPACE,
+  bodyMetricId,
   checkInId,
   quotaOverrideId,
   seedId,
@@ -65,6 +66,21 @@ describe('other deterministic ids', () => {
   it('seedId hashes {kind}:{slug}', async () => {
     await expect(seedId('anchor', 'wake_up')).resolves.toBe(
       await uuidV5('anchor:wake_up', APP_ID_NAMESPACE),
+    );
+  });
+
+  it('seedId hashes routine exercises by routine slug and position', async () => {
+    await expect(seedId('routine_exercise', 'full-body-a:0')).resolves.toBe(
+      await uuidV5('routine_exercise:full-body-a:0', APP_ID_NAMESPACE),
+    );
+  });
+
+  it('bodyMetricId hashes body_metric:{metricTypeId}:{localDate}', async () => {
+    await expect(bodyMetricId('t1', d('2026-12-15'))).resolves.toBe(
+      await uuidV5('body_metric:t1:2026-12-15', APP_ID_NAMESPACE),
+    );
+    await expect(bodyMetricId('t1', d('2026-12-16'))).resolves.not.toBe(
+      await bodyMetricId('t1', d('2026-12-15')),
     );
   });
 });

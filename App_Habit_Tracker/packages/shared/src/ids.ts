@@ -4,7 +4,14 @@ import type { LocalDate } from './dates/local-date';
 // would get new ids and devices would stop agreeing on them (ADR 0006).
 export const APP_ID_NAMESPACE = '5365024d-226c-481c-8826-894bea6cb2b7';
 
-export type SeedKind = 'anchor' | 'exercise' | 'routine' | 'metric_type' | 'user_settings';
+export type SeedKind =
+  | 'anchor'
+  | 'exercise'
+  | 'routine'
+  // slug: {routineSlug}:{position}
+  | 'routine_exercise'
+  | 'metric_type'
+  | 'user_settings';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -52,6 +59,11 @@ export function quotaOverrideId(habitId: string, weekStart: LocalDate): Promise<
 
 export function weeklyReviewId(weekStart: LocalDate): Promise<string> {
   return uuidV5(`review:${weekStart}`, APP_ID_NAMESPACE);
+}
+
+// One measurement per metric type and day: a second entry the same day replaces the first.
+export function bodyMetricId(metricTypeId: string, date: LocalDate): Promise<string> {
+  return uuidV5(`body_metric:${metricTypeId}:${date}`, APP_ID_NAMESPACE);
 }
 
 export function seedId(kind: SeedKind, slug: string): Promise<string> {
