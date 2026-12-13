@@ -184,9 +184,14 @@ export function PlannerScreen() {
             Aquí aparecen tus tareas, tus eventos y lo que tiene fecha. Agrega uno y ponle día y
             hora para no perderle el rastro.
           </p>
-          <Link className="btn btn-primary" to="/biblioteca">
-            Ir a Biblioteca
-          </Link>
+          <div className="actions">
+            <Link className="btn btn-primary" to="/anadir/task">
+              Añadir una tarea
+            </Link>
+            <Link className="btn" to="/anadir/event">
+              Añadir un evento
+            </Link>
+          </div>
         </div>
       ) : (
         groups.map((group) => (

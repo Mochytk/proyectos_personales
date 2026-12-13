@@ -124,6 +124,9 @@ describe('Planificador', () => {
   it('invites to act when there is nothing planned', async () => {
     await renderApp('/planificador');
     expect(await screen.findByRole('heading', { name: 'Nada programado' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Ir a Biblioteca' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Añadir una tarea' }).getAttribute('href')).toBe(
+      '/anadir/task',
+    );
+    expect(screen.getByRole('link', { name: 'Añadir un evento' })).toBeTruthy();
   });
 });
