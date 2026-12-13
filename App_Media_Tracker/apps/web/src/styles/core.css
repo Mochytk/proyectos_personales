@@ -1,0 +1,28 @@
+/* Disfrutando, Biblioteca and the item detail. Tokens only, so the three styles share it. */
+
+.card a:not(.btn) {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.card .card-title a {
+  text-decoration: none;
+}
+.card .card-title a:hover {
+  text-decoration: underline;
+}
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.saga-card {
+  border-width: 1.5px;
+  border-color: var(--p-ink);
+}
+.saga-position {
+  font-family: var(--p-display);
+  font-variation-settings: 'wdth' var(--p-wdth);
+  font-weight: 700;
+  font-size: 1.125rem;
+}

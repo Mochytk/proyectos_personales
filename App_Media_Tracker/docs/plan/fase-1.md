@@ -245,7 +245,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 
 ## PR 1.7 · `feat/media-core-screens`
 
-- [ ] **7.1** Disfrutando:
+- [x] **7.1** Disfrutando:
   - lo que está en curso;
   - la tarjeta de saga raíz con «libro N de M» y el siguiente;
   - «+1» o «+10 páginas» según el tipo.

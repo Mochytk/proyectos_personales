@@ -5,6 +5,7 @@ import type { MediaDb } from '../db/db';
 import { AddItemScreen } from '../add/AddItemScreen';
 import { AddMenu } from '../add/AddMenu';
 import { DatabaseProvider } from '../db/DatabaseProvider';
+import { EnjoyingScreen } from '../enjoying/EnjoyingScreen';
 import { ItemPlaceholder } from '../screens/ItemPlaceholder';
 import { NotFoundScreen } from '../screens/NotFoundScreen';
 import { Placeholder } from '../screens/Placeholder';
@@ -59,13 +60,7 @@ export function AppRoutes() {
     <Routes>
       <Route
         index
-        element={
-          showEnjoying ? (
-            <Placeholder title="Disfrutando" text="Aquí verás lo que tienes en curso." />
-          ) : (
-            <Navigate to="/biblioteca" replace />
-          )
-        }
+        element={showEnjoying ? <EnjoyingScreen /> : <Navigate to="/biblioteca" replace />}
       />
       <Route
         path="biblioteca"
