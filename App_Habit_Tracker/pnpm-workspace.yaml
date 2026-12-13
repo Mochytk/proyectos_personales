@@ -1,3 +1,11 @@
 packages:
   - apps/*
   - packages/*
+
+# Patched versions of development-only transitive dependencies (13-12-2026). Drop each
+# line once its parent package depends on a fixed release.
+overrides:
+  # Through eslint: command and argument injection on Windows.
+  cross-spawn@7: 7.1.2
+  # Through wrangler's miniflare (local dev server only): pong flood memory DoS.
+  ws@8: 8.23.1
