@@ -6,7 +6,8 @@ const live = (entries: CollectionEntry[]) => entries.filter((e) => e.deletedAt =
 
 const childrenOf = (entries: CollectionEntry[]) => {
   const byParent = new Map<string, CollectionEntry[]>();
-  for (const e of live(entries)) byParent.set(e.collectionId, [...(byParent.get(e.collectionId) ?? []), e]);
+  for (const e of live(entries))
+    byParent.set(e.collectionId, [...(byParent.get(e.collectionId) ?? []), e]);
   // Array.sort is stable: equal position and kind keep their input order.
   for (const list of byParent.values()) {
     list.sort(

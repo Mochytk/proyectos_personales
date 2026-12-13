@@ -90,7 +90,11 @@ describe('flattenCollection', () => {
   it('ignores deleted entries and survives a cycle', () => {
     const deleted = [entry(1, 30, 'item', 1, { deletedAt: 5 }), entry(1, 31, 'item', 2)];
     expect(flattenCollection(id(1), collections, deleted)).toEqual([id(31)]);
-    const loop = [entry(1, 2, 'collection', 1), entry(2, 1, 'collection', 1), entry(2, 40, 'item', 2)];
+    const loop = [
+      entry(1, 2, 'collection', 1),
+      entry(2, 1, 'collection', 1),
+      entry(2, 40, 'item', 2),
+    ];
     expect(flattenCollection(id(1), collections, loop)).toEqual([id(40)]);
   });
 });
@@ -101,7 +105,11 @@ describe('validateTree', () => {
   });
 
   it('rejects a cycle', () => {
-    const loop = [entry(1, 2, 'collection', 1), entry(2, 3, 'collection', 1), entry(3, 1, 'collection', 1)];
+    const loop = [
+      entry(1, 2, 'collection', 1),
+      entry(2, 3, 'collection', 1),
+      entry(3, 1, 'collection', 1),
+    ];
     expect(validateTree(collections, loop).map((e) => e.code)).toContain('cycle');
     const self = [entry(1, 1, 'collection', 1)];
     expect(validateTree(collections, self).map((e) => e.code)).toContain('cycle');
@@ -117,6 +125,8 @@ describe('validateTree', () => {
 
   it('rejects the same child twice in one collection', () => {
     const dup = [entry(1, 30, 'item', 1), entry(1, 30, 'item', 2, { id: id(9999) })];
-    expect(validateTree(collections, dup)).toEqual([{ code: 'duplicate_child', collectionId: id(1) }]);
+    expect(validateTree(collections, dup)).toEqual([
+      { code: 'duplicate_child', collectionId: id(1) },
+    ]);
   });
 });
