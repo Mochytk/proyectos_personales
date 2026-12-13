@@ -266,7 +266,7 @@ Las cinco situaciones que más probablemente te afecten y que las historias no c
 
 Paridad con la app actual, para que no pierdas nada al cambiarte. Los recordatorios con notificación llegan con la PWA (fase 4) y Electron (fase 5). Los próximos episodios llegan con TMDB (fase 2).
 
-- [ ] **8.1** Trasladar `planner.ts` y `stats.ts` con sus pruebas. Commit `feat(shared): port planner and stats`.
+- [x] **8.1** Trasladar `planner.ts` y `stats.ts` con sus pruebas. Commit `feat(shared): port planner and stats`.
 - [ ] **8.2** Planificador: los mismos grupos de hoy (Vencidos, Hoy, Mañana, Esta semana, Más adelante y Sin fecha), con fecha y hora por elemento. Commit `feat(web): planner`.
 - [ ] **8.3** Bitácora, Estadísticas y Tu año, con los mismos cálculos de hoy. Commit `feat(web): logbook, stats and year in review`.
 

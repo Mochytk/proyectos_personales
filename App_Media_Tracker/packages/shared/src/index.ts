@@ -9,4 +9,6 @@ export * from './smartLists';
 export * from './collections';
 export * from './style';
 export * from './duplicates';
+export * from './planner';
+export * from './stats';
 export * from './import';
