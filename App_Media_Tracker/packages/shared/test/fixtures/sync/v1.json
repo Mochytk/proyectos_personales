@@ -1,0 +1,69 @@
+{
+  "format": "media-tracker-sync",
+  "schemaVersion": 1,
+  "deviceId": "device-test-0001",
+  "savedAt": 1791900000000,
+  "data": {
+    "items": [
+      {
+        "id": "sync-film",
+        "title": "La nave de papel",
+        "subtitle": "2012",
+        "type": "movie",
+        "status": "completed",
+        "progress": 1,
+        "tags": ["inventada"],
+        "createdAt": 1791817200000,
+        "updatedAt": 1791817300000,
+        "listId": "sync-list"
+      },
+      {
+        "id": "sync-book",
+        "title": "El faro de vidrio",
+        "type": "book",
+        "status": "in_progress",
+        "progress": 0.25,
+        "totalCheckpoints": 400,
+        "currentCheckpoint": 100,
+        "checkpointType": "pages",
+        "tags": [],
+        "createdAt": 1791817200000,
+        "updatedAt": 1791817400000,
+        "saga": { "name": "Crónicas del Faro", "number": 1 }
+      },
+      {
+        "id": "sync-deleted",
+        "title": "Borrada a propósito",
+        "type": "note",
+        "status": "unstarted",
+        "progress": 0,
+        "tags": [],
+        "createdAt": 1791817200000,
+        "updatedAt": 1791817200000
+      },
+      {
+        "id": "sync-revived",
+        "title": "Editada después de borrarla",
+        "type": "note",
+        "status": "unstarted",
+        "progress": 0,
+        "tags": [],
+        "createdAt": 1791817200000,
+        "updatedAt": 1791818000000
+      }
+    ],
+    "lists": [
+      {
+        "id": "sync-list",
+        "name": "Para el fin de semana",
+        "isPinned": true,
+        "type": "todo",
+        "updatedAt": 1791817250000
+      }
+    ],
+    "deleted": {
+      "items": { "sync-deleted": 1791817900000, "sync-revived": 1791817900000, "sync-ghost": 1791817900000 },
+      "lists": {}
+    }
+  }
+}

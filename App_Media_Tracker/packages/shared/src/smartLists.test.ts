@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Item } from './schema';
+import { BACKUP_FORMAT, importBackup } from './import';
 import { makeItem } from './test-utils';
 import {
   collectTags,
@@ -189,5 +190,29 @@ describe('collectTags', () => {
 
   it('is empty when nothing is tagged', () => {
     expect(collectTags([item()])).toEqual([]);
+  });
+});
+
+describe('items imported without tags', () => {
+  // Old backups may have no `tags`; the importer defaults them, so smart lists never meet undefined.
+  const importUntagged = async () => {
+    const file = JSON.stringify({
+      format: BACKUP_FORMAT,
+      schemaVersion: 5,
+      data: { items: [{ id: 'a', title: 'Sin etiquetas' }] },
+    });
+    return (await importBackup(file, now)).data.items;
+  };
+
+  it('match no tag filter', async () => {
+    const items = await importUntagged();
+    expect(items.map((i) => i.tags)).toEqual([[]]);
+    expect(items.map((i) => matchesSmartFilters(i, { tags: ['Clásico'] }, now))).toEqual([false]);
+  });
+
+  it('add nothing to the tags in use', async () => {
+    expect(collectTags([...(await importUntagged()), item({ tags: ['clásico'] })])).toEqual([
+      'clásico',
+    ]);
   });
 });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Item } from './schema';
 import { applyItemUpdate, backfillCompletedAt } from './completion';
+import { BACKUP_FORMAT, importBackup } from './import';
 import { makeItem } from './test-utils';
 
 const item = (over: Partial<Item> = {}): Item =>
@@ -53,5 +54,24 @@ describe('backfillCompletedAt', () => {
       { status: 'completed' },
     ]);
     expect(result.map((r) => r.completedAt)).toEqual([70, 40, undefined, 9, undefined]);
+  });
+});
+
+describe('v2 backups', () => {
+  it('get their finished items dated when imported', async () => {
+    const file = JSON.stringify({
+      format: BACKUP_FORMAT,
+      schemaVersion: 2,
+      data: {
+        items: [
+          { id: 'a', title: 'A', status: 'completed', updatedAt: 1_760_000_000_000 },
+          { id: 'b', title: 'B', status: 'unstarted', updatedAt: 1 },
+        ],
+      },
+    });
+    const { data } = await importBackup(file, 1_800_000_000_000);
+    const [a, b] = data.items;
+    expect(a?.completedAt).toBe(1_760_000_000_000);
+    expect(b?.completedAt).toBeUndefined();
   });
 });
