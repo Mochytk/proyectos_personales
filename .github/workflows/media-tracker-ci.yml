@@ -54,3 +54,4 @@ jobs:
       - run: pnpm test:tz
       # The script, not the bare command: it fails only on high or critical advisories.
       - run: pnpm run audit
+      - run: pnpm --filter @media-tracker/web build
