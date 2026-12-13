@@ -46,8 +46,21 @@ Igual que el ADR 0008 de Constancia:
 - Hay un solo código de interfaz para el iPhone y el Mac. Electron solo agrega el menú, los atajos, la barra de menú y el almacenamiento seguro del token.
 - Sin firma, macOS muestra el aviso de Gatekeeper la primera vez. Es lo mismo que hoy.
 
+## Actualización 13-12-2026: Claude Apps
+
+- El 24-11-2026 Anthropic lanzó, en beta, «Install as app». Convierte un artifact de Claude en una app de Mac o Windows, con menú, barra de menú, atajos, notificaciones y acceso a archivos.
+- **Ventajas:** no hay que empaquetar ni mantener Electron.
+- **Límites para Al día:**
+  - no se instala en el iPhone;
+  - no funciona sin conexión;
+  - no puede guardar las claves de TMDB y RAWG;
+  - los datos viven en Anthropic;
+  - todavía es beta.
+- **Decisión:** se mantiene Electron. En la fase 5 se prueba si una app de Claude puede hablar con el Worker; si funciona mejor, se propone un ADR nuevo.
+
 ## Fuentes
 
 - ADR 0008 de Constancia (rama `app/habit_tracker`), consultado el 25-11-2026.
 - Electron, lista de seguridad: https://www.electronjs.org/docs/latest/tutorial/security, consultada el 25-11-2026.
+- Anthropic, «Turn artifacts into Mac and Windows apps» (https://claude.com/resources/articles/install-as-app), consultado el 26-11-2026.
 - `App_Media_Tracker/MediaTracker/electron-*.js`, `README.md` (sección Atajos) y `store/tray.ts`, consultados el 25-11-2026.

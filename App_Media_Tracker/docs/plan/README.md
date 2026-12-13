@@ -13,7 +13,7 @@ No se empieza la fase siguiente sin tu "ok". `develop` recibe `app/Media_Tracker
 
 ## Fase 0 · Descubrimiento
 
-**Estado:** fusionada el 26-11-2026 (#51, #53 y #52), con la CI en verde. La etiqueta `media-tracker/phase-0-ok` espera tu confirmación.
+**Estado:** fusionada el 26-11-2026 (#51, #53 y #52), con la CI en verde. Aprobada el 13-12-2026; la etiqueta `media-tracker/phase-0-ok` la creas tú desde GitHub.
 
 | Entrega | Rama | PR |
 | --- | --- | --- |
@@ -100,25 +100,32 @@ Hasta la fase 4 (cuenta), el proxy se protege en `preview` con Cloudflare Access
 - Rama de *release* y despliegue a producción, solo con tu confirmación.
 - Importación final de tus datos y retiro de la app actual (`MediaTracker/`), en una PR aparte que tú apruebas.
 
-## Calendario hacia el 31-12-2026
+## Calendario hacia el 31-12-2026 (alcance completo)
 
-Pediste terminar en diciembre. Es posible si cada fase se aprueba en uno o dos días y si los pasos de cuenta (Cloudflare, Neon y las claves) se hacen cuando toca:
+El 13-12-2026 pediste el proyecto **completo** antes del 31-12, con todas las fases, la fase 6 incluida, la seguridad y los requisitos no funcionales. No es un MVP. Para que quepa en 18 días, las fases se solapan:
+- trabajo independiente en paralelo, con varios subagentes;
+- cada fase se cierra igual que siempre: revisión de Opus, resumen con evidencia y tu «ok».
 
-| Fechas | Fase | Lo que necesito de ti en ese momento |
+| Fechas | Fase | Lo que necesito de ti |
 | --- | --- | --- |
-| 14 al 19-12 | 1 · Núcleo local | Aprobar las dependencias; revisar y fusionar las PR |
-| 20 al 23-12 | 2 y 3 · Servidor, metadatos y sagas | Crear el Worker, el KV y las claves nuevas de TMDB y RAWG (con la guía) |
-| 24 al 27-12 | 4 · Cuenta, sincronización e iPhone | Crear el proyecto de Neon y tu usuario; instalar la PWA en el iPhone |
-| 28 y 29-12 | 5 · Escritorio | Instalar la app en el Mac |
-| 30 y 31-12 | 7 · Endurecimiento y release | Confirmar el despliegue a producción e importar tus datos |
+| 13 al 17-12 | 1 · Núcleo local (9 PR) | Nada más: ya aprobaste las dependencias |
+| 15 al 19-12 | 2 · Servidor y metadatos | **15-12:** crear el Worker, el KV, las claves nuevas de TMDB y RAWG y el token del *preview*, con la guía `docs/cloudflare-setup.md` (unos 30 minutos) |
+| 18 al 20-12 | 3 · Sagas conjuntas | Nada |
+| 17 al 22-12 | 4 · Cuenta, sincronización e iPhone | **17-12:** crear el proyecto de Neon y sus secretos (unos 20 minutos). **22-12:** instalar la PWA en el iPhone y probar |
+| 21 al 23-12 | 5 · Escritorio | **23-12:** instalar la app en el Mac y probar el menú y la barra |
+| 20 al 27-12 | 6 · Todas las ideas pendientes | **26-12:** probar en tu dispositivo con tus exportaciones de Letterboxd o Goodreads (no van al repo) |
+| 27 al 30-12 | 7 · Endurecimiento y release | **30-12:** confirmar el despliegue a producción e importar tus datos |
+| 31-12 | Margen | Tu prueba final |
 
-La fase 6 se parte en dos:
-- **Antes del 31-12:** lo que tiene la app actual, para que no pierdas nada al cambiarte (planificador, recordatorios, próximos episodios, bitácora, estadísticas y Tu año). El planificador, la bitácora, las estadísticas y Tu año entran en la fase 1 (PR 1.8); los próximos episodios, en la fase 2; los recordatorios con notificación, en las fases 4 y 5.
-- **Enero:** las ideas nuevas (importar desde otras apps, «Qué ver esta noche» y reseñas avanzadas).
+**Riesgos:**
+- Estas fechas dependen de dos cosas: que puedas hacer los pasos de cuenta en esos días y que las aprobaciones de cierre de fase lleguen dentro de las 24 horas.
+- Lo más incierto es la PWA en iOS (almacenamiento y notificaciones) y la prueba de carga del plan gratis.
+- Si el 20-12 el calendario se ve en riesgo, te aviso con opciones concretas. Nada se recorta sin que lo decidas.
 
-## Preguntas abiertas para fases futuras
+## Decisiones del 13-12-2026 (antes, preguntas abiertas)
 
-1. **Fase 2:** ¿generamos claves nuevas de TMDB y RAWG para el Worker, en vez de reutilizar las que estuvieron en el dispositivo? (Recomendado: sí.)
-2. **Fase 2:** ¿se puede usar tu correo como contacto en el User-Agent de Open Library, guardado como secreto del Worker? Sin él, el límite es de 1 petición por segundo, que alcanza. (Recomendado: no, salvo que se note lento.)
-3. **Fase 2:** ¿proteger el `preview` con Cloudflare Access o con un token de desarrollo? (Recomendado: token, porque Access exige configurar una cuenta Zero Trust, aunque sea gratis.)
-4. **Fase 3:** si Wikidata responde 403 por falta de contacto en el User-Agent, ¿qué URL de contacto usamos? Nunca tu correo sin permiso.
+1. Claves nuevas de TMDB y RAWG, solo como secretos del Worker.
+2. Sin tu correo en el User-Agent de Open Library.
+3. `preview` protegido con un token de desarrollo.
+4. Contacto para Wikidata solo si responde 403.
+5. Claude Apps queda como nota en el ADR 0009, para probarlo en la fase 5.

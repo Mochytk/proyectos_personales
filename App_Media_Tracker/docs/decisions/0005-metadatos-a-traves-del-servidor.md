@@ -60,6 +60,15 @@ Es un requisito de interfaz que se revisa en los E2E:
 
 La política de User-Agent de Wikimedia pide un contacto, y los Workers salen por IPs compartidas, así que sin contacto existe el riesgo de recibir 403. Si pasa, la opción es añadir una URL de contacto sin correo (por ejemplo, una página del proyecto). Queda como pregunta de la fase 3.
 
+### Actualización 13-12-2026
+
+Decisiones de la dueña o dueño del repo:
+
+- claves nuevas de TMDB y RAWG, solo como secretos del Worker;
+- sin correo en el User-Agent de Open Library;
+- en `preview`, un token de desarrollo que se escribe en la app al usarla, nunca dentro del *build*;
+- un contacto para Wikidata solo si responde 403.
+
 ## Alternativas
 
 - **Mantener las claves en el dispositivo**, como hoy. En una PWA quedan expuestas a cualquiera que abra las herramientas del navegador. Descartada.
