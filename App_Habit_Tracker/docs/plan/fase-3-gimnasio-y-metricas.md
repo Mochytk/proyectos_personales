@@ -149,7 +149,7 @@ Las cinco situaciones que la especificación no prueba y que más probablemente 
 - Se agregaron dos funciones de apoyo: `isWorkingSet` (una serie completada que no es de calentamiento) y `roundTo2`.
 - `estimateOneRepMax` devuelve el valor sin redondear. La pantalla lo redondea al mostrarlo.
 
-### Tarea 2: `feat/gym-sync-tables`. Las tablas nuevas en el protocolo
+### Tarea 2: `feat/gym-sync-tables`. Las tablas nuevas en el protocolo (PR #66)
 
 **Archivos:**
 - Modificar:
@@ -175,21 +175,28 @@ Las cinco situaciones que la especificación no prueba y que más probablemente 
   - `metricTypes: 'id, sortOrder'`
   - `bodyMetrics: 'id, metricTypeId, localDate'`
 
-- [ ] **Paso 1: pruebas que fallan.**
+- [x] **Paso 1: pruebas que fallan.**
   - Un *push* con un `workoutSets` válido devuelve `accepted`, y un *pull* lo trae.
   - Con `weightKg: 22.555` responde 400 y no guarda nada.
   - Aislamiento: el usuario B no ve en el *pull* las series ni las medidas del usuario A.
   - Si B sube una fila con el mismo `id` que una de A, no pisa la de A.
   - Dexie: una base creada en la versión 1 con un hábito abre en la versión 2 sin perderlo.
-- [ ] **Paso 2: implementar el contrato, las tablas y la versión 2.** Generar la migración y revisar el SQL: solo `CREATE TABLE` y `CREATE INDEX`.
-- [ ] **Paso 3: correr todas las pruebas** de la API, de la web y del monorepo.
-- [ ] **Paso 4: commits.**
+- [x] **Paso 2: implementar el contrato, las tablas y la versión 2.** Generar la migración y revisar el SQL: solo `CREATE TABLE` y `CREATE INDEX`.
+- [x] **Paso 3: correr todas las pruebas** de la API, de la web y del monorepo.
+- [x] **Paso 4: commits.**
   - Uno para el contrato y Dexie.
   - Otro para el esquema Drizzle.
   - La migración en su propio commit, con la reversa en el mensaje: `DROP TABLE` de las 8 tablas.
   - Otro para la documentación:
     - `modelo-de-datos.md`, con los tipos exactos;
     - `cuentas.md`, recordando que la migración se corre antes de la *release*.
+
+> **Al implementarla (PR #66):**
+> - Las pruebas de aislamiento quedaron en `apps/api/src/sync/sync.test.ts` (no hay un `isolation.test.ts` aparte) y usan cuentas nuevas, para no mover las cuentas de las pruebas de *pull*.
+> - `apps/api/src/db/schema.test.ts` también revisa que las 8 tablas tengan su llave `(user_id, id)` y su índice `(user_id, server_seq)`, y los tipos de `weight_kg`, `rpe` e `is_warmup`.
+> - Tipos en Postgres: `target_sets`, `target_reps_min`, `target_reps_max`, `rest_seconds` y `reps` son `smallint`. `position` y `sort_order` son `integer`, como en los hábitos.
+> - La versión 2 de Dexie no tiene función de migración: solo agrega tablas.
+> - La PR va apilada sobre la #65 (tarea 1), porque usa sus esquemas.
 
 ### Tarea 3: `feat/exercise-catalog`. Catálogo de ejercicios
 

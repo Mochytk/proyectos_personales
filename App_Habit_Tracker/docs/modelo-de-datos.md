@@ -177,6 +177,23 @@ erDiagram
 | `metric_types` | Lista editable. Por defecto: `weight` (kg) y en cm `neck`, `chest`, `waist`, `hips`, `arm_left`, `arm_right`, `thigh_left`, `thigh_right`, `calf_left`, `calf_right`. `id` = UUID v5 de `metric_type:{key}` |
 | `body_metrics` | Una por tipo y fecha (RF-2.5). `id` = UUID v5 de `body_metric:{metric_type_id}:{local_date}`. `value` con 2 decimales |
 
+### Tipos en Postgres de las tablas de gimnasio y cuerpo
+
+Todas llevan las columnas comunes (`user_id`, `id`, `created_at`, `updated_at`, `deleted_at` y `server_seq`), la llave `(user_id, id)` y el índice `(user_id, server_seq)`. Sin llaves foráneas, como las demás. Migración `0002_gym_tables.sql`.
+
+| Tabla | Columnas propias |
+| --- | --- |
+| `exercises` | `name` text, `muscle_group` text, `equipment` text, `notes` text null, `archived_at` timestamptz null |
+| `routines` | `name` text, `notes` text null, `sort_order` integer, `archived_at` timestamptz null |
+| `routine_exercises` | `routine_id` uuid, `exercise_id` uuid, `position` integer, `target_sets`, `target_reps_min`, `target_reps_max` y `rest_seconds` smallint |
+| `workout_sessions` | `routine_id` uuid null, `local_date` date, `started_at` timestamptz, `ended_at` timestamptz null, `notes` text null |
+| `session_exercises` | `session_id` uuid, `exercise_id` uuid, `position` integer, `notes` text null |
+| `workout_sets` | `session_exercise_id` uuid, `position` integer, `reps` smallint, `weight_kg` double precision, `rpe` double precision null, `is_warmup` boolean, `completed_at` timestamptz null |
+| `metric_types` | `key` text, `name` text, `unit` text, `sort_order` integer, `archived_at` timestamptz null |
+| `body_metrics` | `metric_type_id` uuid, `local_date` date, `value` double precision |
+
+En el cliente van en la versión 2 de la base Dexie, con los índices del plan de la fase 3 (tarea 2).
+
 ### Solo en el servidor
 
 - **Better Auth:** `user`, `session`, `account`, `verification` y `rateLimit`. Las crea su propia migración y no se sincronizan.

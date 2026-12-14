@@ -21,6 +21,14 @@ describe('SYNC_TABLES', () => {
       'checkIns',
       'weeklyQuotaOverrides',
       'weeklyReviews',
+      'exercises',
+      'routines',
+      'routineExercises',
+      'workoutSessions',
+      'sessionExercises',
+      'workoutSets',
+      'metricTypes',
+      'bodyMetrics',
     ]);
   });
 });

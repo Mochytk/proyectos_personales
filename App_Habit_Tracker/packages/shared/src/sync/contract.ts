@@ -1,5 +1,15 @@
 import { z } from 'zod';
 import {
+  bodyMetricSchema,
+  exerciseSchema,
+  metricTypeSchema,
+  routineExerciseSchema,
+  routineSchema,
+  sessionExerciseSchema,
+  workoutSessionSchema,
+  workoutSetSchema,
+} from '../schemas/gym';
+import {
   anchorSchema,
   checkInSchema,
   habitSchema,
@@ -19,6 +29,14 @@ export const SYNC_TABLES = [
   'checkIns',
   'weeklyQuotaOverrides',
   'weeklyReviews',
+  'exercises',
+  'routines',
+  'routineExercises',
+  'workoutSessions',
+  'sessionExercises',
+  'workoutSets',
+  'metricTypes',
+  'bodyMetrics',
 ] as const;
 export type SyncTable = (typeof SYNC_TABLES)[number];
 
@@ -29,6 +47,14 @@ export const SYNC_ROW_SCHEMAS = {
   checkIns: checkInSchema,
   weeklyQuotaOverrides: weeklyQuotaOverrideSchema,
   weeklyReviews: weeklyReviewSchema,
+  exercises: exerciseSchema,
+  routines: routineSchema,
+  routineExercises: routineExerciseSchema,
+  workoutSessions: workoutSessionSchema,
+  sessionExercises: sessionExerciseSchema,
+  workoutSets: workoutSetSchema,
+  metricTypes: metricTypeSchema,
+  bodyMetrics: bodyMetricSchema,
 } as const satisfies Record<SyncTable, z.ZodType>;
 
 export const PUSH_BATCH_MAX = 200;
@@ -45,6 +71,14 @@ const syncRowSchemas = [
   syncRowSchema('checkIns'),
   syncRowSchema('weeklyQuotaOverrides'),
   syncRowSchema('weeklyReviews'),
+  syncRowSchema('exercises'),
+  syncRowSchema('routines'),
+  syncRowSchema('routineExercises'),
+  syncRowSchema('workoutSessions'),
+  syncRowSchema('sessionExercises'),
+  syncRowSchema('workoutSets'),
+  syncRowSchema('metricTypes'),
+  syncRowSchema('bodyMetrics'),
 ] as const;
 
 export const syncRowSchemaUnion = z.discriminatedUnion('table', syncRowSchemas);
@@ -78,6 +112,14 @@ export const pullRowSchema = z.discriminatedUnion('table', [
   withSeq('checkIns'),
   withSeq('weeklyQuotaOverrides'),
   withSeq('weeklyReviews'),
+  withSeq('exercises'),
+  withSeq('routines'),
+  withSeq('routineExercises'),
+  withSeq('workoutSessions'),
+  withSeq('sessionExercises'),
+  withSeq('workoutSets'),
+  withSeq('metricTypes'),
+  withSeq('bodyMetrics'),
 ]);
 export type PullRow = z.infer<typeof pullRowSchema>;
 

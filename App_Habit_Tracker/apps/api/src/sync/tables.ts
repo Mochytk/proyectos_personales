@@ -2,11 +2,19 @@ import { getTableColumns } from 'drizzle-orm';
 import type { SyncRow, SyncTable } from '@habit-tracker/shared';
 import {
   anchors,
+  bodyMetrics,
   checkIns,
+  exercises,
   habits,
+  metricTypes,
+  routineExercises,
+  routines,
+  sessionExercises,
   userSettings,
   weeklyQuotaOverrides,
   weeklyReviews,
+  workoutSessions,
+  workoutSets,
 } from '../db/schema';
 
 // Every synced table shares userId, id, serverSeq and the timestamps, so code that only
@@ -20,6 +28,14 @@ export const SYNC_DB_TABLES = {
   checkIns,
   weeklyQuotaOverrides,
   weeklyReviews,
+  exercises,
+  routines,
+  routineExercises,
+  workoutSessions,
+  sessionExercises,
+  workoutSets,
+  metricTypes,
+  bodyMetrics,
 } as const;
 
 export function dbTable(table: SyncTable): SyncDbTable {
