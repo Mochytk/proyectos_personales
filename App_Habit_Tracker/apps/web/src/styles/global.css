@@ -208,6 +208,36 @@ a.button {
   text-align: right;
 }
 
+.update-banner {
+  position: fixed;
+  /* Just above the tab bar, centred on the same column as the screens. */
+  inset: auto 0 calc(env(safe-area-inset-bottom) + 4.75rem);
+  z-index: 1;
+  width: min(100% - 2rem, 38rem);
+  margin: 0 auto;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--control-radius);
+  background-color: var(--ground);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+}
+
+.update-banner p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.update-banner-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
 .field-note {
   margin: 0;
   color: var(--muted);
