@@ -95,7 +95,7 @@ Ninguno de estos servicios cobra por sí solo si se pasa el límite: simplemente
 | No hay vibración (`navigator.vibrate`) | El temporizador de descanso no vibra | Aviso visual y, si iOS lo permite, sonido |
 | Las notificaciones push solo funcionan con la app instalada (iOS 16.4+) | No hay recordatorios en Safari normal | Fase 7 (opcional) |
 
-En la fase 4 se vuelven a verificar, con la versión de iOS que tengas.
+En la fase 4 se vuelven a verificar con tu versión de iOS, en la tabla de [`instalar-en-iphone.md`](instalar-en-iphone.md).
 
 ## Seguridad (resumen)
 
