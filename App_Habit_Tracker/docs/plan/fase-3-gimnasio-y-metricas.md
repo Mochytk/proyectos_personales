@@ -198,7 +198,7 @@ Las cinco situaciones que la especificación no prueba y que más probablemente 
 > - La versión 2 de Dexie no tiene función de migración: solo agrega tablas.
 > - La PR va apilada sobre la #65 (tarea 1), porque usa sus esquemas.
 
-### Tarea 3: `feat/exercise-catalog`. Catálogo de ejercicios
+### Tarea 3: `feat/exercise-catalog`. Catálogo de ejercicios (PR #72)
 
 **Archivos:**
 - Crear:
@@ -215,15 +215,20 @@ Las cinco situaciones que la especificación no prueba y que más probablemente 
 - `archive(id: string): Promise<void>`;
 - `NewExercise = Pick<Exercise, 'name' | 'muscleGroup' | 'equipment' | 'notes'>`.
 
-- [ ] **Paso 1: pruebas.**
+- [x] **Paso 1: pruebas.**
   - `ensureDefaults` crea 30 ejercicios con id `seedId('exercise', slug)`.
   - Si se corre dos veces, no duplica.
   - No resucita un ejercicio que borraste.
   - `archive` conserva la fila con `archivedAt`.
   - La pantalla agrupa por músculo, con los títulos "Pecho", "Espalda"… "Core".
   - El formulario muestra "Escribe un nombre." si el nombre queda vacío.
-- [ ] **Paso 2: implementar y verificar** con `pnpm test`, `pnpm lint` y `pnpm typecheck`.
-- [ ] **Paso 3: commits** (repo y contenido inicial; pantallas) y documentación (plan y decisiones).
+- [x] **Paso 2: implementar y verificar** con `pnpm test`, `pnpm lint` y `pnpm typecheck`.
+- [x] **Paso 3: commits** (repo y contenido inicial; pantallas) y documentación (plan y decisiones).
+
+**Al implementarla (PR #72):**
+- La pestaña **Gimnasio** llegó en esta tarea y no en la 5. Sin ella, a los ejercicios no se podía llegar. Por ahora la pantalla de Gimnasio solo enlaza a Ejercicios; la tarea 5 la completa.
+- `exercisesRepo` también tiene `unarchive`, para el botón Reactivar, igual que en los hábitos.
+- El E2E de estilos pasa axe también por `/gimnasio` y `/gimnasio/ejercicios`, en los 3 estilos × 2 modos.
 
 ### Tarea 4: `feat/routines`. Rutinas y las plantillas A y B
 

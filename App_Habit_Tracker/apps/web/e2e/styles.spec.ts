@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { chooseStyle, createHabit, expect, habitToggle, STYLES, test } from './helpers';
 
-const SCREENS = ['/', '/habitos', '/revision', '/ajustes'];
+const SCREENS = ['/', '/habitos', '/gimnasio', '/gimnasio/ejercicios', '/revision', '/ajustes'];
 
 for (const style of STYLES) {
   for (const scheme of ['light', 'dark'] as const) {
