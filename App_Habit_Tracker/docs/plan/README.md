@@ -1,6 +1,6 @@
 # Plan de implementación
 
-Plan general por fases, ramas y PRs. Cada fase tiene su plan detallado con tareas TDD (prueba que falla, código mínimo, prueba que pasa, commit): [`fase-1-nucleo-de-habitos.md`](fase-1-nucleo-de-habitos.md) y [`fase-2-backend-y-sincronizacion.md`](fase-2-backend-y-sincronizacion.md). Los demás se escriben al comenzar cada fase, cuando la anterior ya está fusionada y su contexto está claro.
+Plan general por fases, ramas y PRs. Cada fase tiene su plan detallado con tareas TDD (prueba que falla, código mínimo, prueba que pasa, commit): [`fase-1-nucleo-de-habitos.md`](fase-1-nucleo-de-habitos.md) y [`fase-2-backend-y-sincronizacion.md`](fase-2-backend-y-sincronizacion.md) y [`fase-3-gimnasio-y-metricas.md`](fase-3-gimnasio-y-metricas.md). Los demás se escriben al comenzar cada fase, cuando la anterior ya está fusionada y su contexto está claro.
 
 ## Calendario (cambiado el 13-12-2026; prioridades, el mismo día)
 
@@ -101,9 +101,14 @@ El resto de la fase 4 (pruebas sin conexión más finas) va después de la fase 
 
 ## Fase 3 · Gimnasio y métricas corporales
 
+Detalle en [`fase-3-gimnasio-y-metricas.md`](fase-3-gimnasio-y-metricas.md).
+
+**Estado:** en curso (desde el 13-12-2026).
+
 | Rama | Contenido |
 | --- | --- |
-| `feat/shared-gym-rules` | Esquemas Zod de gym; 1RM (Epley), volumen y récords, con TDD |
+| `feat/shared-gym-rules` | Esquemas Zod de gym; 1RM (Epley), volumen y récords, con TDD (PR #65) |
+| `feat/gym-sync-tables` | Las 8 tablas nuevas en el protocolo de sincronización, la migración y la versión 2 de Dexie, con tests de aislamiento (agregada al escribir el plan detallado) |
 | `feat/exercise-catalog` | Catálogo inicial (`docs/catalogo-gym.md`), editable |
 | `feat/routines` | Rutinas y las dos plantillas A/B |
 | `feat/workout-session` | Sesión en curso: series, "la última vez", temporizador de descanso, guardado continuo |
