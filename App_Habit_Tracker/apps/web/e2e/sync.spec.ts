@@ -44,8 +44,8 @@ function syncStatus(page: Page) {
 async function createAccount(page: Page, address: string) {
   await page.goto('/cuenta');
   await page.getByRole('button', { name: 'Crear cuenta' }).click();
-  await page.getByLabel('Correo para la cuenta').fill(address);
-  await page.getByLabel('Contraseña para la cuenta').fill(PASSWORD);
+  await page.getByLabel('Correo').fill(address);
+  await page.getByLabel('Contraseña').fill(PASSWORD);
   await page.getByRole('button', { name: 'Crear la cuenta' }).click();
   await expect(page.getByText(`Sesión iniciada como ${address}`)).toBeVisible();
 }

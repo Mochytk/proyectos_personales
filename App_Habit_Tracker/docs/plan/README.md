@@ -87,6 +87,14 @@ Cierre: revisión de seguridad independiente (un subagente que no vio el código
 
 **Uso diario (resuelto el 29-10-2026, [ADR 0010](../decisions/0010-uso-diario-antes-de-la-fase-6.md)):** producción se despliega solo desde la rama `release/habit-tracker`, y cada despliegue es una PR de *release* que fusionas tú.
 
+## Pedidos del uso real (desde el 14-12-2026)
+
+Lo que notas al usar la app. Cada punto va en su propia PR, que se suma a la siguiente *release*.
+
+- [x] **Crear cuenta reemplaza los campos de inicio de sesión**, en vez de agregar otros debajo. Lo mismo para recuperar la contraseña (PR #81).
+- [ ] **Entrar con Google.** Better Auth lo trae, y la cuenta de Google Cloud es gratis. Hace falta que crees un cliente OAuth en Google Cloud Console, con la URL de vuelta `https://constancia.habit-tracker-mochytk.workers.dev/api/auth/callback/google`. La app solo dejaría entrar a tu cuenta: Google se vincula a la que ya existe y no crea cuentas nuevas.
+- [ ] **Entrar con Apple (pendiente de tu decisión).** Según la documentación de Apple, se configura en "Certificates, Identifiers & Profiles", que exige el **Apple Developer Program: USD 99 al año**. Si lo pagas, también sirve para el widget: la app firmada dura un año, y no 7 días como con el Apple ID gratis.
+
 ## Fase 4 (básica) · PWA instalable
 
 **Estado:** en curso (13-12-2026). Es una fase chica, así que no tiene plan detallado: cada fila es una PR. El service worker se separó de `feat/pwa-install` porque dependía de una decisión tuya. La guía de instalación en el iPhone va dentro de `feat/pwa-offline`, porque las PRs solo de documentación ya no se hacen.
