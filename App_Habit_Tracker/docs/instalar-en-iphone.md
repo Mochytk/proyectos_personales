@@ -25,12 +25,12 @@ Instalada en la pantalla de inicio, Constancia se abre como una app: a pantalla 
 
 ## Actualizaciones
 
-Cuando hay una versión nueva, la app la descarga sola, pero la usa recién **la próxima vez que la abras desde cero**:
+La app busca versiones nuevas cada vez que vuelve al frente, y cada una hora mientras está abierta. Cuando descarga una, te avisa abajo, sobre las pestañas: "Hay una versión nueva de Constancia.".
 
-- **En el iPhone:** desliza la app hacia arriba en el selector de apps para cerrarla y vuelve a abrirla.
-- **En el Mac:** ciérrala con Cmd + Q y vuelve a abrirla.
+- **Actualizar:** la app se recarga con la versión nueva. Si estabas escribiendo algo sin guardar, guárdalo antes.
+- **Después:** el aviso se va, y la versión nueva se usa la próxima vez que abras la app desde cero. En el iPhone, deslízala hacia arriba en el selector de apps y vuelve a abrirla. En el Mac, ciérrala con Cmd + Q.
 
-Así nunca se recarga en medio de un entrenamiento. Más adelante en la fase 4 se agrega un aviso de "versión nueva disponible".
+La app nunca se recarga sola, así que una actualización no te interrumpe en medio de un entrenamiento.
 
 Si cambia el ícono, iOS sigue mostrando el antiguo. Para ver el nuevo, quita la app de la pantalla de inicio y vuelve a agregarla. Tus datos sincronizados se recuperan al iniciar sesión.
 
