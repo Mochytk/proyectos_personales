@@ -12,3 +12,8 @@ AUTH_SIGNUP_ENABLED=true
 BREVO_API_KEY=
 # A sender you verified in Brevo.
 EMAIL_FROM=
+# "Entrar con Google": an OAuth client from Google Cloud Console. Leave both empty to keep
+# it off; locally it also needs http://localhost:8787/api/auth/callback/google as a
+# redirect URI in that client.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
