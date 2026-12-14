@@ -3,15 +3,20 @@ import {
   AUTH_MESSAGES,
   changePassword,
   getSession,
+  googleReturnError,
+  hasGoogle,
   requestReset,
   revokeAllSessions,
   signIn,
   signOut,
   signUp,
+  startGoogle,
   type AuthFailure,
   type AuthResult,
   type Session,
 } from './auth-api';
+import { useSearchParams } from 'react-router';
+import { leaveFor } from './leave-for';
 import { announceSessionChange } from './session-events';
 
 type SessionState =
@@ -54,6 +59,68 @@ function ErrorText({ message }: { message: string | null }) {
     <p className="field-error" role="alert">
       {message}
     </p>
+  );
+}
+
+// Leaves for Google's page, which sends the browser back to /cuenta (ADR 0005).
+function GoogleButton({ intent, label }: { intent: 'sign-in' | 'link'; label: string }) {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const go = async () => {
+    if (pending) return;
+    setPending(true);
+    setError(null);
+    const result = await startGoogle(intent);
+    if (result.ok) {
+      leaveFor(result.data);
+      return;
+    }
+    setPending(false);
+    setError(AUTH_MESSAGES[result.error]);
+  };
+
+  return (
+    <>
+      <ErrorText message={error} />
+      <div className="form-actions">
+        <button type="button" className="button" disabled={pending} onClick={() => void go()}>
+          {label}
+        </button>
+      </div>
+    </>
+  );
+}
+
+// Google signs in only to an account that linked it here, while signed in.
+function GoogleLink() {
+  const [linked, setLinked] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void hasGoogle().then((result) => {
+      if (active && result.ok) setLinked(result.data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (linked === null) return null;
+  return (
+    <section className="form" aria-labelledby="google-title">
+      <h2 className="page-subtitle" id="google-title">
+        Google
+      </h2>
+      {linked ? (
+        <p>Google vinculado: puedes entrar con Google.</p>
+      ) : (
+        <>
+          <p className="field-note">Vincúlalo para entrar con Google en tus otros dispositivos.</p>
+          <GoogleButton intent="link" label="Vincular Google" />
+        </>
+      )}
+    </section>
   );
 }
 
@@ -194,6 +261,7 @@ function SignedOut({ onSignedIn }: { onSignedIn: () => void }) {
           </button>
         )}
       </div>
+      {mode === 'sign-in' ? <GoogleButton intent="sign-in" label="Entrar con Google" /> : null}
     </form>
   );
 }
@@ -320,6 +388,7 @@ function SignedIn({ session, onSignedOut }: { session: Session; onSignedOut: () 
           </div>
         </div>
       ) : null}
+      <GoogleLink />
       <ChangePasswordForm />
     </>
   );
@@ -328,6 +397,8 @@ function SignedIn({ session, onSignedOut }: { session: Session; onSignedOut: () 
 // The app works without an account; the account only syncs your devices.
 export function AccountScreen() {
   const [state, setState] = useState<SessionState>({ status: 'loading' });
+  const [searchParams] = useSearchParams();
+  const googleError = googleReturnError(searchParams.get('error'));
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -360,6 +431,7 @@ export function AccountScreen() {
       <p className="page-subtitle">
         La app funciona sin cuenta. La cuenta sirve para sincronizar tus dispositivos.
       </p>
+      <ErrorText message={googleError ? AUTH_MESSAGES[googleError] : null} />
       {state.status === 'loading' ? (
         <p className="async-loading" role="status">
           Cargando…
