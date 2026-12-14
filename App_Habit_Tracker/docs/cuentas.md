@@ -71,6 +71,8 @@ Si algún día compras un dominio, conviene autenticarlo en Brevo (SPF y DKIM) p
 
    No hace falta crear un token de API: Workers Builds lo genera solo.
 
+   Si al importar no te deja elegir la rama, Cloudflare usa `main`, la rama por defecto del repo, y su primer *build* falla con `root directory not found`, porque `main` no tiene `App_Habit_Tracker`. Ese *build* fallido no despliega nada. Corrígelo en **Settings → Build → Branch control**: rama de producción `release/habit-tracker` y **Enable Preview Builds** marcado. No uses **Retry build**, porque repite el *build* de `main`. El primer *deploy* bueno llega al fusionar la PR de *release*.
+
 4. **Secretos de producción:** en el Worker, **Settings → Variables and Secrets → Add**, cada uno de tipo **Secret**. Van como secretos y no como variables porque cada *deploy* reemplaza las variables con las de `wrangler.jsonc`.
 
    | Secreto | Valor |
