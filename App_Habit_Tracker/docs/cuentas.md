@@ -135,6 +135,24 @@ Producción solo cambia cuando tú lo decides (ADR 0010):
 - Un archivo `App_Habit_Tracker/.env.local`, copiado de `.env.example`, con tus valores de desarrollo. Git lo ignora.
 - Para la API en local, `App_Habit_Tracker/apps/api/.dev.vars`, copiado de `.dev.vars.example`. Git también lo ignora. Los comandos están en `App_Habit_Tracker/CLAUDE.md`.
 
+## 10. Entrar con Google (opcional)
+
+Gratis. Sirve para entrar sin escribir la contraseña, pero solo a tu cuenta: Google nunca crea cuentas, y entra únicamente si lo vinculaste antes desde **Cuenta** ([ADR 0005](decisions/0005-autenticacion.md), actualización del 14-12-2026).
+
+1. Entra a [Google Cloud Console](https://console.cloud.google.com/) con tu cuenta de Google y crea un proyecto `constancia`.
+2. Configura la pantalla de consentimiento de OAuth:
+   - nombre de la app `Constancia`;
+   - usuarios **externos**;
+   - déjala en modo de **prueba** y agrega tu Gmail como usuario de prueba.
+
+   Con los permisos básicos (correo, perfil y `openid`), Google no pide revisar la app.
+3. **APIs & Services → Credentials → Create Credentials → OAuth client ID**, de tipo **Web application**. En **Authorized redirect URIs** agrega `https://constancia.<sub>.workers.dev/api/auth/callback/google`. Si la URL no calza exacto, Google responde `redirect_uri_mismatch`.
+4. Copia el **Client ID** y el **Client Secret**. En el Worker, **Settings → Variables and Secrets → Add**, agrégalos como **Secret**: `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`.
+5. Con la versión que trae Google en producción, entra con tu correo, ve a **Cuenta → Vincular Google** y elige tu cuenta de Google.
+6. Desde ahí, en cualquier dispositivo, **Entrar con Google** te deja adentro.
+
+Para desactivarlo, borra esos dos secretos. No hace falta desplegar.
+
 ## Lo que no necesitas
 
 - Cuenta de desarrollador de Apple: no hay firma ni notarización (ADR 0008).

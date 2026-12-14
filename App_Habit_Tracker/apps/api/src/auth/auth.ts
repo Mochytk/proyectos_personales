@@ -6,7 +6,11 @@ import type { EmailSender } from '../email/sender';
 
 export type AuthEnv = Pick<
   Env,
-  'BETTER_AUTH_SECRET' | 'AUTH_ALLOWED_HOSTS' | 'AUTH_SIGNUP_ENABLED'
+  | 'BETTER_AUTH_SECRET'
+  | 'AUTH_ALLOWED_HOSTS'
+  | 'AUTH_SIGNUP_ENABLED'
+  | 'GOOGLE_CLIENT_ID'
+  | 'GOOGLE_CLIENT_SECRET'
 >;
 
 export interface AuthDeps {
@@ -28,6 +32,22 @@ function resetEmailText(url: string): string {
     '',
     'Si no lo pediste tú, ignora este correo: tu contraseña sigue igual.',
   ].join('\n');
+}
+
+// "Entrar con Google", only once both values are set (ADR 0005). Google never creates an
+// account and never links one by email: it signs in only to an account that linked it
+// while signed in. ID-token sign-in is off; the app only uses the redirect flow.
+function googleProvider(env: AuthEnv) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return {};
+  return {
+    google: {
+      clientId: env.GOOGLE_CLIENT_ID,
+      clientSecret: env.GOOGLE_CLIENT_SECRET,
+      disableSignUp: true,
+      disableIdTokenSignIn: true,
+      prompt: 'select_account' as const,
+    },
+  };
 }
 
 function isLocalhost(hostname: string): boolean {
@@ -64,6 +84,16 @@ export function createAuth(env: AuthEnv, db: Db, requestUrl: string, deps: AuthD
             }),
         );
         return Promise.resolve();
+      },
+    },
+    socialProviders: googleProvider(env),
+    account: {
+      accountLinking: {
+        enabled: true,
+        disableImplicitLinking: true,
+        // Linking needs a signed-in session, so the Google email may differ from the
+        // account's.
+        allowDifferentEmails: true,
       },
     },
     session: {

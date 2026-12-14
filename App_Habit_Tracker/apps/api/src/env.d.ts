@@ -11,4 +11,7 @@ interface Env {
   // Brevo's API key and its verified sender address (ADR 0005).
   BREVO_API_KEY: string;
   EMAIL_FROM: string;
+  // The Google OAuth client for "Entrar con Google"; without both it stays off (ADR 0005).
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
 }

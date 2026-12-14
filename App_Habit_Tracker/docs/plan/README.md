@@ -87,6 +87,14 @@ Cierre: revisión de seguridad independiente (un subagente que no vio el código
 
 **Uso diario (resuelto el 29-10-2026, [ADR 0010](../decisions/0010-uso-diario-antes-de-la-fase-6.md)):** producción se despliega solo desde la rama `release/habit-tracker`, y cada despliegue es una PR de *release* que fusionas tú.
 
+## Pedidos del uso real (desde el 14-12-2026)
+
+Lo que notas al usar la app. Cada punto va en su propia PR, que se suma a la siguiente *release*.
+
+- [x] **Crear cuenta reemplaza los campos de inicio de sesión**, en vez de agregar otros debajo. Lo mismo para recuperar la contraseña (PR #81).
+- [x] **Entrar con Google** (PR #83). Solo entra a tu cuenta, después de vincular Google desde **Cuenta**. Para activarlo, sigue el paso 10 de `docs/cuentas.md`.
+- **Entrar con Apple: descartado** (14-12-2026). Exige el Apple Developer Program, que cuesta USD 99 al año, y decidiste no pagarlo.
+
 ## Fase 4 (básica) · PWA instalable
 
 **Estado:** en curso (13-12-2026). Es una fase chica, así que no tiene plan detallado: cada fila es una PR. El service worker se separó de `feat/pwa-install` porque dependía de una decisión tuya. La guía de instalación en el iPhone va dentro de `feat/pwa-offline`, porque las PRs solo de documentación ya no se hacen.
