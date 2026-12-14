@@ -94,7 +94,7 @@ Cierre: revisión de seguridad independiente (un subagente que no vio el código
 | Rama | Contenido |
 | --- | --- |
 | `feat/pwa-install` | Manifest, íconos, `apple-touch-icon`, meta tags de iOS, `navigator.storage.persist()` (PR #57) |
-| `feat/pwa-offline` | Service worker con caché de la app, para abrirla sin conexión, con `vite-plugin-pwa` 2.0.0 (aprobado el 13-12-2026). Incluye la guía para instalarla en el iPhone |
+| `feat/pwa-offline` | Service worker con caché de la app, para abrirla sin conexión, con `vite-plugin-pwa` 2.0.0 (aprobado el 13-12-2026) (PR #63). Incluye la guía para instalarla en el iPhone ([`instalar-en-iphone.md`](../instalar-en-iphone.md)) |
 
 El resto de la fase 4 (actualización de versiones con aviso, pruebas sin conexión más finas) va después de la fase 3.
 
