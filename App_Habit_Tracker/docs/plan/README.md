@@ -2,11 +2,36 @@
 
 Plan general por fases, ramas y PRs. Cada fase tiene su plan detallado con tareas TDD (prueba que falla, código mínimo, prueba que pasa, commit): [`fase-1-nucleo-de-habitos.md`](fase-1-nucleo-de-habitos.md) y [`fase-2-backend-y-sincronizacion.md`](fase-2-backend-y-sincronizacion.md) y [`fase-3-gimnasio-y-metricas.md`](fase-3-gimnasio-y-metricas.md). Los demás se escriben al comenzar cada fase, cuando la anterior ya está fusionada y su contexto está claro.
 
-## Orden acordado (respuesta 16 de la fase 0)
+## Calendario (cambiado el 13-12-2026; prioridades, el mismo día)
 
-1. **Antes de diciembre:** fases 0, 1, 2 y lo básico de la 4. La meta es usar los hábitos en el iPhone, sincronizados.
-2. **Después:** fase 3 (gimnasio) y fase 6 (endurecimiento y publicación).
-3. **Al final:** el resto de la fase 4, la fase 5 (Electron) y la fase 7 (pulido).
+Todo el proyecto queda en producción antes del 31-12-2026. Eso incluye todas las fases (también la 5, la 7 y el widget), la seguridad y los requisitos no funcionales. Reemplaza el orden de la respuesta 16 de la fase 0, que dejaba la fase 3 y las siguientes para después de diciembre.
+
+**Primero los hábitos.** Lo que más te sirve ahora es usar los hábitos diarios en el iPhone esta semana. Por eso la primera *release* lleva solo la fase 2 y la PWA (#57 y #63), sin nada del gimnasio, y los días siguientes se van en lo que notes al usarla. El gimnasio (#65, #66, #72 y las tareas 4 a 8) espera en sus PRs hasta que los hábitos estén en producción, y el widget queda para el final. La fecha de término no cambia.
+
+| Fechas | Qué | Lo que depende de ti |
+| --- | --- | --- |
+| 13 al 15-12 | **Hábitos en producción.** Fase 2 y fase 4 básica: PWA instalable (#57) y que funcione sin conexión (#63) | Los pasos de "Hábitos en producción" (abajo) |
+| 15 al 17-12 | Ajustes por el uso real de los hábitos, en PRs chicas con su *release*. Antes que nada, el aviso de versión nueva (de la fase 4, PR #80), para que te lleguen los arreglos sin cerrar la app a mano | Contarme qué te molesta; fusionar |
+| 16 al 22-12 | Fase 3: gimnasio y métricas corporales. Primero se fusionan #65, #66 y #72; después, las tareas 4 a 8 y la revisión de seguridad. Su *release* trae la migración `0002` | Fusionar; correr la migración antes de esa *release* |
+| 21 y 22-12 | Resto de la fase 4: pruebas sin conexión que falten | Fusionar |
+| 21 al 24-12 | Fase 5: Electron en el Mac. El `.app` se compila en GitHub Actions (macOS) | Abrirla en tu Mac la primera vez |
+| 23 al 27-12 | Fase 6: endurecimiento, sección 7 del documento maestro punto por punto, OWASP ZAP en GitHub Actions, exportar e importar, alertas y revisión final | Activar las alertas de Cloudflare; pegarme la sección 7 |
+| 26 al 29-12 | Widget del iPhone y del Apple Watch (SwiftUI y WidgetKit), firmado con tu Apple ID gratis. Se compila en GitHub Actions; lo instalas con Xcode | Xcode instalado; modo desarrollador en el iPhone y el reloj |
+| 27 al 30-12 | Fase 7: recordatorios con *web push*, atajos de teclado en el Mac, rendimiento y README con capturas | Fusionar |
+| 30-12 | PR de *release* final a producción | Fusionarla |
+| 31-12 | Holgura: verificación en producción y etiquetas que falten | Probarla en el iPhone, el Mac y el reloj |
+
+### Hábitos en producción: tus pasos, en orden
+
+1. `docs/cuentas.md`, pasos 1, 2, 4 y 5: Neon, GitHub, Brevo y Cloudflare.
+2. Fusionar #61 (dependencias) y #58 (el workflow de migraciones en `main`).
+3. `docs/cuentas.md`, paso 3: migrar `preview` y `production`, las dos desde `app/habit_tracker`.
+4. Fusionar #57, #63 y #80, en ese orden (PWA y aviso de versión nueva). No fusionar todavía #65, #66 ni #72 (gimnasio): #66 trae una migración que esta *release* no necesita.
+5. Fusionar la PR de *release* #50, que ya trae #57, #63 y #80. Eso despliega producción.
+6. `docs/cuentas.md`, paso 6: crear tu cuenta y cerrar el registro. Paso 7: mandarme los `cpuTime` del login.
+7. Instalarla en el iPhone con `docs/instalar-en-iphone.md`.
+
+Se mantiene todo lo que asegura la calidad: TDD, el CI en verde, una PR por rama, la revisión independiente al cierre de cada fase y producción solo con tu confirmación. Lo que más puede atrasar el calendario son las PRs sin fusionar y lo que solo se puede hacer en tu Mac (Xcode, la primera apertura de la app). Las fusiones diarias son las que lo hacen posible.
 
 Cada PR sale de `app/habit_tracker` y vuelve a ella. Cada fase termina con PRs fusionadas por ti, el CI en verde y la etiqueta `phase-N-ok`.
 
@@ -64,12 +89,15 @@ Cierre: revisión de seguridad independiente (un subagente que no vio el código
 
 ## Fase 4 (básica) · PWA instalable
 
+**Estado:** en curso (13-12-2026). Es una fase chica, así que no tiene plan detallado: cada fila es una PR. El service worker se separó de `feat/pwa-install` porque dependía de una decisión tuya. La guía de instalación en el iPhone va dentro de `feat/pwa-offline`, porque las PRs solo de documentación ya no se hacen.
+
 | Rama | Contenido |
 | --- | --- |
-| `feat/pwa-install` | Manifest, íconos, `apple-touch-icon`, meta tags de iOS, service worker con caché de la app, `navigator.storage.persist()` |
-| `docs/pwa-ios-guide` | Guía paso a paso para instalarla en tu iPhone y limitaciones de iOS verificadas en tu versión |
+| `feat/pwa-install` | Manifest, íconos, `apple-touch-icon`, meta tags de iOS, `navigator.storage.persist()` (PR #57) |
+| `feat/pwa-offline` | Service worker con caché de la app, para abrirla sin conexión, con `vite-plugin-pwa` 2.0.0 (aprobado el 13-12-2026) (PR #63). Incluye la guía para instalarla en el iPhone ([`instalar-en-iphone.md`](../instalar-en-iphone.md)) |
+| `feat/pwa-update-prompt` | Aviso de versión nueva ("Actualizar" o "Después"), con revisión al volver al frente y cada hora (PR #80). Se adelantó a la semana de los hábitos |
 
-El resto de la fase 4 (actualización de versiones con aviso, pruebas sin conexión más finas) va después de la fase 3.
+El resto de la fase 4 (pruebas sin conexión más finas) va después de la fase 3.
 
 ## Fase 3 · Gimnasio y métricas corporales
 
@@ -135,6 +163,7 @@ Antes de agregar cada una reviso su mantenimiento, sus scripts de instalación y
 | 1 | `@axe-core/playwright` (desarrollo) | Revisar contraste y accesibilidad en los E2E de las 6 combinaciones de estilo | Aprobado el 27-10-2026 |
 | 1 | `eslint-plugin-react-hooks` (desarrollo) | Reglas de los hooks de React en el lint | Aprobado el 27-10-2026 |
 | 2 | `pg` y `@types/pg` | Postgres local por TCP en desarrollo, pruebas y CI (ADR 0010) | Aprobado el 29-10-2026 |
+| 4 | `vite-plugin-pwa` 2.0.0 (desarrollo) | Service worker con Workbox | Aprobado el 13-12-2026. Sin scripts de instalación; 4 vulnerabilidades moderadas (`glob` y `minimatch`, por `workbox-build`) que solo corren al compilar |
 | 5 | `@better-auth/electron` | Login de escritorio | — |
 
 Las dependencias del documento maestro (React, Vite, `vite-plugin-pwa`, Dexie, Zod, Drizzle, Hono, Better Auth, Electron, Playwright) no necesitan aprobación, pero igual se revisan al agregarlas.

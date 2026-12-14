@@ -37,7 +37,7 @@ En el repo `proyectos_personales`:
 Crea las tablas en las dos bases:
 
 1. En **Actions → Habit tracker migrations → Run workflow**, elige la rama `app/habit_tracker` y el entorno `preview`. Debe terminar en verde.
-2. Repite con la rama **`release/habit-tracker`** y el entorno `production`. GitHub te pide aprobarlo. El workflow se niega a migrar producción desde una rama de trabajo: solo acepta `release/habit-tracker` o `app/habit_tracker`.
+2. Repite con la misma rama, **`app/habit_tracker`**, y el entorno `production`. GitHub te pide aprobarlo. Va antes de la primera *release*, así que `release/habit-tracker` todavía no tiene el workflow. El workflow se niega a migrar producción desde una rama de trabajo: solo acepta `release/habit-tracker` o `app/habit_tracker`.
 
 Más adelante, cada vez que una PR traiga una migración nueva, se repite: `preview` al fusionarla y `production` justo antes de cada *release* (paso 8).
 
@@ -47,7 +47,9 @@ Ver el [ADR 0005](decisions/0005-autenticacion.md), sección "Actualización 23-
 
 1. Crea una cuenta gratis en brevo.com. Brevo revisa la cuenta antes de habilitar los envíos.
 2. En **Senders, Domains & Dedicated IPs**, agrega tu correo como remitente y confírmalo con el correo de verificación que te llega.
-3. Crea una clave de API. Si Brevo permite limitar sus permisos, déjala solo para correos transaccionales. La pegas en el paso 5.
+3. Crea una clave de API en **Settings → SMTP & API → API keys** (`app.brevo.com/settings/keys/api`). Si Brevo permite limitar sus permisos, déjala solo para correos transaccionales. La pegas en el paso 5. No actives la lista de IP autorizadas: el Worker de Cloudflare no sale siempre desde la misma IP, y Brevo rechazaría sus correos.
+
+**Si Brevo no te deja crear la clave** (por ejemplo, porque todavía no aprueba la cuenta), no te detengas: sigue sin ella y no agregues `BREVO_API_KEY` en el paso 5 (tampoco `EMAIL_FROM`, si aún no verificas el remitente). Todo funciona igual, salvo "¿Olvidaste tu contraseña?", que responde pero no manda el correo. Mientras tanto, guarda la contraseña en el llavero de iCloud o en tu gestor de contraseñas. Cuando tengas la clave, la agregas como secreto en el Worker y listo, sin cambiar código. Avísame qué mensaje te muestra Brevo, para ver si hace falta otro servicio.
 
 Si algún día compras un dominio, conviene autenticarlo en Brevo (SPF y DKIM) para que los correos no caigan en spam.
 
@@ -69,6 +71,8 @@ Si algún día compras un dominio, conviene autenticarlo en Brevo (SPF y DKIM) p
 
    No hace falta crear un token de API: Workers Builds lo genera solo.
 
+   Si al importar no te deja elegir la rama, Cloudflare usa `main`, la rama por defecto del repo, y su primer *build* falla con `root directory not found`, porque `main` no tiene `App_Habit_Tracker`. Ese *build* fallido no despliega nada. Corrígelo en **Settings → Build → Branch control**: rama de producción `release/habit-tracker` y **Enable Preview Builds** marcado. No uses **Retry build**, porque repite el *build* de `main`. El primer *deploy* bueno llega al fusionar la PR de *release*.
+
 4. **Secretos de producción:** en el Worker, **Settings → Variables and Secrets → Add**, cada uno de tipo **Secret**. Van como secretos y no como variables porque cada *deploy* reemplaza las variables con las de `wrangler.jsonc`.
 
    | Secreto | Valor |
@@ -77,8 +81,8 @@ Si algún día compras un dominio, conviene autenticarlo en Brevo (SPF y DKIM) p
    | `BETTER_AUTH_SECRET` | Generado en tu Mac con `openssl rand -base64 32` |
    | `AUTH_ALLOWED_HOSTS` | `constancia.<sub>.workers.dev` |
    | `AUTH_SIGNUP_ENABLED` | `true` solo mientras creas tu cuenta (paso 6); después, `false` |
-   | `BREVO_API_KEY` | La clave del paso 4 |
-   | `EMAIL_FROM` | El correo que verificaste en Brevo |
+   | `BREVO_API_KEY` | La clave del paso 4. Si todavía no la tienes, no lo agregues |
+   | `EMAIL_FROM` | El correo que verificaste en Brevo. Lo mismo: si aún no, no lo agregues |
 
    El primer *deploy* corre apenas conectas el repo. Hasta que agregues los secretos, la app abre pero el login responde con error.
 
