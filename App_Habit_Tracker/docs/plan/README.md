@@ -92,8 +92,8 @@ Cierre: revisión de seguridad independiente (un subagente que no vio el código
 Lo que notas al usar la app. Cada punto va en su propia PR, que se suma a la siguiente *release*.
 
 - [x] **Crear cuenta reemplaza los campos de inicio de sesión**, en vez de agregar otros debajo. Lo mismo para recuperar la contraseña (PR #81).
-- [ ] **Entrar con Google.** Better Auth lo trae, y la cuenta de Google Cloud es gratis. Hace falta que crees un cliente OAuth en Google Cloud Console, con la URL de vuelta `https://constancia.habit-tracker-mochytk.workers.dev/api/auth/callback/google`. La app solo dejaría entrar a tu cuenta: Google se vincula a la que ya existe y no crea cuentas nuevas.
-- [ ] **Entrar con Apple (pendiente de tu decisión).** Según la documentación de Apple, se configura en "Certificates, Identifiers & Profiles", que exige el **Apple Developer Program: USD 99 al año**. Si lo pagas, también sirve para el widget: la app firmada dura un año, y no 7 días como con el Apple ID gratis.
+- [x] **Entrar con Google** (PR #83). Solo entra a tu cuenta, después de vincular Google desde **Cuenta**. Para activarlo, sigue el paso 10 de `docs/cuentas.md`.
+- **Entrar con Apple: descartado** (14-12-2026). Exige el Apple Developer Program, que cuesta USD 99 al año, y decidiste no pagarlo.
 
 ## Fase 4 (básica) · PWA instalable
 

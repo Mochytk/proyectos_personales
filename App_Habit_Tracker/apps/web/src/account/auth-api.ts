@@ -9,6 +9,8 @@ export type AuthFailure =
   | 'too_many_requests'
   | 'expired_token'
   | 'signup_closed'
+  | 'google_unavailable'
+  | 'google_not_linked'
   | 'offline'
   | 'unknown';
 
@@ -39,6 +41,7 @@ async function failure(response: Response | 'offline'): Promise<AuthFailure> {
   const body = (await response.json().catch(() => ({}))) as { code?: unknown };
   if (body.code === 'INVALID_TOKEN') return 'expired_token';
   if (body.code === 'EMAIL_PASSWORD_SIGN_UP_DISABLED') return 'signup_closed';
+  if (body.code === 'PROVIDER_NOT_FOUND') return 'google_unavailable';
   if (body.code === 'INVALID_PASSWORD' || body.code === 'INVALID_EMAIL_OR_PASSWORD') {
     return 'invalid_credentials';
   }
@@ -99,11 +102,53 @@ export function resetPassword(token: string, newPassword: string): Promise<AuthR
   return post('/reset-password', { token, newPassword });
 }
 
+// Asks the Worker where Google's sign-in page is: to sign in, or to link Google to the
+// account while signed in. Either way Google sends the browser back to /cuenta.
+export async function startGoogle(intent: 'sign-in' | 'link'): Promise<AuthResult<string>> {
+  const response = await call(intent === 'link' ? '/link-social' : '/sign-in/social', {
+    method: 'POST',
+    body: JSON.stringify({
+      provider: 'google',
+      callbackURL: '/cuenta',
+      errorCallbackURL: '/cuenta',
+    }),
+  });
+  if (response === 'offline' || !response.ok) return { ok: false, error: await failure(response) };
+  const body = (await response.json().catch(() => ({}))) as { url?: unknown };
+  return typeof body.url === 'string'
+    ? { ok: true, data: body.url }
+    : { ok: false, error: 'unknown' };
+}
+
+// Whether this account can already sign in with Google.
+export async function hasGoogle(): Promise<AuthResult<boolean>> {
+  const response = await call('/list-accounts');
+  if (response === 'offline' || !response.ok) return { ok: false, error: await failure(response) };
+  const body = (await response.json().catch(() => undefined)) as unknown;
+  if (!Array.isArray(body)) return { ok: false, error: 'unknown' };
+  return {
+    ok: true,
+    data: body.some((account: { providerId?: unknown }) => account.providerId === 'google'),
+  };
+}
+
+// Better Auth sends the browser back to /cuenta?error=… when the Google flow fails. Google
+// never creates an account or links one by email, so both mean "link it first".
+export function googleReturnError(error: string | null): AuthFailure | null {
+  if (!error) return null;
+  return error === 'signup_disabled' || error === 'account_not_linked'
+    ? 'google_not_linked'
+    : 'unknown';
+}
+
 export const AUTH_MESSAGES: Record<AuthFailure, string> = {
   invalid_credentials: 'El correo o la contraseña no coinciden.',
   too_many_requests: 'Demasiados intentos. Espera unos segundos.',
   expired_token: 'El enlace venció. Pide uno nuevo.',
   signup_closed: 'El registro está cerrado.',
+  google_unavailable: 'Entrar con Google todavía no está activado.',
+  google_not_linked:
+    'Esa cuenta de Google no está vinculada. Entra con tu correo y vincúlala aquí, en Cuenta.',
   offline: 'Sin conexión. Inténtalo de nuevo cuando vuelva la señal.',
   unknown: 'No pudimos completar esto. Intenta de nuevo.',
 };
