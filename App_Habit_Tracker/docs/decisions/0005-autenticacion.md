@@ -77,6 +77,14 @@ Con los dominios ya permitidos, el punto pendiente se cierra así:
 - **Previews:** registro cerrado salvo cuando se prueba, y sin clave de Brevo (`docs/cuentas.md`, paso 5).
 - Quedó implementado en la PR #49.
 
+## Actualización 13-12-2026: producción sin la clave de Brevo
+
+Al configurar las cuentas, Brevo no te dejó crear la clave de API. Su documentación oficial (`developers.brevo.com/docs/api-key-authentication`) no la limita a los planes pagados, así que lo más probable es que la cuenta todavía esté en revisión.
+
+- **Decisión:** producción sale sin `BREVO_API_KEY`. El código ya lo soporta: el envío falla, el error queda en el log sin datos y "¿Olvidaste tu contraseña?" responde igual (es lo mismo que en las Previews). Mientras tanto, la contraseña va en el llavero de iCloud o en un gestor de contraseñas.
+- **Cuando llegue la clave:** se agrega como secreto en el Worker, sin cambiar código.
+- **Si Brevo no la da nunca:** se decide entre otro servicio y el script de recuperación de la propuesta original, según lo que muestre Brevo.
+
 ## Fuentes (consultadas el 23-10-2026)
 
 - Correo y contraseña, hash: https://better-auth.com/docs/authentication/email-password
