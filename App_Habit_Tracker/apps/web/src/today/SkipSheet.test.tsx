@@ -47,7 +47,10 @@ describe('SkipSheet', () => {
         note: 'Certamen de cálculo',
       });
     });
-    expect(screen.queryByRole('dialog')).toBeNull();
+    // The write is visible a moment before the sheet closes, so wait for both.
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).toBeNull();
+    });
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Más opciones para Leer');
     const row = screen.getByRole('listitem', { name: 'Leer' });
     expect(await within(row).findByText('Saltado: certamen')).toBeTruthy();
