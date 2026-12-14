@@ -30,6 +30,24 @@ La app tiene que funcionar sin conexión para todo el uso diario (RNF-2). Marcar
 - **Límite de iOS: sincronización en segundo plano.** Safari no implementa Background Sync (`SyncManager`). La sincronización corre solo con la app abierta: al abrirla, al volver a ella y al recuperar la conexión.
 - Las pruebas de la lógica de datos usan `fake-indexeddb` en Vitest. Esa dependencia de desarrollo se revisa al agregarla en la fase 1.
 
+## Actualización 13-12-2026 (fase 4)
+
+- **El service worker se genera con `vite-plugin-pwa` 2.0.0 en modo `generateSW`.**
+  - Guarda todo el *build* y los subconjuntos latinos de las fuentes de los tres estilos, así que se puede cambiar de estilo sin conexión.
+  - Las navegaciones responden con la app desde la caché, salvo las de `/api/`, que siempre van a la red.
+- **La actualización espera** (`registerType: 'prompt'`): la versión nueva se activa cuando se cierran todas las ventanas de la app, para que nunca se recargue en medio de un entrenamiento.
+- **El registro es un `<script defer>`** (`injectRegister: 'script-defer'`): la CSP lo permite sin cambios y no hace falta `workbox-window`. Ese paquete llega con el aviso de versión nueva (resto de la fase 4).
+- **El manifest es un archivo propio** (`public/manifest.webmanifest`, con `manifest: false` en el plugin). Los íconos se generan desde un SVG con un script.
+- Guía para instalarla: [`../instalar-en-iphone.md`](../instalar-en-iphone.md).
+
+## Actualización 13-12-2026 (aviso de versión nueva, PR #80)
+
+Cambia dos puntos de la actualización anterior:
+
+- **La versión nueva se ofrece con un aviso.** Sigue esperando (`registerType: 'prompt'`), pero la app muestra "Hay una versión nueva de Constancia." con **Actualizar**, que la activa y recarga, y **Después**, que la deja esperando hasta que se cierre la app. Nunca recarga sola.
+- **El registro es propio** (`src/app/service-worker.ts`, con `injectRegister: false`), y no el `<script defer>` ni el módulo virtual del plugin. El componente de React del plugin necesita `workbox-window` como dependencia directa, y para esto bastan unas 40 líneas sobre la API del navegador. El `sw.js` generado ya escucha el mensaje `SKIP_WAITING`.
+- **La app busca versiones nuevas al volver al frente y cada una hora.** Una app instalada en el iPhone casi nunca navega, y la navegación es cuando el navegador lo revisa por su cuenta.
+
 ## Fuentes (consultadas el 23-10-2026)
 
 - Política de almacenamiento de WebKit: https://webkit.org/blog/14403/updates-to-storage-policy/
