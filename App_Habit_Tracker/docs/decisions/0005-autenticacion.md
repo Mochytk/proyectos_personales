@@ -85,6 +85,20 @@ Al configurar las cuentas, Brevo no te dejó crear la clave de API. Su documenta
 - **Cuando llegue la clave:** se agrega como secreto en el Worker, sin cambiar código.
 - **Si Brevo no la da nunca:** se decide entre otro servicio y el script de recuperación de la propuesta original, según lo que muestre Brevo.
 
+## Actualización 14-12-2026: Entrar con Google (PR #83)
+
+Lo pediste al crear tu cuenta en producción.
+
+- **Decisión:** Google como proveedor social de Better Auth, solo para entrar a una cuenta que ya existe:
+  - `disableSignUp` en el proveedor: Google no crea usuarios, ni siquiera con el registro abierto.
+  - `accountLinking.disableImplicitLinking`: Google no se vincula por coincidencia de correo, aunque el correo esté verificado. Así nadie que controle un Google con tu correo entra a tu cuenta.
+  - Se vincula desde **Cuenta**, con la sesión iniciada (`link-social`). Por eso `allowDifferentEmails`: tu Gmail puede ser otro correo.
+  - `disableIdTokenSignIn`: solo el flujo con redirección. `prompt: select_account`.
+  - Desactivado mientras falten `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` (secretos de Cloudflare). Pasos en `docs/cuentas.md`, paso 10.
+- **Apple, descartado:** "Sign in with Apple" se configura en Certificates, Identifiers & Profiles, que exige el Apple Developer Program (USD 99 al año). Decidiste no pagarlo.
+- **Riesgo conocido:** en la PWA instalada en el iPhone, la página de Google puede abrirse fuera de la app. Si la sesión no vuelve a la app, el correo y la contraseña siguen disponibles.
+- Fuentes (14-12-2026): https://www.better-auth.com/docs/authentication/google, https://www.better-auth.com/docs/concepts/oauth, https://www.better-auth.com/docs/concepts/users-accounts y https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web/
+
 ## Fuentes (consultadas el 23-10-2026)
 
 - Correo y contraseña, hash: https://better-auth.com/docs/authentication/email-password
