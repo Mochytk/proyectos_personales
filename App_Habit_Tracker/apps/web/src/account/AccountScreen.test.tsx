@@ -111,7 +111,7 @@ describe('AccountScreen', () => {
     });
     const { user } = await renderRoute('/cuenta');
     await user.click(await screen.findByRole('button', { name: '¿Olvidaste tu contraseña?' }));
-    await user.type(screen.getByLabelText('Correo de tu cuenta'), 'tu@example.com');
+    await user.type(screen.getByLabelText('Correo'), 'tu@example.com');
     await user.click(screen.getByRole('button', { name: 'Enviar enlace' }));
 
     expect(
@@ -129,8 +129,8 @@ describe('AccountScreen', () => {
 describe('creating the account', () => {
   async function fillCreate(user: Awaited<ReturnType<typeof renderRoute>>['user']) {
     await user.click(await screen.findByRole('button', { name: 'Crear cuenta' }));
-    await user.type(screen.getByLabelText('Correo para la cuenta'), 'tu@example.com');
-    await user.type(screen.getByLabelText('Contraseña para la cuenta'), 'correct horse battery');
+    await user.type(screen.getByLabelText('Correo'), 'tu@example.com');
+    await user.type(screen.getByLabelText('Contraseña'), 'correct horse battery');
     await user.click(screen.getByRole('button', { name: 'Crear la cuenta' }));
   }
 
@@ -195,5 +195,46 @@ describe('ResetPasswordScreen', () => {
     await renderRoute('/restablecer?error=INVALID_TOKEN');
     expect(await screen.findByText('El enlace venció. Pide uno nuevo.')).toBeTruthy();
     expect(screen.queryByLabelText('Contraseña nueva')).toBeNull();
+  });
+});
+
+describe('switching between signing in, creating the account and recovering it', () => {
+  it('replaces the sign-in fields with the ones for a new account, and back', async () => {
+    fakeFetch({ 'GET /api/auth/get-session': () => json(null) });
+    const { user } = await renderRoute('/cuenta');
+    await user.type(await screen.findByLabelText('Correo'), 'tu@example.com');
+    await user.click(screen.getByRole('button', { name: 'Crear cuenta' }));
+
+    expect(screen.getByRole('heading', { name: 'Crear cuenta' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Iniciar sesión' })).toBeNull();
+    // One email and one password field, not a second set below the first.
+    expect(screen.getAllByLabelText('Correo')).toHaveLength(1);
+    const email = screen.getByLabelText<HTMLInputElement>('Correo');
+    expect(email.value).toBe('tu@example.com');
+    expect(document.activeElement).toBe(email);
+    expect(screen.getByLabelText('Contraseña').getAttribute('autocomplete')).toBe('new-password');
+    expect(screen.getByText('Al menos 12 caracteres.')).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'Ya tengo cuenta' }));
+    expect(screen.getByRole('heading', { name: 'Iniciar sesión' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Iniciar sesión' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Crear la cuenta' })).toBeNull();
+    expect(screen.getByLabelText<HTMLInputElement>('Correo').value).toBe('tu@example.com');
+  });
+
+  it('replaces the sign-in fields with the reset form, and back', async () => {
+    fakeFetch({ 'GET /api/auth/get-session': () => json(null) });
+    const { user } = await renderRoute('/cuenta');
+    await user.type(await screen.findByLabelText('Correo'), 'tu@example.com');
+    await user.click(screen.getByRole('button', { name: '¿Olvidaste tu contraseña?' }));
+
+    expect(screen.getByRole('heading', { name: 'Recuperar la contraseña' })).toBeTruthy();
+    expect(screen.queryByLabelText('Contraseña')).toBeNull();
+    const email = screen.getByLabelText<HTMLInputElement>('Correo');
+    expect(email.value).toBe('tu@example.com');
+    expect(document.activeElement).toBe(email);
+
+    await user.click(screen.getByRole('button', { name: 'Volver a iniciar sesión' }));
+    expect(screen.getByRole('button', { name: 'Iniciar sesión' })).toBeTruthy();
   });
 });
